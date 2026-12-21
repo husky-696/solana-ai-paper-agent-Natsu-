@@ -49,7 +49,7 @@ try {
   const pnl = equity - state.startingEquityUsd;
   const pnlPct = state.startingEquityUsd > 0 ? pnl / state.startingEquityUsd * 100 : 0;
 
-  // Keep a compact, read-only history for the dashboard.
+  // Keep a compact, read-only history for the dashboard; the workflow commits it with the latest paper state.
   let history = [];
   try {
     history = JSON.parse(await readFile(metricsPath, "utf8"));
