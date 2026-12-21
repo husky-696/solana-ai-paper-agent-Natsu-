@@ -9,11 +9,12 @@ An educational **paper-trading simulator**. It reads public SOL/USDC prices, opt
 - Hourly GitHub Actions run, plus a manual run.
 - $5 simulated starting cash.
 - SOL-only simulated exposure; cash is held as USD/USDC.
-- Optional OpenRouter model. Without an API key, the agent safely chooses HOLD.
+- Optional OpenRouter model using JSON-mode responses and strict schema validation. Invalid, truncated, or unavailable AI responses safely fall back to HOLD.
 - Trade-size cap, confidence threshold, cooldown, and drawdown circuit breaker.
 - Simulated fees and slippage.
 - Persistent portfolio and trade history in `data/state.json`.
-- Node.js tests.
+- Node.js tests for paper execution, risk checks, and malformed AI responses.
+- Automatic checks on code changes; portfolio-state commits do not retrigger the workflow.
 
 ## Setup
 
@@ -22,7 +23,7 @@ An educational **paper-trading simulator**. It reads public SOL/USDC prices, opt
 3. Optionally add a repository variable named `OPENROUTER_MODEL` with a model ID available to your OpenRouter account.
 4. Go to **Actions → Hourly Paper Agent → Run workflow** to test it manually.
 
-The scheduled workflow runs once per hour. GitHub Actions needs repository contents write permission to commit the updated simulated state.
+The scheduled workflow runs once per hour. Code changes also trigger a test/run workflow; updates to `data/state.json` alone do not retrigger it. The state-save step rebases before pushing and stops rather than overwriting a conflicting remote state. GitHub Actions needs repository contents write permission to commit the updated simulated state.
 
 ## Run locally
 
