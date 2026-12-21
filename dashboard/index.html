@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>Natsu — Paper Trading Dashboard</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#18212f;background:#f7f8fa;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}body{margin:0}.shell{max-width:1180px;margin:auto;padding:34px 24px 60px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border-radius:12px;background:#18212f;color:white;display:grid;place-items:center;font-weight:800;letter-spacing:-1px}
+    h1{font-size:19px;margin:0;letter-spacing:-.5px}.sub{font-size:12px;color:#87909e;margin-top:3px}
+    .status{display:flex;align-items:center;gap:8px;background:#eaf6ef;color:#247447;border:1px solid #d7ebdf;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:650}
+    .dot{width:7px;height:7px;border-radius:50%;background:#36a269}
+    .intro{display:flex;justify-content:space-between;align-items:end;margin:0 0 18px}.intro h2{font-size:25px;letter-spacing:-1px;margin:0 0 5px}.muted{color:#84909f;font-size:13px}
+    .updated{font-size:12px;color:#84909f;text-align:right}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .card{background:#fff;border:1px solid #e8ebef;border-radius:15px;padding:18px;box-shadow:0 2px 8px #18212f05}
+    .metric-label{font-size:11px;color:#87909e;font-weight:650;letter-spacing:.07em;text-transform:uppercase}
+    .metric{font-size:27px;letter-spacing:-1px;font-weight:700;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+    .hint{font-size:12px;color:#929ba7}.positive{color:#238453}.negative{color:#c25454}
+    .main-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:14px;margin-top:14px}
+    .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.card-title{font-size:14px;font-weight:700}.period{font-size:11px;color:#8c96a3}
+    .chart-wrap{height:220px;position:relative}.chart-wrap svg{width:100%;height:100%;overflow:visible}.empty{height:100%;display:grid;place-items:center;color:#9aa3ae;font-size:13px}
+    .decision{display:flex;align-items:center;justify-content:space-between;padding:15px;background:#f8f9fb;border:1px solid #edf0f3;border-radius:12px;margin-bottom:12px}
+    .decision strong{font-size:20px;letter-spacing:-.5px}.pill{font-size:11px;border-radius:999px;padding:6px 9px;background:#eef1f5;color:#596575;font-weight:700}
+    .detail{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #f0f2f5;font-size:12px}.detail:last-child{border:0}.detail span:first-child{color:#8993a0}.detail span:last-child{text-align:right;color:#384454;font-weight:600}
+    .activity{margin-top:14px}.table{width:100%;border-collapse:collapse;font-size:12px}.table th{text-align:left;color:#8a94a1;font-weight:600;padding:10px 8px;border-bottom:1px solid #edf0f3}.table td{padding:13px 8px;border-bottom:1px solid #f1f3f6;color:#46515f}.table tr:last-child td{border-bottom:0}.action{font-weight:700}.empty-row{text-align:center;padding:26px!important;color:#9aa3ae!important}
+    .footer{display:flex;justify-content:space-between;gap:12px;margin-top:18px;color:#9aa3ae;font-size:11px}.notice{margin-top:14px;background:#fff;border:1px solid #e8ebef;border-radius:12px;padding:13px 15px;color:#7d8794;font-size:11px;line-height:1.6}
+    button{border:1px solid #e3e7ec;background:#fff;color:#536071;border-radius:9px;padding:8px 11px;font:inherit;font-size:11px;cursor:pointer}button:hover{background:#f4f6f8}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main-grid{grid-template-columns:1fr}}
+    @media(max-width:520px){.shell{padding:22px 15px 40px}.intro{align-items:start;gap:8px;flex-direction:column}.updated{text-align:left}.metric{font-size:24px}.table{font-size:11px}.table th,.table td{padding:10px 5px}.footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><div class="mark">N</div><div><h1>Natsu</h1><div class="sub">Paper trading monitor</div></div></div>
+      <div class="status" id="agent-status"><span class="dot"></span><span>Loading status</span></div>
+    </header>
+    <section class="intro">
+      <div><h2>Overview</h2><div class="muted">A quiet view of your agent's simulated activity.</div></div>
+      <div class="updated" id="updated">Waiting for first sync…</div>
+    </section>
+    <section class="grid">
+      <article class="card"><div class="metric-label">Portfolio equity</div><div class="metric" id="equity">$—</div><div class="hint" id="pnl">P/L —</div></article>
+      <article class="card"><div class="metric-label">SOL price</div><div class="metric" id="price">$—</div><div class="hint" id="price-time">Latest recorded price</div></article>
+      <article class="card"><div class="metric-label">Simulated cash</div><div class="metric" id="cash">$—</div><div class="hint">USD balance</div></article>
+      <article class="card"><div class="metric-label">SOL held</div><div class="metric" id="sol">—</div><div class="hint" id="trade-count">0 simulated trades</div></article>
+    </section>
+    <section class="main-grid">
+      <article class="card">
+        <div class="card-head"><div class="card-title">Portfolio history</div><div class="period">Recorded agent runs</div></div>
+        <div class="chart-wrap" id="chart"><div class="empty">No history recorded yet</div></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div class="card-title">Latest decision</div><div class="period" id="decision-time">—</div></div>
+        <div class="decision"><div><div class="metric-label">Agent action</div><strong id="decision">—</strong></div><span class="pill" id="confidence">—</span></div>
+        <div class="detail"><span>Reason</span><span id="reason">Waiting for data</span></div>
+        <div class="detail"><span>Risk checks</span><span id="risk">—</span></div>
+        <div class="detail"><span>Last successful run</span><span id="last-run">—</span></div>
+      </article>
+    </section>
+    <section class="card activity">
+      <div class="card-head"><div class="card-title">Simulated trade history</div><div class="period">Most recent first</div></div>
+      <div style="overflow-x:auto"><table class="table"><thead><tr><th>TIME</th><th>ACTION</th><th>PRICE</th><th>VALUE</th><th>SIMULATED SOL</th></tr></thead><tbody id="trades"><tr><td colspan="5" class="empty-row">No simulated trades yet</td></tr></tbody></table></div>
+    </section>
+    <div class="notice">Educational simulation only. This dashboard is read-only and does not connect to a wallet, sign transactions, or move real funds. Figures are historical records from the agent's scheduled runs, not a recommendation or a guarantee of performance.</div>
+    <div class="footer"><span>Data refreshes automatically every 60 seconds.</span><span id="source">Source: GitHub repository data</span></div>
+  </main>
+<script>
+const OWNER="husky-696", REPO="solana-ai-paper-agent-Natsu-", BRANCH="main";
+const base="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/data/";
+const money=n=>Number.isFinite(Number(n))?"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):"—";
+const num=(n,d=6)=>Number.isFinite(Number(n))?Number(n).toLocaleString("en-US",{maximumFractionDigits:d}):"—";
+const date=s=>s?new Date(s).toLocaleString():"—";
+async function getFile(name){const r=await fetch(base+name+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(name+" unavailable");return r.json()}
+function renderChart(points){
+ const el=document.getElementById("chart");if(!points.length){el.innerHTML='<div class="empty">No history recorded yet</div>';return}
+ const values=points.map(p=>Number(p.equityUsd)).filter(Number.isFinite);if(!values.length){el.innerHTML='<div class="empty">Waiting for valid portfolio values</div>';return}
+ const w=700,h=220,pad=22,min=Math.min(...values),max=Math.max(...values),range=max-min||Math.max(max*.01,.01);
+ const coords=values.map((v,i)=>({x:pad+(values.length===1?0:i*(w-2*pad)/(values.length-1)),y:h-pad-((v-min)/range)*(h-2*pad)}));
+ const line=coords.map((p,i)=>(i?"L":"M")+p.x.toFixed(1)+" "+p.y.toFixed(1)).join(" ");
+ const area=line+" L "+coords.at(-1).x+" "+(h-pad)+" L "+coords[0].x+" "+(h-pad)+" Z";
+ const labels=[min,max].filter((v,i,a)=>i===0||v!==a[0]).map(v=>'<text x="0" y="'+(h-pad-((v-min)/range)*(h-2*pad)+4)+'" fill="#9aa3ae" font-size="11">'+money(v)+'</text>').join("");
+ el.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" role="img" aria-label="Portfolio equity history"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7b91b4" stop-opacity=".22"/><stop offset="1" stop-color="#7b91b4" stop-opacity="0"/></linearGradient></defs><path d="'+area+'" fill="url(#fill)"/><path d="'+line+'" fill="none" stroke="#7187aa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+coords.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="3" fill="#7187aa"/>').join("")+labels+'</svg>';
+}
+function render(state,history){
+ const latest=history.at(-1)||null, equity=latest?.equityUsd??(Number(state.cashUsd||0)+Number(state.sol||0)*Number(latest?.solPriceUsd||0));
+ document.getElementById("equity").textContent=money(equity);
+ const pnl=latest?.pnlUsd??(Number(equity)-Number(state.startingEquityUsd||5)), pct=latest?.pnlPct;
+ const pnlEl=document.getElementById("pnl");pnlEl.textContent="P/L "+(pnl>=0?"+":"")+money(pnl)+(Number.isFinite(Number(pct))?" ("+(pnl>=0?"+":"")+num(pct,2)+"%)":"");pnlEl.className="hint "+(pnl>0?"positive":pnl<0?"negative":"");
+ document.getElementById("price").textContent=latest?money(latest.solPriceUsd):"—";
+ document.getElementById("price-time").textContent=latest?"Recorded "+date(latest.timestamp):"No price record yet";
+ document.getElementById("cash").textContent=money(state.cashUsd);
+ document.getElementById("sol").textContent=num(state.sol,8);
+ document.getElementById("trade-count").textContent=(state.trades||[]).length+" simulated trades";
+ document.getElementById("decision").textContent=latest?.decision||"—";
+ document.getElementById("confidence").textContent=latest&&Number.isFinite(Number(latest.confidence))?"Confidence "+Math.round(latest.confidence*100)+"%":"No confidence data";
+ document.getElementById("reason").textContent=latest?.reason||"No decision recorded";
+ document.getElementById("risk").textContent=latest?.riskAllowed?"Passed":latest?.riskReason||"Not applicable";
+ document.getElementById("decision-time").textContent=latest?date(latest.timestamp):"—";
+ document.getElementById("last-run").textContent=date(state.lastRunAt);
+ document.getElementById("updated").textContent="Last dashboard sync: "+new Date().toLocaleTimeString();
+ const last=state.lastRunAt?Date.now()-Date.parse(state.lastRunAt):Infinity,ok=last<2*60*60*1000;
+ document.getElementById("agent-status").innerHTML='<span class="dot" style="background:'+(ok?"#36a269":"#d29a42")+'"></span><span>'+(ok?"Recent run recorded":state.lastRunAt?"Data may be stale":"Awaiting first run")+'</span>';
+ renderChart(history.slice(-100));
+ const trades=(state.trades||[]).slice().reverse();
+ document.getElementById("trades").innerHTML=trades.length?trades.slice(0,20).map(t=>'<tr><td>'+date(t.at)+'</td><td class="action">'+String(t.action||"—").replace("_"," ")+'</td><td>'+money(t.priceUsd)+'</td><td>'+money(t.usd)+'</td><td>'+num(t.sol,8)+'</td></tr>').join(""):'<tr><td colspan="5" class="empty-row">No simulated trades yet. HOLD decisions are normal.</td></tr>';
+}
+async function refresh(){
+ try{const [state,history]=await Promise.all([getFile("state.json"),getFile("metrics.json")]);render(state,Array.isArray(history)?history:[]);document.getElementById("source").textContent="Source: GitHub · "+BRANCH;}
+ catch(e){document.getElementById("agent-status").innerHTML='<span class="dot" style="background:#d29a42"></span><span>Waiting for repository data</span>';document.getElementById("updated").textContent=e.message+" — retrying automatically";}
+}
+refresh();setInterval(refresh,60000);
+</script>
+</body>
+</html>
