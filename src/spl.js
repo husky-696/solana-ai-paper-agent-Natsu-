@@ -1,7 +1,9 @@
 const PROFILE_URL = "https://api.dexscreener.com/token-profiles/latest/v1";
 const BOOST_URL = "https://api.dexscreener.com/token-boosts/latest/v1";
 const PAIR_URL = "https://api.dexscreener.com/tokens/v1/solana/";
+const SEARCH_URL = "https://api.dexscreener.com/latest/dex/search?q=";
 const AI_URL = "https://openrouter.ai/api/v1/chat/completions";
+const ESTABLISHED_SYMBOLS = ["JUP", "RAY", "BONK", "JTO", "PYTH", "WIF", "ORCA", "KMNO"];
 
 const finite = (value) => Number.isFinite(Number(value)) ? Number(value) : 0;
 
@@ -29,18 +31,34 @@ function bestPairs(pairs) {
 }
 
 export async function scanSplTokens({ heldMints = [], now = Date.now() } = {}) {
-  const [profiles, boosts] = await Promise.allSettled([getJson(PROFILE_URL), getJson(BOOST_URL)]);
+  const [profilesResult, boostsResult, searchResults] = await Promise.all([
+    getJson(PROFILE_URL).then(value => ({ status: "fulfilled", value })).catch(reason => ({ status: "rejected", reason })),
+    getJson(BOOST_URL).then(value => ({ status: "fulfilled", value })).catch(reason => ({ status: "rejected", reason })),
+    Promise.allSettled(ESTABLISHED_SYMBOLS.map(async symbol => {
+      const data = await getJson(SEARCH_URL + encodeURIComponent(symbol));
+      return (Array.isArray(data?.pairs) ? data.pairs : []).filter(pair =>
+        pair?.chainId === "solana" && String(pair?.baseToken?.symbol || "").toUpperCase() === symbol
+      );
+    }))
+  ]);
+
   const addresses = new Set(heldMints);
-  for (const result of [profiles, boosts]) {
+  for (const result of [profilesResult, boostsResult]) {
     if (result.status !== "fulfilled") continue;
     for (const item of Array.isArray(result.value) ? result.value : []) {
       if (item?.chainId === "solana" && typeof item.tokenAddress === "string") addresses.add(item.tokenAddress);
     }
   }
-  if (!addresses.size) throw new Error("No Solana token discovery results returned");
-  const all = [...addresses].slice(0, 30);
-  const pairs = await getJson(PAIR_URL + all.join(","));
-  const candidates = bestPairs(pairs).map(pair => {
+
+  const discoveryPairs = [];
+  for (const result of searchResults) {
+    if (result.status === "fulfilled") discoveryPairs.push(...result.value);
+  }
+
+  let tokenPairs = [];
+  if (addresses.size) tokenPairs = await getJson(PAIR_URL + [...addresses].slice(0, 30).join(","));
+
+  const candidates = bestPairs([...(Array.isArray(tokenPairs) ? tokenPairs : []), ...discoveryPairs]).map(pair => {
     const ageHours = pairAgeHours(pair, now);
     const liquidityUsd = finite(pair.liquidity?.usd);
     const volume24hUsd = finite(pair.volume?.h24);
@@ -50,10 +68,10 @@ export async function scanSplTokens({ heldMints = [], now = Date.now() } = {}) {
     const newToken = ageHours < 24;
     const filters = {
       age: ageHours >= 2,
-      liquidity: liquidityUsd >= (newToken ? 100000 : 50000),
-      volume: volume24hUsd >= (newToken ? 50000 : 25000),
-      activity: txns24h >= 100,
-      volatility: change1hPct == null || Math.abs(change1hPct) <= 35
+      liquidity: liquidityUsd >= (newToken ? 25000 : 50000),
+      volume: volume24hUsd >= 25000,
+      activity: txns24h >= (newToken ? 150 : 100),
+      volatility: change1hPct == null || Math.abs(change1hPct) <= (newToken ? 25 : 35)
     };
     const eligible = Object.values(filters).every(Boolean);
     const activityScore = Math.min(20, Math.log10(Math.max(txns24h, 1)) * 4);
@@ -61,6 +79,7 @@ export async function scanSplTokens({ heldMints = [], now = Date.now() } = {}) {
     const volumeScore = Math.min(30, Math.log10(Math.max(volume24hUsd, 1)) * 3);
     const trendScore = change1hPct == null ? 0 : Math.max(-10, Math.min(10, change1hPct / 3));
     const score = Math.round(liquidityScore + volumeScore + activityScore + trendScore);
+    const failedFilters = Object.entries(filters).filter(([, passed]) => !passed).map(([name]) => name);
     return {
       mint: pair.baseToken.address,
       symbol: String(pair.baseToken.symbol || "UNKNOWN").slice(0, 16),
@@ -76,10 +95,14 @@ export async function scanSplTokens({ heldMints = [], now = Date.now() } = {}) {
       pairUrl: pair.url || null,
       score,
       eligible,
-      filters
+      filters,
+      filterReason: eligible ? "Passed all checks" : "Filtered: " + failedFilters.join(", ")
     };
   });
-  return candidates.sort((a, b) => Number(b.eligible) - Number(a.eligible) || b.score - a.score).slice(0, 12);
+
+  return candidates
+    .sort((a, b) => Number(b.eligible) - Number(a.eligible) || b.score - a.score)
+    .slice(0, 18);
 }
 
 export function parseSplProposal(content, candidates, positions) {
