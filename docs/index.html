@@ -88,10 +88,10 @@ function render(data){
  $("pnl").className="meta "+(pnl>0?"positive":pnl<0?"negative":"");
  setText("sol-price",money(data.prices?.SOL));
  setText("market-meta",m.change24hPct==null?"Market trend unavailable":(Number(m.change24hPct)>=0?"+":"")+Number(m.change24hPct).toFixed(2)+"% · 24h · "+(m.source||"market data"));
- const aiLabels={connected:"Connected",error:"Fallback",not_configured:"Not set",unknown:"Unknown"};
+ const aiLabels={connected:"Connected",error:"Fallback",not_configured:"Not set",unknown:"Awaiting"};
  setText("ai-status",aiLabels[ai.status]||"Unknown");
  $("ai-status").className="metric "+(ai.status==="connected"?"positive":ai.status==="error"?"negative":"");
- setText("ai-meta",ai.detail||"Status from latest agent run");
+ setText("ai-meta",ai.detail||(ai.status==="unknown"?"Run the paper agent to refresh LLM status":"Status from latest agent run"));
  setText("decision",d.action||"—");setText("reason",d.reason||"No model explanation recorded.");
  setText("confidence",Number.isFinite(Number(d.confidence))?Math.round(Number(d.confidence)*100)+"%":"—");
  setText("risk",d.action==="HOLD"?(d.riskReason||"No trade proposed"):(d.riskAllowed?"Passed":(d.riskReason||"Blocked")));
