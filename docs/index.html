@@ -217,13 +217,14 @@ async function refreshWallet(){
   setText("wallet-short",shortAddress(address)+" · Solana mainnet");
   setText("wallet-updated","Fetching confirmed balances directly from RPC…");
   try{
-    const [native,tokenResult]=await Promise.all([
+    const [native,legacyTokens,token2022]=await Promise.all([
       rpcCall("getBalance",[address,{commitment:"confirmed"}]),
-      rpcCall("getTokenAccountsByOwner",[address,{programId:"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"},{encoding:"jsonParsed",commitment:"confirmed"}])
+      rpcCall("getTokenAccountsByOwner",[address,{programId:"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"},{encoding:"jsonParsed",commitment:"confirmed"}]),
+      rpcCall("getTokenAccountsByOwner",[address,{programId:"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"},{encoding:"jsonParsed",commitment:"confirmed"}])
     ]);
     const sol=Number(native.value)/1e9;
     const tokenMap=new Map();
-    for(const account of (tokenResult.value||[])){
+    for(const account of [...(legacyTokens.value||[]),...(token2022.value||[])]){
       const info=account.account?.data?.parsed?.info;
       if(!info?.mint)continue;
       const amount=Number(info.tokenAmount?.uiAmountString||0);
@@ -239,7 +240,7 @@ async function refreshWallet(){
     assets.sort((a,b)=>b.valueUsd-a.valueUsd);
     const total=assets.reduce((sum,a)=>sum+a.valueUsd,0);
     setText("wallet-balance",fmtQty(sol)+" SOL");
-    setText("wallet-total",assets.some(a=>a.price>0)?"$"+total.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):"Price unavailable");
+    const hasUnpriced=assets.some(a=>a.amount>0&&!a.price);setText("wallet-total",assets.some(a=>a.price>0)?"$"+total.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+(hasUnpriced?"+":""):"Price unavailable");
     setText("wallet-updated","Live RPC balance · "+new Date().toLocaleTimeString()+" · USD values are estimates");
     setText("wallet-token-count",tokens.length+" SPL token mints with non-zero balances");
     const rows=assets.filter(a=>a.amount>0).slice(0,15);
