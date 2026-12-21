@@ -32,7 +32,7 @@ function bestPairs(pairs) {
 
 const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
-function jupiterAuditPass(token) {
+export function jupiterAuditPass(token) {
   const audit = token?.audit || {};
   const concentration = Number(audit.topHoldersPercentage);
   return token?.audit?.isSus !== true &&
@@ -42,7 +42,7 @@ function jupiterAuditPass(token) {
     concentration <= 35;
 }
 
-function assessCandidate(pair, metadata, now) {
+export function assessCandidate(pair, metadata, now = Date.now()) {
   const ageHours = pairAgeHours(pair, now);
   const liquidityUsd = finite(pair.liquidity?.usd);
   const volume24hUsd = finite(pair.volume?.h24);
@@ -194,7 +194,7 @@ export async function getSplProposal({ candidates, state }) {
   const key = process.env.OPENROUTER_API_KEY;
   if (!key) return { action: "HOLD", confidence: 1, mint: null, reason: "OpenRouter is not configured.", ai: { status: "not_configured", model } };
   const eligible = candidates.filter(item => item.eligible).slice(0, 8);
-  if (!eligible.length && state.positions.length === 0) return { action: "HOLD", confidence: 1, mint: null, reason: "No tokens passed the liquidity, activity and age filters.", ai: { status: "skipped", model, detail: "No eligible candidates or open positions; AI call skipped." } };
+  if (!eligible.length && state.positions.length === 0) return { action: "HOLD", confidence: 1, mint: null, reason: "No tokens passed the market-quality and Jupiter risk checks.", ai: { status: "skipped", model, detail: "No eligible candidates or open positions; AI call skipped." } };
   const started = Date.now();
   try {
     const response = await fetch(AI_URL, {
