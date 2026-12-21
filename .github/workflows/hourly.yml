@@ -1,14 +1,6 @@
 name: Hourly Paper Agent
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/hourly.yml"
-      - "src/**"
-      - "test/**"
-      - "package.json"
-      - "config.json"
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
