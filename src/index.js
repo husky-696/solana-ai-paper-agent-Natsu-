@@ -120,6 +120,7 @@ try {
   console.log(JSON.stringify({
     timestamp: now.toISOString(),
     prices,
+    ai: proposal.ai || null,
     decision,
     confidence: proposal.confidence,
     note,
