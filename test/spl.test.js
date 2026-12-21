@@ -100,6 +100,7 @@ test("Jupiter audit gate requires disabled authorities and bounded holder concen
   assert.equal(jupiterAuditPass(safeMetadata), true);
   assert.equal(jupiterAuditPass({ ...safeMetadata, audit: { ...safeMetadata.audit, freezeAuthorityDisabled: false } }), false);
   assert.equal(jupiterAuditPass({ ...safeMetadata, audit: { ...safeMetadata.audit, topHoldersPercentage: 61 } }), false);
+  assert.equal(jupiterAuditPass({ ...safeMetadata, audit: { ...safeMetadata.audit, topHoldersPercentage: null } }), false);
   assert.equal(jupiterAuditPass({ ...safeMetadata, audit: { ...safeMetadata.audit, isSus: true } }), false);
 });
 
