@@ -6,7 +6,11 @@ export function executePaperTrade(action, state, price, config, now = new Date()
   const slippageRate = config.slippagePct / 100;
 
   if (action === "BUY_SOL") {
-    const spend = Math.min(requestedUsd, state.cashUsd / (1 + feeRate));
+    const reserveUsd = equity * ((config.cashReservePct ?? 0) / 100);
+    const cashAvailable = Math.max(0, state.cashUsd - reserveUsd);
+    const exposureLimitUsd = equity * ((config.maxExposurePct ?? 100) / 100);
+    const exposureRoomUsd = Math.max(0, exposureLimitUsd - state.sol * price);
+    const spend = Math.min(requestedUsd, cashAvailable / (1 + feeRate), exposureRoomUsd);
     if (spend < 0.5) return { state, trade: null };
     const fee = spend * feeRate;
     const effectivePrice = price * (1 + slippageRate);
