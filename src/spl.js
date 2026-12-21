@@ -134,15 +134,10 @@ export async function scanSplTokens({ heldMints = [], now = Date.now() } = {}) {
   }
 
   const addressList = [...addresses].slice(0, 120);
-  const pairChunks = [];
-  for (let i = 0; i < addressList.length; i += 30) {
-    try {
-      const data = await getJson(PAIR_URL + addressList.slice(i, i + 30).join(","));
-      if (Array.isArray(data)) pairChunks.push(...data);
-    } catch {
-      // One failed chunk should not discard successful market data from other chunks.
-    }
-  }
+  const chunks = [];
+  for (let i = 0; i < addressList.length; i += 30) chunks.push(addressList.slice(i, i + 30));
+  const pairResults = await Promise.allSettled(chunks.map(chunk => getJson(PAIR_URL + chunk.join(","))));
+  const pairChunks = pairResults.flatMap(result => result.status === "fulfilled" && Array.isArray(result.value) ? result.value : []);
   const heldSet = new Set(heldMints);
   const pairs = bestPairs(pairChunks).sort((a, b) => Number(heldSet.has(b.baseToken.address)) - Number(heldSet.has(a.baseToken.address)) || (finite(b.liquidity?.usd) + finite(b.volume?.h24)) - (finite(a.liquidity?.usd) + finite(a.volume?.h24)));
   if (!pairs.length) throw new Error("No Solana token pairs were returned by the market feed.");
