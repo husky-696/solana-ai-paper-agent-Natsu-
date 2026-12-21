@@ -53,3 +53,11 @@ Both engines are simulation-only. The SPL scanner is selective and may return no
 The SPL discovery feed is not a complete list of every Solana token. Jupiter verification and audit metadata are screening signals, not endorsements or guarantees. Tokens without the required Jupiter metadata, disabled mint/freeze authorities, or acceptable holder concentration are excluded from eligibility. These checks still cannot prove a token is safe, liquid at a simulated fill, or free from manipulation. Treat all displayed returns as hypothetical; hourly snapshots cannot establish consistent profitability.
 
 This is a learning project, not investment advice or a reliable trading system. AI outputs can be wrong, public APIs can rate-limit, and simulated fills do not represent real execution.
+
+## Short-horizon paper evaluation
+
+- The SPL dashboard displays a token only when the AI proposes it, the scanner confirms it is eligible, and the independent paper risk engine accepts the simulated BUY.
+- Scanner pair requests run concurrently to reduce scan latency.
+- Forward signal replay records 30-minute, 1-hour, and 4-hour outcomes for model-proposed entries. Estimated round-trip fees and slippage are deducted from those observations.
+- This is forward paper evaluation, not a historical backtest. It needs time to collect observations and does not predict or guarantee future performance.
+- Live execution remains disabled; no wallet signing or real swaps are available.
