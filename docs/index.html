@@ -33,13 +33,53 @@
     .notice{margin-top:18px;padding:12px 14px;border:1px solid #eceef1;border-radius:12px;color:#858c98;font-size:11px;line-height:1.6;background:#fff}
     @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main-grid{grid-template-columns:1fr}}
     @media(max-width:520px){.shell{padding:22px 15px 38px}header{margin-bottom:27px}.intro h2{font-size:23px}.card{padding:16px}.metric{font-size:24px}.chart-wrap{height:190px}.footer{flex-direction:column}}
-  </style>
+  
+    /* Dark mode is the default; the toggle switches to the original light palette. */
+    body{background:#0b0d12;color:#e8eaf0}
+    .mark{background:#f1f2f6;color:#11131a}
+    .status,.card,.notice,.refresh{background:#131720;border-color:#252b37;color:#c5cad4}
+    .sub,.intro p,.metric-label,.meta,.section-head span,.eyebrow,.kv span:first-child,.footer,th,.empty{color:#8d96a6}
+    .intro h2,.section-head h3,.metric,.decision strong{color:#edf0f6}
+    .kv{border-color:#252b37}.reason{background:#1a202b;color:#c0c7d3}
+    td{color:#c2c8d3;border-color:#222936}th{border-color:#252b37}
+    .refresh:hover{background:#202735}.pill{background:#242b38;color:#c8ced9}
+    .notice{color:#929bab}.positive{color:#49c99a}.negative{color:#ff7b83}
+    .wallet-row,.market-search{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+    .wallet-input-wrap{flex:1;min-width:220px}.wallet-input-wrap label{display:block;font-size:11px;color:#8d96a6;margin-bottom:7px}
+    input{width:100%;min-width:0;border:1px solid #303848;border-radius:9px;background:#0d1119;color:#e8eaf0;padding:11px 12px;font:inherit;font-size:12px;outline:none}
+    input:focus{border-color:#8278e8}.wallet-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+    .wallet-address{font-size:13px;font-family:ui-monospace,monospace;margin-top:12px;overflow-wrap:anywhere;color:#d7dbea}
+    .wallet-error{font-size:11px;color:#ff9298;margin-top:9px;min-height:14px}
+    .market-search input{flex:1}.engine-note{font-size:11px;color:#929bab;line-height:1.6;margin:12px 0 6px}
+    .engine-note strong{color:#e1dfff}.token-results{margin-top:12px}
+    .token-row{display:grid;grid-template-columns:minmax(130px,1.3fr) repeat(3,minmax(80px,.7fr));gap:12px;align-items:center;padding:13px 4px;border-bottom:1px solid #252b37;font-size:11px}
+    .token-row:last-child{border:0}.token-name{font-weight:650;color:#e5e8ef;font-size:12px}.token-sub{color:#8791a2;margin-top:4px;font-size:10px;overflow-wrap:anywhere}
+    .token-value{color:#d2d7e1;font-variant-numeric:tabular-nums}.token-value small{display:block;color:#8791a2;margin-bottom:4px}
+    .token-link{color:#b5adff;text-decoration:none}.token-link:hover{text-decoration:underline}
+    [data-theme="light"] body{background:#f7f8fa;color:#17191f}
+    [data-theme="light"] .mark{background:#17191f;color:#fff}
+    [data-theme="light"] .status,[data-theme="light"] .card,[data-theme="light"] .notice,[data-theme="light"] .refresh{background:#fff;border-color:#e7e9ed;color:#525966}
+    [data-theme="light"] .intro h2,[data-theme="light"] .section-head h3,[data-theme="light"] .metric,[data-theme="light"] .decision strong{color:#17191f}
+    [data-theme="light"] .sub,[data-theme="light"] .intro p,[data-theme="light"] .metric-label,[data-theme="light"] .meta,[data-theme="light"] .section-head span,[data-theme="light"] .eyebrow,[data-theme="light"] .kv span:first-child,[data-theme="light"] .footer,[data-theme="light"] th,[data-theme="light"] .empty{color:#9298a3}
+    [data-theme="light"] .kv,[data-theme="light"] td,[data-theme="light"] th{border-color:#eef0f3}
+    [data-theme="light"] .reason{background:#f8f9fb;color:#6f7784}
+    [data-theme="light"] td{color:#4f5662}
+    [data-theme="light"] .pill{background:#f1f2f5;color:#626a77}
+    [data-theme="light"] .notice{color:#858c98}
+    [data-theme="light"] input{background:#fff;color:#17191f;border-color:#dfe3e9}
+    [data-theme="light"] .wallet-address,[data-theme="light"] .token-name{color:#303642}
+    [data-theme="light"] .token-row{border-color:#eef0f3}
+    [data-theme="light"] .token-value{color:#4f5662}
+    [data-theme="light"] .token-sub,[data-theme="light"] .token-value small,[data-theme="light"] .engine-note{color:#858c98}
+    [data-theme="light"] .engine-note strong{color:#665cc7}
+    @media(max-width:600px){.wallet-stats{grid-template-columns:1fr}.token-row{grid-template-columns:minmax(110px,1fr) repeat(2,minmax(65px,.65fr))}.token-row .token-liquidity{display:none}}
+\n  </style>
 </head>
 <body>
   <main class="shell">
     <header>
       <div class="brand"><div class="mark">N</div><div><h1>Natsu</h1><div class="sub">Paper trading monitor</div></div></div>
-      <div class="status" id="agent-status"><i class="dot"></i><span id="status-label">Loading agent status</span></div>
+      <button class="refresh" id="theme-toggle" type="button">Light mode</button><div class="status" id="agent-status"><i class="dot"></i><span id="status-label">Loading agent status</span></div>
     </header>
     <section class="intro"><div class="eyebrow">Overview / SOL · USD</div><h2>Your simulation, at a glance.</h2><p>Read-only monitoring · Scheduled agent runs · No real transactions</p></section>
     <section class="grid">
@@ -48,12 +88,12 @@
       <article class="card"><div class="metric-label">Latest AI decision</div><div class="metric" id="decision">—</div><div class="meta" id="confidence">Waiting for run</div></article>
       <article class="card"><div class="metric-label">Simulated trades</div><div class="metric" id="trade-count">—</div><div class="meta">Recorded in paper portfolio</div></article>
     </section>
-    <section class="section main-grid">
+    <section class="section card" id="wallet-card"><div class="section-head"><h3>On-chain wallet monitor</h3><span>Read-only · Solana mainnet</span></div><div class="wallet-row"><div class="wallet-input-wrap"><label for="wallet-address">Public wallet address</label><input id="wallet-address" autocomplete="off" spellcheck="false" placeholder="Paste a public Solana address" /></div><button class="refresh" id="wallet-save">Monitor address</button></div><div class="wallet-stats"><div><div class="metric-label">Live SOL balance</div><div class="metric" id="wallet-balance">— SOL</div><div class="meta" id="wallet-updated">No address configured</div></div><div><div class="metric-label">Address</div><div class="wallet-address" id="wallet-short">Not set</div><div class="meta">Only the public address is used. No signing or transactions.</div></div></div><div class="wallet-error" id="wallet-error" role="status"></div></section>\n    <section class="section main-grid">
       <article class="card chart-card"><div class="section-head"><h3>Portfolio history</h3><span id="history-label">Saved agent snapshots</span></div><div class="chart-wrap"><canvas id="chart" aria-label="Portfolio equity history chart"></canvas></div><div class="legend"><span><i></i>Portfolio equity</span></div></article>
       <article class="card"><div class="section-head"><h3>Latest agent decision</h3><span id="run-time">—</span></div><div class="decision"><strong id="decision-large">—</strong><span class="pill">PAPER MODE</span></div><div class="reason" id="reason">Waiting for the first dashboard snapshot.</div><div style="margin-top:12px"><div class="kv"><span>Proposed action</span><span id="proposed">—</span></div><div class="kv"><span>Risk checks</span><span id="risk">—</span></div><div class="kv"><span>Last trade</span><span id="last-trade">None</span></div></div></article>
     </section>
     <section class="section card"><div class="section-head"><h3>Portfolio breakdown</h3><span>Hypothetical balances only</span></div><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:12px"><div><div class="metric-label">Cash balance</div><div class="metric" style="font-size:21px" id="cash">$—</div></div><div><div class="metric-label">SOL holdings</div><div class="metric" style="font-size:21px" id="sol-holdings">—</div></div><div><div class="metric-label">Peak equity</div><div class="metric" style="font-size:21px" id="peak">$—</div></div></div></section>
-    <section class="section card"><div class="section-head"><h3>Recent simulated trades</h3><span>Latest 50 saved trades</span></div><div class="table-wrap"><table><thead><tr><th>Time</th><th>Action</th><th>Price</th><th>Notional</th><th>Fee</th></tr></thead><tbody id="trades"><tr><td colspan="5" class="empty">No trades recorded yet.</td></tr></tbody></table></div></section>
+    <section class="section card" id="market-explorer"><div class="section-head"><h3>Solana token explorer</h3><span>Live market data · read-only</span></div><div class="market-search"><input id="token-query" placeholder="Search token name, ticker, or mint address (e.g. BONK)" /><button class="refresh" id="token-search">Search markets</button></div><div class="engine-note">Current Natsu paper engine: <strong>SOL only</strong>. This explorer lets you inspect Solana tokens; it does not place or simulate token trades yet.</div><div id="token-results" class="token-results"><div class="empty">Search for a token to inspect its Solana markets.</div></div></section>\n    <section class="section card"><div class="section-head"><h3>Recent simulated trades</h3><span>Latest 50 saved trades</span></div><div class="table-wrap"><table><thead><tr><th>Time</th><th>Asset</th><th>Action</th><th>Price</th><th>Notional</th><th>Fee</th></tr></thead><tbody id="trades"><tr><td colspan="5" class="empty">No simulated trades recorded yet.</td></tr></tbody></table></div></section>
     <div class="notice">Educational simulation only. Values are historical snapshots from Natsu's GitHub Actions runs. The chart updates after each successful agent run; this page refreshes its saved data automatically every 60 seconds. Market prices shown here are the last price fetched by the agent, not a streaming quote.</div>
     <div class="footer"><span id="updated">Last dashboard refresh: —</span><button class="refresh" id="refresh">Refresh now</button></div>
   </main>
@@ -103,7 +143,7 @@ function render(data){
   setText("peak",money(p.peakEquityUsd));
   setText("last-trade",data.trade?dateText(data.trade.at):((data.trades||[]).length?dateText(data.trades[data.trades.length-1].at):"None"));
   const trades=(data.trades||[]).slice().reverse();
-  $("trades").innerHTML=trades.length?trades.slice(0,12).map(t=>"<tr><td>"+dateText(t.at)+"</td><td>"+String(t.action||"—")+"</td><td>"+money(t.priceUsd)+"</td><td>"+money(t.usd)+"</td><td>"+money(t.feeUsd)+"</td></tr>").join(""):'<tr><td colspan="5" class="empty">No simulated trades recorded yet. HOLD is a valid agent decision.</td></tr>';
+  $("trades").innerHTML=trades.length?trades.slice(0,12).map(t=>"<tr><td>"+dateText(t.at)+"</td><td>"+String(t.tokenSymbol||"SOL")+"</td><td>"+String(t.action||"—")+"</td><td>"+money(t.priceUsd)+"</td><td>"+money(t.usd)+"</td><td>"+money(t.feeUsd)+"</td></tr>").join(""):'<tr><td colspan="5" class="empty">No simulated trades recorded yet. HOLD is a valid agent decision.</td></tr>';
   const history=Array.isArray(data.history)?data.history:[];
   window.__natsuHistory=history;
   setText("history-label",history.length+" saved snapshots");
@@ -120,7 +160,84 @@ async function refresh(){
     setText("updated","Dashboard refreshed · "+new Date().toLocaleTimeString());
   }catch(error){setText("status-label","Unable to load agent data");$("agent-status").classList.add("stale");setText("updated",error.message);}
 }
-$("refresh").addEventListener("click",refresh);
+
+const THEME_KEY="natsu-theme";
+function applyTheme(theme){
+  document.documentElement.dataset.theme=theme;
+  const dark=theme==="dark";
+  $("theme-toggle").textContent=dark?"Light mode":"Dark mode";
+  document.querySelector('meta[name="theme-color"]').content=dark?"#0b0d12":"#f7f8fa";
+}
+const savedTheme=localStorage.getItem(THEME_KEY)||"dark";
+applyTheme(savedTheme);
+$("theme-toggle").addEventListener("click",()=>{
+  const next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+  localStorage.setItem(THEME_KEY,next);applyTheme(next);
+});
+
+// Read-only wallet monitor. The public address stays in this browser only.
+const WALLET_KEY="natsu-public-solana-address";
+const SOLANA_RPC="https://api.mainnet-beta.solana.com";
+const shortAddress=(s)=>s.length>16?s.slice(0,6)+"…"+s.slice(-6):s;
+async function refreshWallet(){
+  const address=localStorage.getItem(WALLET_KEY)||"";
+  if(!address){setText("wallet-balance","— SOL");setText("wallet-updated","No address configured");setText("wallet-short","Not set");return;}
+  setText("wallet-short",shortAddress(address));setText("wallet-updated","Checking Solana mainnet…");
+  try{
+    const response=await fetch(SOLANA_RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"getBalance",params:[address,{commitment:"confirmed"}]}),signal:AbortSignal.timeout(12000)});
+    if(!response.ok)throw new Error("RPC HTTP "+response.status);
+    const payload=await response.json();if(payload.error)throw new Error(payload.error.message||"RPC request failed");
+    const sol=Number(payload.result?.value)/1e9;if(!Number.isFinite(sol))throw new Error("Invalid balance response");
+    setText("wallet-balance",sol.toLocaleString("en-US",{maximumFractionDigits:8})+" SOL");
+    setText("wallet-updated","Confirmed balance · "+new Date().toLocaleTimeString());
+    setText("wallet-error","");
+  }catch(error){setText("wallet-updated","Balance unavailable · retrying later");setText("wallet-error",error.message+" · Public RPCs can rate-limit. Try again shortly.");}
+}
+const walletInput=$("wallet-address");
+walletInput.value=localStorage.getItem(WALLET_KEY)||"";
+$("wallet-save").addEventListener("click",()=>{
+  const address=walletInput.value.trim();
+  if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(address)){setText("wallet-error","Enter a valid-looking Solana public address (32–44 Base58 characters).");return;}
+  localStorage.setItem(WALLET_KEY,address);setText("wallet-error","");refreshWallet();
+});
+refreshWallet();setInterval(refreshWallet,60000);
+
+// DexScreener market search is read-only and never triggers a paper or real order.
+function tokenRow(pair){
+  const base=pair.baseToken||{},symbol=String(base.symbol||"TOKEN"),name=String(base.name||"Unknown token");
+  const price=Number(pair.priceUsd),change=Number(pair.priceChange?.h24),liq=Number(pair.liquidity?.usd),vol=Number(pair.volume?.h24);
+  const mint=String(base.address||"");
+  const row=document.createElement("div");row.className="token-row";
+  const identity=document.createElement("div");
+  const title=document.createElement("div");title.className="token-name";title.textContent=name+" · "+symbol;identity.appendChild(title);
+  const sub=document.createElement("div");sub.className="token-sub";sub.textContent=(pair.quoteToken?.symbol||"")+"/USD · "+shortAddress(mint);identity.appendChild(sub);
+  const priceEl=document.createElement("div");priceEl.className="token-value";priceEl.innerHTML="<small>Price</small>";const priceText=document.createElement("span");priceText.textContent=Number.isFinite(price)?"$"+price.toPrecision(6):"—";priceEl.appendChild(priceText);
+  const changeEl=document.createElement("div");changeEl.className="token-value";changeEl.innerHTML="<small>24h change</small>";const changeText=document.createElement("span");changeText.textContent=Number.isFinite(change)?(change>0?"+":"")+change.toFixed(2)+"%":"—";changeText.className=change>=0?"positive":"negative";changeEl.appendChild(changeText);
+  const liqEl=document.createElement("div");liqEl.className="token-value token-liquidity";liqEl.innerHTML="<small>Liquidity · 24h vol</small>";const liqText=document.createElement("span");liqText.textContent=(Number.isFinite(liq)?money(liq):"—")+" · "+(Number.isFinite(vol)?money(vol):"—");liqEl.appendChild(liqText);
+  row.append(identity,priceEl,changeEl,liqEl);
+  if(pair.url){const link=document.createElement("a");link.className="token-link";link.href=pair.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="DexScreener ↗";link.style.gridColumn="1 / -1";link.style.fontSize="10px";row.appendChild(link);}
+  return row;
+}
+async function searchTokens(){
+  const query=$("token-query").value.trim();
+  if(!query){setText("token-results","");$("token-results").innerHTML='<div class="empty">Enter a token name, ticker, or mint address.</div>';return;}
+  $("token-results").innerHTML='<div class="empty">Searching Solana markets…</div>';
+  try{
+    const response=await fetch("https://api.dexscreener.com/latest/dex/search?q="+encodeURIComponent(query),{signal:AbortSignal.timeout(12000)});
+    if(!response.ok)throw new Error("Market API HTTP "+response.status);
+    const payload=await response.json();
+    const pairs=(payload.pairs||[]).filter(p=>p.chainId==="solana"&&p.baseToken?.address);
+    pairs.sort((a,b)=>Number(b.liquidity?.usd||0)-Number(a.liquidity?.usd||0));
+    const unique=[];const seen=new Set();
+    for(const pair of pairs){const id=pair.baseToken.address;if(!seen.has(id)){seen.add(id);unique.push(pair);}if(unique.length===8)break;}
+    $("token-results").replaceChildren();
+    if(!unique.length){$("token-results").innerHTML='<div class="empty">No Solana pairs found for that search.</div>';return;}
+    for(const pair of unique)$("token-results").appendChild(tokenRow(pair));
+  }catch(error){$("token-results").textContent="Could not load token markets: "+error.message;}
+}
+$("token-search").addEventListener("click",searchTokens);
+$("token-query").addEventListener("keydown",event=>{if(event.key==="Enter")searchTokens();});
+\n$("refresh").addEventListener("click",refresh);
 window.addEventListener("resize",()=>{try{drawChart(window.__natsuHistory||[])}catch{}});
 refresh();setInterval(refresh,60000);
 </script>
