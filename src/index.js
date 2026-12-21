@@ -58,7 +58,7 @@ try {
     Object.assign(splState, splResult.state);
     if (splResult.trade) splState.trades.push(splResult.trade);
     splState.trades = splState.trades.slice(-200);
-    await writeFile(splStatePath, JSON.stringify(splState, null, 2) + "\\n");
+    await writeFile(splStatePath, JSON.stringify(splState, null, 2) + "\n");
     splSnapshot = {
       status: "ok",
       scannedAt: now.toISOString(),
