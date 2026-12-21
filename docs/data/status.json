@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "mode": "paper",
+  "timestamp": "2026-12-21T19:19:37.521Z",
+  "prices": {
+    "SOL": 57.26,
+    "USDC": 1,
+    "fetchedAt": "2026-12-21T19:19:37.521Z"
+  },
+  "decision": {
+    "action": "HOLD",
+    "proposedAction": "HOLD",
+    "confidence": 0.55,
+    "reason": "No market signal or trend data provided; price alone is insufficient to justify a simulated SOL trade.",
+    "riskAllowed": false,
+    "riskReason": "Model chose HOLD"
+  },
+  "portfolio": {
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "startingEquityUsd": 5,
+    "peakEquityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0,
+    "cashHoldBaselineUsd": 5
+  },
+  "trade": null,
+  "tradeCount": 0,
+  "trades": [],
+  "history": [
+    {
+      "timestamp": "2026-12-21T19:19:37.521Z",
+      "equityUsd": 5,
+      "solPriceUsd": 57.26,
+      "pnlUsd": 0
+    }
+  ]
+}
