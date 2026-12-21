@@ -4,8 +4,10 @@ import { getProposal } from "./strategy.js";
 import { validateProposal } from "./risk.js";
 import { executePaperTrade } from "./paper.js";
 import { scanSplTokens, getSplProposal, executeSplPaperProposal, markSplPortfolio } from "./spl.js";
+import { assertPaperOnly } from "./execution.js";
 
 const config = JSON.parse(await readFile(new URL("../config.json", import.meta.url), "utf8"));
+const execution = assertPaperOnly(config);
 const statePath = new URL("../data/state.json", import.meta.url);
 const metricsPath = new URL("../data/metrics.json", import.meta.url);
 const dashboardPath = new URL("../docs/data/status.json", import.meta.url);
@@ -113,7 +115,8 @@ try {
   const latest = history.at(-1);
   const dashboardSnapshot = {
     schemaVersion: 1,
-    mode: "paper",
+    mode: execution.mode,
+    execution,
     timestamp: now.toISOString(),
     prices: { SOL: prices.SOL, USDC: prices.USDC, market: prices.market || {}, fetchedAt: prices.fetchedAt },
     ai: proposal.ai || { status: "unknown", provider: "OpenRouter", detail: "No AI status was returned." },
@@ -146,7 +149,8 @@ try {
   };
   await writeFile(dashboardPath, JSON.stringify(dashboardSnapshot, null, 2) + "\n");
 
-  console.log("=== SOLANA PAPER AGENT (NO REAL TRANSACTIONS) ===");
+  console.log("=== SOLANA PAPER AGENT (LIVE EXECUTION LOCKED) ===");
+  console.log("Execution mode:", execution.mode, "| liveEnabled:", execution.liveEnabled);
   console.log(JSON.stringify({
     timestamp: now.toISOString(),
     prices,
