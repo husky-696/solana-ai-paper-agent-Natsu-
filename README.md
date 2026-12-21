@@ -6,7 +6,7 @@ Natsu is an educational **paper-only research simulator** with separate SOL and 
 
 ## What it does
 
-- Hourly scheduled paper-agent runs and manual runs from GitHub Actions.
+- 30-minute scheduled paper-agent runs and manual runs from GitHub Actions.
 - SOL price, 1-hour/24-hour change, volume and liquidity from DexScreener, with CoinGecko price fallback.
 - Hybrid decision pipeline: OpenRouter proposes a structured decision; deterministic scanner, proposal validation, risk limits and paper executor independently decide whether a simulated trade is allowed.
 - Shared OpenRouter client with strict JSON Schema output, provider parameter compatibility routing, timeout handling and fail-closed HOLD behavior.
