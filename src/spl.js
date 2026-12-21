@@ -34,6 +34,7 @@ const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
 export function jupiterAuditPass(token) {
   const audit = token?.audit || {};
+  if (audit.topHoldersPercentage == null) return false;
   const concentration = Number(audit.topHoldersPercentage);
   return token?.audit?.isSus !== true &&
     audit.mintAuthorityDisabled === true &&
