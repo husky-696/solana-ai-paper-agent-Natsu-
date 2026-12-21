@@ -147,11 +147,16 @@ async function refreshWallet(){
  setText("wallet-short",short(WALLET_ADDRESS)+" · public address");
  setText("wallet-updated","Reading confirmed chain balances…");
  try{
-  const [native,legacy,token22]=await Promise.all([
+  const [nativeResult,legacyResult,token22Result]=await Promise.allSettled([
    rpc("getBalance",[WALLET_ADDRESS,{commitment:"confirmed"}]),
    rpc("getTokenAccountsByOwner",[WALLET_ADDRESS,{programId:LEGACY},{encoding:"jsonParsed",commitment:"confirmed"}]),
    rpc("getTokenAccountsByOwner",[WALLET_ADDRESS,{programId:TOKEN2022},{encoding:"jsonParsed",commitment:"confirmed"}])
   ]);
+  if(nativeResult.status!=="fulfilled")throw nativeResult.reason;
+  const native=nativeResult.value;
+  const legacy=legacyResult.status==="fulfilled"?legacyResult.value:{value:[]};
+  const token22=token22Result.status==="fulfilled"?token22Result.value:{value:[]};
+  const tokenReadWarning=[legacyResult,token22Result].some(v=>v.status==="rejected");
   const sol=Number(native.value)/1e9,byMint=new Map();
   for(const a of [...(legacy.value||[]),...(token22.value||[])]){
    const info=a.account?.data?.parsed?.info;if(!info?.mint)continue;
@@ -166,6 +171,7 @@ async function refreshWallet(){
   setText("wallet-balance",qty(sol)+" SOL");
   setText("wallet-total",priced?"$"+total.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+(unpriced?"+":""):"Price unavailable");
   setText("wallet-updated","Live confirmed balance · "+new Date().toLocaleTimeString()+" · USD estimate");
+  if(tokenReadWarning)setText("wallet-error","Native SOL is live; one token-account program could not be read.");
   const rows=assets.filter(a=>a.amount>0).slice(0,10);
   $("wallet-assets").innerHTML=rows.length?'<table><thead><tr><th>Asset</th><th>Balance</th><th>Price</th><th>Value</th></tr></thead><tbody>'+rows.map(a=>'<tr><td><strong>'+String(a.symbol).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</strong><div class="token-sub">'+(a.isSol?"Native SOL":short(a.mint))+'</div></td><td>'+qty(a.amount)+'</td><td>'+(a.price?money(a.price):"—")+'</td><td>'+(a.price?money(a.value):"Unpriced")+'</td></tr>').join("")+'</tbody></table>':'<div class="empty">No non-zero SOL or SPL token balances found.</div>';
   setText("wallet-error","");
