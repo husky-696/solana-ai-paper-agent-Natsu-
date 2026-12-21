@@ -143,3 +143,15 @@ test("SPL drawdown guard uses peak equity rather than only starting balance", ()
   assert.equal(result.trade, null);
   assert.match(result.reason, /drawdown guard/);
 });
+
+
+test("SPL scanner rejects candidates when short-term market data is missing", () => {
+  const now = Date.parse("2026-01-05T00:00:00Z");
+  const result = assessCandidate(
+    marketPair({ priceChange: { h24: 8 } }),
+    safeMetadata,
+    now
+  );
+  assert.equal(result.eligible, false);
+  assert.equal(result.filters.volatility, false);
+});
