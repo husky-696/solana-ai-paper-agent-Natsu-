@@ -30,7 +30,7 @@ jobs:
       - name: Run paper agent
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL || 'openrouter/auto' }}
         run: npm start
       - name: Save simulated portfolio and dashboard history safely
         run: |
