@@ -14,7 +14,8 @@ An educational **paper-trading simulator**. It reads public SOL/USDC prices, opt
 - Simulated fees and slippage.
 - Persistent simulated portfolio and trade history in `data/state.json`.
 - Compact per-run dashboard history in `data/metrics.json` (last 500 successful runs).
-- Minimal, read-only dashboard in `dashboard/index.html`, refreshed automatically every 60 seconds.
+- Minimal, read-only dashboard in `docs/index.html`, refreshed automatically every 60 seconds.
+- Dashboard snapshot in `docs/data/status.json`, updated after every successful agent run.
 - Node.js tests for paper execution, risk checks, and malformed AI responses.
 - Automatic checks on code changes; paper-data commits do not retrigger the agent workflow.
 
@@ -23,7 +24,7 @@ An educational **paper-trading simulator**. It reads public SOL/USDC prices, opt
 The dashboard is a static GitHub Pages site. It reads only the public simulation files in this repository; it cannot control the agent or submit trades.
 
 1. Open **Settings → Pages** in the repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**? No — choose **GitHub Actions** as the source.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 3. The `Deploy Natsu Dashboard` workflow will publish the site after the dashboard files are pushed. You can also run it from **Actions → Deploy Natsu Dashboard → Run workflow**.
 4. Your dashboard URL will be `https://husky-696.github.io/solana-ai-paper-agent-Natsu-/`.
 
