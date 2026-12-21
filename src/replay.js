@@ -3,7 +3,7 @@ const FEE_RATE = 0.002;
 const SLIPPAGE_RATE = 0.005;
 
 export function updateSignalOutcomes(ledger, candidates, now = new Date()) {
-  const prices = new Map(candidates.filter(item => item?.eligible && Number(item.priceUsd) > 0).map(item => [item.mint, Number(item.priceUsd)]));
+  const prices = new Map(candidates.filter(item => item?.mint && Number(item.priceUsd) > 0).map(item => [item.mint, Number(item.priceUsd)]));
   for (const signal of ledger.signals || []) {
     const price = prices.get(signal.mint);
     if (!(price > 0)) continue;
