@@ -33,18 +33,8 @@ h1{font-size:16px;letter-spacing:-.4px;margin:0}.sub{font-size:11px;color:var(--
   <div class="brand"><div class="mark">N</div><div><h1>Natsu</h1><div class="sub">Solana research · paper mode</div></div></div>
   <div class="head-actions"><div class="status stale" id="agent-status"><i class="dot"></i><span id="status-label">Connecting</span></div><button class="btn" id="theme-toggle">Light</button></div>
 </header>
-<section class="intro"><div class="eyebrow">Paper research monitor</div><h2>One clear view.</h2><p>On-chain wallet data and simulated strategy performance are kept separate.</p><div class="reason" style="margin-top:12px">PAPER MODE · Live execution is disabled. No wallet signing or swap submission exists.</div></section>
+<section class="intro"><div class="eyebrow">Paper research monitor</div><h2>One clear view.</h2><p>Short-horizon research, one selected entry, and paper results.</p><div class="reason" style="margin-top:12px">PAPER MODE · Live execution is disabled. No wallet signing or swap submission exists.</div></section>
 
-<section class="card">
-  <div class="section-head"><h3>Wallet</h3><span>Solana mainnet · read-only</span></div>
-  <div class="wallet-top">
-    <div><div class="label">Estimated value</div><div class="big" id="wallet-total">—</div><div class="meta" id="wallet-updated">Reading directly from Solana RPC…</div></div>
-    <div><div class="label">Native SOL</div><div class="big" id="wallet-balance">— SOL</div><div class="meta">Confirmed balance</div></div>
-  </div>
-  <div class="wallet-address" id="wallet-short">Loading address…</div>
-  <div class="wallet-table" id="wallet-assets"><div class="empty">Fetching live token accounts…</div></div>
-  <div class="error" id="wallet-error" role="status"></div>
-</section>
 
 <section class="section metrics">
   <article class="card"><div class="label">Paper equity</div><div class="metric" id="equity">—</div><div class="meta" id="pnl">Saved simulation</div></article>
@@ -65,12 +55,14 @@ h1{font-size:16px;letter-spacing:-.4px;margin:0}.sub{font-size:11px;color:var(--
     <div><div class="label">Eligible tokens</div><div class="metric" id="spl-eligible">—</div><div class="meta" id="spl-total">Discovery results</div></div>
     <div><div class="label">SPL AI</div><div class="metric" id="spl-ai">—</div><div class="meta" id="spl-ai-meta">Waiting for analysis</div></div>
   </div>
-  <div class="section-head"><h3>Watchlist</h3><span>Filtered by liquidity and activity</span></div>
-  <div class="wallet-table" style="margin-top:0"><table><thead><tr><th>Token</th><th>Type</th><th>Price</th><th>Liquidity</th><th>24h volume</th><th>Score</th></tr></thead><tbody id="spl-candidates"><tr><td colspan="6" class="empty">Waiting for first scan.</td></tr></tbody></table></div>
+  <div class="section-head"><h3>Selected paper entry</h3><span>Only shown when AI proposes an eligible BUY</span></div>
+  <div class="wallet-table" style="margin-top:0"><table><thead><tr><th>Token</th><th>Price</th><th>Liquidity</th><th>24h volume</th><th>1h move</th></tr></thead><tbody id="spl-candidates"><tr><td colspan="5" class="empty">Waiting for first scan.</td></tr></tbody></table></div>
   <div class="section-head" style="margin-top:18px"><h3>Open paper positions</h3><span id="spl-position-count">0 open</span></div>
   <div class="wallet-table" style="margin-top:0"><table><thead><tr><th>Token</th><th>Amount</th><th>Entry</th><th>Mark</th></tr></thead><tbody id="spl-positions"><tr><td colspan="4" class="empty">No SPL paper positions.</td></tr></tbody></table></div>
   <div class="reason" id="spl-reason" style="margin-top:12px">SPL engine is waiting for its first run.</div>
 
+  <div class="section-head" style="margin-top:18px"><h3>Signal replay</h3><span>Forward observations · estimated round-trip costs included</span></div>
+  <div class="metrics" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px"><div><div class="label">30m samples</div><div class="metric" id="replay-30m">—</div><div class="meta" id="replay-30m-meta">Awaiting outcomes</div></div><div><div class="label">1h samples</div><div class="metric" id="replay-1h">—</div><div class="meta" id="replay-1h-meta">Awaiting outcomes</div></div><div><div class="label">4h samples</div><div class="metric" id="replay-4h">—</div><div class="meta" id="replay-4h-meta">Awaiting outcomes</div></div></div>
   <div class="section-head" style="margin-top:18px"><h3>Recent SPL paper trades</h3><span id="spl-trade-count">0 recorded</span></div>
   <div class="wallet-table" style="margin-top:0"><table><thead><tr><th>Time</th><th>Token</th><th>Action</th><th>Simulated size</th></tr></thead><tbody id="spl-trades"><tr><td colspan="4" class="empty">No SPL paper trades yet.</td></tr></tbody></table></div>
 
@@ -81,7 +73,6 @@ h1{font-size:16px;letter-spacing:-.4px;margin:0}.sub{font-size:11px;color:var(--
 </main>
 <script>
 const STATUS_URL="./data/status.json";
-const WALLET_ADDRESS="7fpHCsMDvN5bjnfT4V3FpVa2Vy9Aso9hh6wJ3MayBQop";
 const $=id=>document.getElementById(id);
 const setText=(id,value)=>{$(id).textContent=value;};
 const money=n=>Number.isFinite(Number(n))?"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):"—";
@@ -115,9 +106,10 @@ function renderSpl(spl){
  setText("spl-ai-meta",ai.detail||(ai.model||"AI status"));
  setText("spl-scan-meta",spl.status==="ok"?"Updated "+dateText(spl.scannedAt):"Scan "+(spl.status||"pending"));
  setText("spl-reason",spl.status==="error"?(spl.detail||"Scanner unavailable"):((spl.decision?.action||"HOLD")+" · "+(spl.decision?.reason||"No proposal")));
- $("spl-candidates").innerHTML=candidates.length?candidates.map(t=>"<tr><td><strong>"+esc(t.symbol)+"</strong><div class='token-sub'>"+esc(t.name)+" · "+esc(t.mint?.slice(0,5)+"…"+t.mint?.slice(-4))+"</div><div class='token-sub'>"+esc(t.filterReason||"No filter details")+"</div></td><td>"+esc(t.category)+(t.verified?" · verified":"")+"</td><td>"+money(t.priceUsd)+"</td><td>"+money(t.liquidityUsd)+"</td><td>"+money(t.volume24hUsd)+"</td><td>"+esc(t.score)+(t.eligible?" · pass":" · filtered")+"</td></tr>").join(""):'<tr><td colspan="6" class="empty">No scanner candidates returned.</td></tr>';
+ $("spl-candidates").innerHTML=candidates.length?candidates.map(t=>"<tr><td><strong>"+esc(t.symbol)+"</strong><div class=token-sub>"+esc(t.name)+" · "+esc(t.mint?.slice(0,5)+"…"+t.mint?.slice(-4))+"</div></td><td>"+money(t.priceUsd)+"</td><td>"+money(t.liquidityUsd)+"</td><td>"+money(t.volume24hUsd)+"</td><td>"+(t.change1hPct==null?"—":(t.change1hPct>=0?"+":"")+Number(t.change1hPct).toFixed(2)+"%")+"</td></tr>").join(""):'<tr><td colspan="5" class="empty">No BUY proposal this scan. No token is being presented as a trade.</td></tr>';
  $("spl-positions").innerHTML=positions.length?positions.map(p=>"<tr><td><strong>"+esc(p.symbol)+"</strong><div class='token-sub'>"+esc(p.mint.slice(0,5)+"…"+p.mint.slice(-4))+"</div></td><td>"+Number(p.amount).toLocaleString("en-US",{maximumFractionDigits:5})+"</td><td>"+money(p.entryPriceUsd)+"</td><td>"+money(p.currentPriceUsd)+"</td></tr>").join(""):'<tr><td colspan="4" class="empty">No SPL paper positions.</td></tr>';
  setText("spl-position-count",positions.length+" open");
+ const replay=spl.replay||{};for(const key of ["30m","1h","4h"]){const item=replay[key]||{};setText("replay-"+key,String(item.samples??0));setText("replay-"+key+"-meta",item.samples?((Number(item.winRatePct||0)).toFixed(1)+"% positive · "+(Number(item.avgNetReturnPct||0)>=0?"+":"")+Number(item.avgNetReturnPct||0).toFixed(2)+"% avg net"):"Not enough matured signals");}
  const trades=spl.trades||[];
  $("spl-trades").innerHTML=trades.length?trades.slice(0,8).map(t=>"<tr><td>"+dateText(t.at)+"</td><td>"+esc(t.symbol)+"</td><td>"+esc(t.action)+"</td><td>"+money(t.usd)+"</td></tr>").join(""):'<tr><td colspan="4" class="empty">No SPL paper trades yet.</td></tr>';
  setText("spl-trade-count",trades.length+" recent");
@@ -157,79 +149,11 @@ async function refreshAgent(){
   const data=await res.json();render(data);setText("updated","Simulation snapshot · "+new Date().toLocaleTimeString());
  }catch(e){$("agent-status").classList.add("stale");setText("status-label","Data unavailable");setText("updated",e.message);}
 }
-const RPCS=["https://solana-rpc.publicnode.com","https://api.mainnet-beta.solana.com","https://solana.drpc.org"];
-const LEGACY="TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",TOKEN2022="TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",WSOL="So11111111111111111111111111111111111111112";
-const short=s=>s.length>18?s.slice(0,7)+"…"+s.slice(-6):s;
-const qty=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:6});
-async function rpc(method,params){
- let last;
- for(const url of RPCS){
-  try{
-   const res=await fetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params}),cache:"no-store",signal:AbortSignal.timeout(10000)});
-   if(!res.ok)throw new Error("RPC HTTP "+res.status);
-   const body=await res.json();if(body.error)throw new Error(body.error.message||"RPC error");
-   return body.result;
-  }catch(e){last=e;}
- }
- throw last||new Error("All Solana RPC endpoints failed");
-}
-async function tokenPrices(mints){
- const map=new Map();
- for(let i=0;i<mints.length;i+=25){
-  try{
-   const res=await fetch("https://api.dexscreener.com/tokens/v1/solana/"+mints.slice(i,i+25).join(","),{cache:"no-store",signal:AbortSignal.timeout(10000)});
-   if(!res.ok)continue;const pairs=await res.json();
-   for(const p of Array.isArray(pairs)?pairs:[]){
-    const mint=p.baseToken?.address,price=Number(p.priceUsd),liq=Number(p.liquidity?.usd||0);
-    if(mint&&price>0&&(!map.has(mint)||liq>map.get(mint).liq))map.set(mint,{price,liq,symbol:p.baseToken.symbol||"Token"});
-   }
-  }catch{}
- }
- return map;
-}
-async function refreshWallet(){
- setText("wallet-short",short(WALLET_ADDRESS)+" · public address");
- setText("wallet-updated","Reading confirmed chain balances…");
- try{
-  const [nativeResult,legacyResult,token22Result]=await Promise.allSettled([
-   rpc("getBalance",[WALLET_ADDRESS,{commitment:"confirmed"}]),
-   rpc("getTokenAccountsByOwner",[WALLET_ADDRESS,{programId:LEGACY},{encoding:"jsonParsed",commitment:"confirmed"}]),
-   rpc("getTokenAccountsByOwner",[WALLET_ADDRESS,{programId:TOKEN2022},{encoding:"jsonParsed",commitment:"confirmed"}])
-  ]);
-  if(nativeResult.status!=="fulfilled")throw nativeResult.reason;
-  const native=nativeResult.value;
-  const legacy=legacyResult.status==="fulfilled"?legacyResult.value:{value:[]};
-  const token22=token22Result.status==="fulfilled"?token22Result.value:{value:[]};
-  const tokenReadWarning=[legacyResult,token22Result].some(v=>v.status==="rejected");
-  const sol=Number(native.value)/1e9,byMint=new Map();
-  for(const a of [...(legacy.value||[]),...(token22.value||[])]){
-   const info=a.account?.data?.parsed?.info;if(!info?.mint)continue;
-   const amount=Number(info.tokenAmount?.uiAmountString||0);if(amount<=0)continue;
-   const item=byMint.get(info.mint)||{mint:info.mint,amount:0};item.amount+=amount;byMint.set(info.mint,item);
-  }
-  const tokens=[...byMint.values()],prices=await tokenPrices([WSOL,...tokens.map(t=>t.mint)]);
-  const assets=[{mint:WSOL,symbol:"SOL",amount:sol,isSol:true,price:prices.get(WSOL)?.price||0},...tokens.map(t=>({...t,symbol:prices.get(t.mint)?.symbol||"SPL token",price:prices.get(t.mint)?.price||0}))];
-  for(const a of assets)a.value=a.amount*a.price;
-  assets.sort((a,b)=>b.value-a.value);
-  const total=assets.reduce((sum,a)=>sum+a.value,0),priced=assets.some(a=>a.amount>0&&a.price>0),unpriced=assets.some(a=>a.amount>0&&!a.price);
-  setText("wallet-balance",qty(sol)+" SOL");
-  setText("wallet-total",priced?"$"+total.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+(unpriced?"+":""):"Price unavailable");
-  setText("wallet-updated","Live confirmed balance · "+new Date().toLocaleTimeString()+" · USD estimate");
-  if(tokenReadWarning)setText("wallet-error","Native SOL is live; one token-account program could not be read.");
-  const rows=assets.filter(a=>a.amount>0).slice(0,10);
-  $("wallet-assets").innerHTML=rows.length?'<table><thead><tr><th>Asset</th><th>Balance</th><th>Price</th><th>Value</th></tr></thead><tbody>'+rows.map(a=>'<tr><td><strong>'+String(a.symbol).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</strong><div class="token-sub">'+(a.isSol?"Native SOL":short(a.mint))+'</div></td><td>'+qty(a.amount)+'</td><td>'+(a.price?money(a.price):"—")+'</td><td>'+(a.price?money(a.value):"Unpriced")+'</td></tr>').join("")+'</tbody></table>':'<div class="empty">No non-zero SOL or SPL token balances found.</div>';
-  setText("wallet-error","");
- }catch(e){
-  setText("wallet-total","Unavailable");setText("wallet-updated","Could not read chain data · retrying");
-  $("wallet-assets").innerHTML='<div class="empty">Live token data unavailable. No saved balance is substituted.</div>';
-  setText("wallet-error",e.message+" · Tried three public RPC providers.");
- }
-}
 const themeKey="natsu-theme";
 function applyTheme(t){document.documentElement.dataset.theme=t;$("theme-toggle").textContent=t==="dark"?"Light":"Dark";document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#0b0d12":"#f5f6f8";}
 applyTheme(localStorage.getItem(themeKey)||"dark");
 $("theme-toggle").addEventListener("click",()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";localStorage.setItem(themeKey,t);applyTheme(t);drawChart(window.__history||[]);});
-$("refresh").addEventListener("click",()=>{refreshAgent();refreshWallet();});
+$("refresh").addEventListener("click",()=>refreshAgent());
 window.addEventListener("resize",()=>drawChart(window.__history||[]));
-refreshAgent();refreshWallet();setInterval(refreshAgent,60000);setInterval(refreshWallet,60000);
+refreshAgent();setInterval(refreshAgent,60000);
 </script></body></html>
