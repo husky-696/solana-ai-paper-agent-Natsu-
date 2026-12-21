@@ -1,10 +1,12 @@
 {
   "startingCashUsd": 5,
   "maxTradeUsd": 1,
-  "maxPortfolioDrawdownPct": 15,
-  "cooldownHours": 6,
-  "minConfidence": 0.7,
+  "maxPortfolioDrawdownPct": 10,
+  "cooldownHours": 1,
+  "minConfidence": 0.78,
   "tradeFeePct": 0.1,
   "slippagePct": 0.2,
+  "cashReservePct": 25,
+  "maxExposurePct": 60,
   "executionMode": "paper"
 }
