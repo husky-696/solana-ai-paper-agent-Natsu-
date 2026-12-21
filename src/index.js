@@ -62,7 +62,7 @@ try {
       equityUsd: round(equity),
       pnlUsd: round(pnl),
       pnlPct: round(pnlPct, 2),
-      holdOnlyComparisonUsd: round(state.startingEquityUsd * (prices.SOL / (state.initialSolPrice || prices.SOL)))
+      cashHoldBaselineUsd: round(state.startingEquityUsd)
     }
   }, null, 2));
 } catch (error) {
