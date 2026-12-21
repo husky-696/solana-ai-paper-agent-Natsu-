@@ -1,14 +1,15 @@
 # Natsu — Solana Paper Research Agent
 
-Natsu is an educational **paper-trading research prototype** with separate SOL and SPL research engines. It reads public market data, asks an OpenRouter LLM for structured proposals, applies independent risk checks, and records hypothetical trades in separate simulated portfolios.
+Natsu is an educational **paper-only research simulator** with separate SOL and SPL research engines. It reads public market data, asks OpenRouter for schema-constrained proposals, validates those proposals with deterministic rules, and records hypothetical trades in separate simulated portfolios.
 
-> **Simulation only.** Natsu does not connect to a wallet for signing, request seed phrases/private keys, submit swaps, or move real funds. The dashboard's wallet panel is read-only and uses a public address.
+> **Paper mode is hard-locked.** Natsu has no live executor, wallet signer, swap submission path or private-key handling. The `NATSU_EXECUTION_MODE` setting accepts only `paper`. The dashboard's wallet panel is read-only and uses a public address.
 
 ## What it does
 
 - Hourly scheduled paper-agent runs and manual runs from GitHub Actions.
 - SOL price, 1-hour/24-hour change, volume and liquidity from DexScreener, with CoinGecko price fallback.
-- OpenRouter model analysis using market context and simulated portfolio state.
+- Hybrid decision pipeline: OpenRouter proposes a structured decision; deterministic scanner, proposal validation, risk limits and paper executor independently decide whether a simulated trade is allowed.
+- Shared OpenRouter client with strict JSON Schema output, provider parameter compatibility routing, timeout handling and fail-closed HOLD behavior.
 - Visible LLM status in the dashboard: connected, error/fallback, or not configured; model name and latency are recorded per run.
 - Independent risk checks, confidence threshold, cooldown, drawdown guard, simulated fees and slippage.
 - Separate $5 hypothetical SOL and SPL starting balances; SPL positions are tracked independently.
@@ -47,7 +48,7 @@ Set `OPENROUTER_API_KEY` in the local shell environment to enable model analysis
 
 ## Risk and limitations
 
-Both engines are simulation-only. The SPL scanner is selective and may return no eligible candidates; the SPL AI then skips analysis and holds. The LLM cannot choose a token outside the scanner's eligible list or sell a token that is not held. Independent limits still apply. Missing data, failed model calls or invalid proposals result in HOLD.
+Both engines are simulation-only. The SPL scanner is selective and may return no eligible candidates; the SPL AI then skips analysis and holds. The LLM cannot choose a token outside the scanner's eligible list or sell a token that is not held. Independent limits still apply. OpenRouter structured output constrains response shape; it does not make the model's market analysis correct. Missing data, failed model calls or invalid proposals result in HOLD.
 
 The SPL discovery feed is not a complete list of every Solana token. Jupiter verification and audit metadata are screening signals, not endorsements or guarantees. Tokens without the required Jupiter metadata, disabled mint/freeze authorities, or acceptable holder concentration are excluded from eligibility. These checks still cannot prove a token is safe, liquid at a simulated fill, or free from manipulation. Treat all displayed returns as hypothetical; hourly snapshots cannot establish consistent profitability.
 
