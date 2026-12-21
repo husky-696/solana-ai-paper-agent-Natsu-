@@ -1,34 +1,293 @@
 {
   "schemaVersion": 1,
   "mode": "paper",
-  "timestamp": "2026-12-21T20:36:40.872Z",
+  "timestamp": "2026-12-21T20:47:13.583Z",
   "prices": {
-    "SOL": 56.83,
-    "USDC": 0.999681,
+    "SOL": 56.9,
+    "USDC": 0.999648,
     "market": {
-      "change1hPct": -0.59,
-      "change24hPct": -5.84,
-      "volume24hUsd": 34909663.42,
-      "liquidityUsd": 14348156.84,
+      "change1hPct": -0.69,
+      "change24hPct": -5.58,
+      "volume24hUsd": 35236746.99,
+      "liquidityUsd": 14369060.3,
       "source": "DexScreener"
     },
-    "fetchedAt": "2026-12-21T20:36:41.057Z"
+    "fetchedAt": "2026-12-21T20:47:13.824Z"
   },
   "ai": {
     "status": "connected",
     "provider": "OpenRouter",
     "model": "deepseek/deepseek-v4.1-flash-1214",
-    "latencyMs": 1817,
-    "usage": 431,
+    "latencyMs": 1763,
+    "usage": 418,
     "detail": "Model returned a valid proposal."
+  },
+  "spl": {
+    "status": "ok",
+    "scannedAt": "2026-12-21T20:47:13.583Z",
+    "candidateCount": 12,
+    "eligibleCount": 0,
+    "candidates": [
+      {
+        "mint": "9BZAnpKoFDupGcKTXL8ktgrgzbCV66ox5RfVV9kkpump",
+        "symbol": "CC",
+        "name": "Chad Cheese",
+        "priceUsd": 0.0004701,
+        "liquidityUsd": 44227.69,
+        "volume24hUsd": 684015.29,
+        "txns24h": 17625,
+        "change1hPct": 493,
+        "change24hPct": 493,
+        "ageHours": 0.9,
+        "category": "Newer",
+        "pairUrl": "https://dexscreener.com/solana/dqntzfy8dbcdkxyt9ql1bbomefx1dkbgg7d63hugzh1r",
+        "score": 58,
+        "eligible": false,
+        "filters": {
+          "age": false,
+          "liquidity": false,
+          "volume": true,
+          "activity": true,
+          "volatility": false
+        }
+      },
+      {
+        "mint": "FBd45nfNeVd5nS2FAns6jrZRcKuCj1dgrCcTQx6Cpump",
+        "symbol": "Cheesemas",
+        "name": "Cheesemas",
+        "priceUsd": 0.0003894,
+        "liquidityUsd": 39588.46,
+        "volume24hUsd": 420240.35,
+        "txns24h": 16208,
+        "change1hPct": 90.07,
+        "change24hPct": 473,
+        "ageHours": 1.3,
+        "category": "Newer",
+        "pairUrl": "https://dexscreener.com/solana/as8duz7azjg3jtkzradlxmudrwchcex2ynsawvz59xkp",
+        "score": 58,
+        "eligible": false,
+        "filters": {
+          "age": false,
+          "liquidity": false,
+          "volume": true,
+          "activity": true,
+          "volatility": false
+        }
+      },
+      {
+        "mint": "G4phVYCj88BXCjSekc7gN9MyKshAFeu2WxkBHatgpmpc",
+        "symbol": "PUMPC",
+        "name": "Pump Classic",
+        "priceUsd": 0.00008631,
+        "liquidityUsd": 18776.95,
+        "volume24hUsd": 347006.08,
+        "txns24h": 10602,
+        "change1hPct": 248,
+        "change24hPct": 248,
+        "ageHours": 0.4,
+        "category": "Newer",
+        "pairUrl": "https://dexscreener.com/solana/9tqjhyjrkhtc6hbkeu3yefo6ghbmkfzdruourmoryihp",
+        "score": 56,
+        "eligible": false,
+        "filters": {
+          "age": false,
+          "liquidity": false,
+          "volume": true,
+          "activity": true,
+          "volatility": false
+        }
+      },
+      {
+        "mint": "HEcxX8qg8bYmjD1W9ViRxuo1U39mtffGXL4xygCdpump",
+        "symbol": "BTCC",
+        "name": "Bitcoin Classic",
+        "priceUsd": 0.0001109,
+        "liquidityUsd": 20496.68,
+        "volume24hUsd": 181153.59,
+        "txns24h": 2801,
+        "change1hPct": 130,
+        "change24hPct": 130,
+        "ageHours": 0.2,
+        "category": "Newer",
+        "pairUrl": "https://dexscreener.com/solana/bywz9wblvpyqugrma2pgzh59ysucbfx2fdf2ritm3blp",
+        "score": 52,
+        "eligible": false,
+        "filters": {
+          "age": false,
+          "liquidity": false,
+          "volume": true,
+          "activity": true,
+          "volatility": false
+        }
+      },
+      {
+        "mint": "AXtHErAN5QxPNVvvSDad39evw89h26NeaG11Lmt3pump",
+        "symbol": "RECORD",
+        "name": "The Human Record",
+        "priceUsd": 0.00002889,
+        "liquidityUsd": 10127.07,
+        "volume24hUsd": 189079.76,
+        "txns24h": 5369,
+        "change1hPct": 20.75,
+        "change24hPct": 20.75,
+        "ageHours": 0.7,
+        "category": "Newer",
+        "pairUrl": "https://dexscreener.com/solana/bgkygxanggpdhmtgz88m3k6x23zqkaf8bnzqssaw6rts",
+        "score": 50,
+        "eligible": false,
+        "filters": {
+          "age": false,
+          "liquidity": false,
+          "volume": true,
+          "activity": true,
+          "volatility": true
+        }
+      },
+      {
+        "mint": "s24NkrzaWRSLv1QS3er7PSvK6VpshgTpmUbTbAUpump",
+        "symbol": "DEGENSANTA",
+        "name": "Degen Santa",
+        "priceUsd": 0.00007837,
+        "liquidityUsd": 16962.05,
+        "volume24hUsd": 110752.92,
+        "txns24h": 1120,
+        "change1hPct": 173,
+        "change24hPct": 173,
+        "ageHours": 0.8,
+        "category": "Newer",
+        "pairUrl": "https://dexscreener.com/solana/2vi5a1cm397nghxlrwgci2amk9v4sqdfwzav2x8yviwe",
+        "score": 50,
+        "eligible": false,
+        "filters": {
+          "age": false,
+          "liquidity": false,
+          "volume": true,
+          "activity": true,
+          "volatility": false
+        }
+      },
+      {
+        "mint": "4sP843e44T7eXoEmkads4i6d3sxmGwMwBT7FwzUteB4u",
+        "symbol": "APEROAD",
+        "name": "Ape Road",
+        "priceUsd": 0.00002611,
+        "liquidityUsd": 11312.23,
+        "volume24hUsd": 33624.87,
+        "txns24h": 893,
+        "change1hPct": 27.4,
+        "change24hPct": 1325,
+        "ageHours": 1.8,
+        "category": "Newer",
+        "pairUrl": "https://dexscreener.com/solana/hgzfantylkuyoigvekf1ttgy3yinufqcenumwfng1ydn",
+        "score": 47,
+        "eligible": false,
+        "filters": {
+          "age": false,
+          "liquidity": false,
+          "volume": false,
+          "activity": true,
+          "volatility": true
+        }
+      },
+      {
+        "mint": "BNag7xuKVoHHfethx353nTF2nyQFnxYAHETvEasorion",
+        "symbol": "DOUMBE",
+        "name": "DOUMBE",
+        "priceUsd": 0.000001697,
+        "liquidityUsd": 1030.25,
+        "volume24hUsd": 3597.02,
+        "txns24h": 199,
+        "change1hPct": 618,
+        "change24hPct": 618,
+        "ageHours": 56,
+        "category": "Established",
+        "pairUrl": "https://dexscreener.com/solana/6yn6tkk3rfxlh8q7mgvg1lcsysqoqgwd8gyl41wjpujy",
+        "score": 39,
+        "eligible": false,
+        "filters": {
+          "age": true,
+          "liquidity": false,
+          "volume": false,
+          "activity": true,
+          "volatility": false
+        }
+      },
+      {
+        "mint": "GrCXKM1mHyoHa7JyuoV2T5AvpzWNjDKgBDAwGkXdpump",
+        "symbol": "AMNESIA",
+        "name": "Claudia Has Amnesia",
+        "priceUsd": 0.00000283,
+        "liquidityUsd": 0,
+        "volume24hUsd": 82075.64,
+        "txns24h": 3303,
+        "change1hPct": 65.8,
+        "change24hPct": 65.8,
+        "ageHours": 0.6,
+        "category": "Newer",
+        "pairUrl": "https://dexscreener.com/solana/b7jhqakt2uezjwwwpdto7cjhj85xsetrsz1gcqnfojrl",
+        "score": 39,
+        "eligible": false,
+        "filters": {
+          "age": false,
+          "liquidity": false,
+          "volume": true,
+          "activity": true,
+          "volatility": false
+        }
+      },
+      {
+        "mint": "ABi4B4ieLudLB4QG1sF468P4EwApm6dhhunXeo8jpump",
+        "symbol": "MAS",
+        "name": "Manifesting A Sendor",
+        "priceUsd": 0.00004773,
+        "liquidityUsd": 13325.4,
+        "volume24hUsd": 269631.91,
+        "txns24h": 6258,
+        "change1hPct": -16.23,
+        "change24hPct": -16.23,
+        "ageHours": 0.6,
+        "category": "Newer",
+        "pairUrl": "https://dexscreener.com/solana/yimzulzk44ygyirfwfwcysu8pl8bwvz4nqjkdszqg28",
+        "score": 38,
+        "eligible": false,
+        "filters": {
+          "age": false,
+          "liquidity": false,
+          "volume": true,
+          "activity": true,
+          "volatility": true
+        }
+      }
+    ],
+    "ai": {
+      "status": "skipped",
+      "model": "openrouter/auto",
+      "detail": "No eligible candidates or open positions; AI call skipped."
+    },
+    "decision": {
+      "action": "HOLD",
+      "proposedAction": "HOLD",
+      "mint": null,
+      "confidence": 1,
+      "reason": "No tokens passed the liquidity, activity and age filters."
+    },
+    "portfolio": {
+      "cashUsd": 5,
+      "marketValueUsd": 0,
+      "equityUsd": 5,
+      "pnlUsd": 0,
+      "pnlPct": 0,
+      "positions": []
+    },
+    "trades": []
   },
   "decision": {
     "action": "HOLD",
     "proposedAction": "HOLD",
-    "confidence": 0.78,
-    "reason": "SOL down 5.84% in 24h and still falling (-0.59% 1h); no reversal signal. Liquidity is adequate but momentum is bearish, so no entry.",
+    "confidence": 0.8,
+    "reason": "SOL is falling on both 1h (-0.69%) and 24h (-5.58%) windows; no SOL held to sell and buying into a downtrend is speculative.",
     "riskAllowed": null,
-    "riskReason": "SOL down 5.84% in 24h and still falling (-0.59% 1h); no reversal signal. Liquidity is adequate but momentum is bearish, so no entry."
+    "riskReason": "SOL is falling on both 1h (-0.69%) and 24h (-5.58%) windows; no SOL held to sell and buying into a downtrend is speculative."
   },
   "portfolio": {
     "cashUsd": 5,
@@ -70,6 +329,12 @@
       "timestamp": "2026-12-21T20:36:40.872Z",
       "equityUsd": 5,
       "solPriceUsd": 56.83,
+      "pnlUsd": 0
+    },
+    {
+      "timestamp": "2026-12-21T20:47:13.583Z",
+      "equityUsd": 5,
+      "solPriceUsd": 56.9,
       "pnlUsd": 0
     }
   ]

@@ -80,5 +80,23 @@
     "equityUsd": 5,
     "pnlUsd": 0,
     "pnlPct": 0
+  },
+  {
+    "timestamp": "2026-12-21T20:47:13.583Z",
+    "solPriceUsd": 56.9,
+    "usdcPriceUsd": 0.999648,
+    "decision": "HOLD",
+    "confidence": 0.8,
+    "reason": "SOL is falling on both 1h (-0.69%) and 24h (-5.58%) windows; no SOL held to sell and buying into a downtrend is speculative.",
+    "aiStatus": "connected",
+    "aiModel": "deepseek/deepseek-v4.1-flash-1214",
+    "riskAllowed": null,
+    "riskReason": "SOL is falling on both 1h (-0.69%) and 24h (-5.58%) windows; no SOL held to sell and buying into a downtrend is speculative.",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
   }
 ]
