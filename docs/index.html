@@ -105,6 +105,7 @@ function render(data){
   const trades=(data.trades||[]).slice().reverse();
   $("trades").innerHTML=trades.length?trades.slice(0,12).map(t=>"<tr><td>"+dateText(t.at)+"</td><td>"+String(t.action||"—")+"</td><td>"+money(t.priceUsd)+"</td><td>"+money(t.usd)+"</td><td>"+money(t.feeUsd)+"</td></tr>").join(""):'<tr><td colspan="5" class="empty">No simulated trades recorded yet. HOLD is a valid agent decision.</td></tr>';
   const history=Array.isArray(data.history)?data.history:[];
+  window.__natsuHistory=history;
   setText("history-label",history.length+" saved snapshots");
   drawChart(history);
   const age=Date.now()-new Date(data.timestamp).getTime(),stale=!Number.isFinite(age)||age>2.5*60*60*1000;
