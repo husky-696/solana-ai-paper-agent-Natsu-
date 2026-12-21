@@ -1,9 +1,9 @@
 const PROFILE_URL = "https://api.dexscreener.com/token-profiles/latest/v1";
 const BOOST_URL = "https://api.dexscreener.com/token-boosts/latest/v1";
 const PAIR_URL = "https://api.dexscreener.com/tokens/v1/solana/";
-const SEARCH_URL = "https://api.dexscreener.com/latest/dex/search?q=";
+const JUPITER_TOP_TRADED_URL = "https://api.jup.ag/tokens/v2/toptraded/24h";
+const JUPITER_MINT_URL = "https://api.jup.ag/tokens/v2/search?query=";
 const AI_URL = "https://openrouter.ai/api/v1/chat/completions";
-const ESTABLISHED_SYMBOLS = ["JUP", "RAY", "BONK", "JTO", "PYTH", "WIF", "ORCA", "KMNO"];
 
 const finite = (value) => Number.isFinite(Number(value)) ? Number(value) : 0;
 
@@ -30,79 +30,141 @@ function bestPairs(pairs) {
   return [...byMint.values()];
 }
 
+const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+function jupiterAuditPass(token) {
+  const audit = token?.audit || {};
+  const concentration = Number(audit.topHoldersPercentage);
+  return token?.audit?.isSus !== true &&
+    audit.mintAuthorityDisabled === true &&
+    audit.freezeAuthorityDisabled === true &&
+    Number.isFinite(concentration) &&
+    concentration <= 35;
+}
+
+function assessCandidate(pair, metadata, now) {
+  const ageHours = pairAgeHours(pair, now);
+  const liquidityUsd = finite(pair.liquidity?.usd);
+  const volume24hUsd = finite(pair.volume?.h24);
+  const buys24h = finite(pair.txns?.h24?.buys);
+  const sells24h = finite(pair.txns?.h24?.sells);
+  const txns24h = buys24h + sells24h;
+  const change1hPct = pair.priceChange?.h1 == null ? null : finite(pair.priceChange.h1);
+  const change24hPct = pair.priceChange?.h24 == null ? null : finite(pair.priceChange.h24);
+  const newToken = ageHours < 24;
+  const organicScore = metadata?.organicScore == null ? null : finite(metadata.organicScore);
+  const verified = metadata?.isVerified === true;
+  const identityPass = Boolean(metadata) && (verified || (organicScore !== null && organicScore >= 70));
+  const auditPass = jupiterAuditPass(metadata);
+  const topHolderPct = metadata?.audit?.topHoldersPercentage == null ? null : finite(metadata.audit.topHoldersPercentage);
+  const buySellBalance = Math.min(buys24h, sells24h) / Math.max(buys24h, sells24h, 1);
+  const filters = {
+    age: ageHours >= 6,
+    liquidity: liquidityUsd >= (newToken ? 100000 : 75000),
+    volume: volume24hUsd >= 50000,
+    activity: txns24h >= (newToken ? 250 : 150) && Math.min(buys24h, sells24h) >= 25,
+    balancedFlow: buySellBalance >= 0.2,
+    volatility: change1hPct == null || Math.abs(change1hPct) <= (newToken ? 20 : 30),
+    dailyMove: change24hPct == null || Math.abs(change24hPct) <= 200,
+    identity: identityPass,
+    audit: auditPass
+  };
+  const eligible = Object.values(filters).every(Boolean);
+  const activityScore = Math.min(15, Math.log10(Math.max(txns24h, 1)) * 3);
+  const liquidityScore = Math.min(25, Math.log10(Math.max(liquidityUsd, 1)) * 2.5);
+  const volumeScore = Math.min(25, Math.log10(Math.max(volume24hUsd, 1)) * 2.5);
+  const organicScorePoints = organicScore == null ? 0 : Math.min(20, organicScore * 0.2);
+  const trendScore = change1hPct == null ? 0 : Math.max(-8, Math.min(8, change1hPct / 4));
+  const score = Math.round(liquidityScore + volumeScore + activityScore + organicScorePoints + trendScore + (verified ? 5 : 0));
+  const failedFilters = Object.entries(filters).filter(([, passed]) => !passed).map(([name]) => name);
+  return {
+    mint: pair.baseToken.address,
+    symbol: String(pair.baseToken.symbol || "UNKNOWN").slice(0, 16),
+    name: String(pair.baseToken.name || "Unknown token").slice(0, 48),
+    priceUsd: finite(pair.priceUsd),
+    liquidityUsd,
+    volume24hUsd,
+    txns24h,
+    buys24h,
+    sells24h,
+    buySellBalance: Math.round(buySellBalance * 100) / 100,
+    change1hPct,
+    change24hPct,
+    ageHours: Math.round(ageHours * 10) / 10,
+    category: newToken ? "Newer" : "Established",
+    pairUrl: pair.url || null,
+    verified,
+    organicScore,
+    topHolderPct,
+    audit: {
+      mintAuthorityDisabled: metadata?.audit?.mintAuthorityDisabled === true,
+      freezeAuthorityDisabled: metadata?.audit?.freezeAuthorityDisabled === true,
+      isSus: metadata?.audit?.isSus === true
+    },
+    score,
+    eligible,
+    filters,
+    filterReason: eligible ? "Passed all market and Jupiter risk checks" : "Filtered: " + failedFilters.join(", ")
+  };
+}
+
 export async function scanSplTokens({ heldMints = [], now = Date.now() } = {}) {
-  const [profilesResult, boostsResult, searchResults] = await Promise.all([
+  const [profilesResult, boostsResult, trustedResult] = await Promise.all([
     getJson(PROFILE_URL).then(value => ({ status: "fulfilled", value })).catch(reason => ({ status: "rejected", reason })),
     getJson(BOOST_URL).then(value => ({ status: "fulfilled", value })).catch(reason => ({ status: "rejected", reason })),
-    Promise.allSettled(ESTABLISHED_SYMBOLS.map(async symbol => {
-      const data = await getJson(SEARCH_URL + encodeURIComponent(symbol));
-      return (Array.isArray(data?.pairs) ? data.pairs : []).filter(pair =>
-        pair?.chainId === "solana" && String(pair?.baseToken?.symbol || "").toUpperCase() === symbol
-      );
-    }))
+    getJson(JUPITER_TOP_TRADED_URL).then(value => ({ status: "fulfilled", value })).catch(reason => ({ status: "rejected", reason }))
   ]);
 
-  const addresses = new Set(heldMints);
+  const addresses = new Set(heldMints.filter(value => typeof value === "string"));
   for (const result of [profilesResult, boostsResult]) {
     if (result.status !== "fulfilled") continue;
     for (const item of Array.isArray(result.value) ? result.value : []) {
       if (item?.chainId === "solana" && typeof item.tokenAddress === "string") addresses.add(item.tokenAddress);
     }
   }
-
-  const discoveryPairs = [];
-  for (const result of searchResults) {
-    if (result.status === "fulfilled") discoveryPairs.push(...result.value);
+  const trustedTokens = trustedResult.status === "fulfilled" && Array.isArray(trustedResult.value)
+    ? trustedResult.value
+    : [];
+  for (const token of trustedTokens.slice(0, 25)) {
+    if (typeof token?.id === "string") addresses.add(token.id);
   }
 
-  let tokenPairs = [];
-  if (addresses.size) tokenPairs = await getJson(PAIR_URL + [...addresses].slice(0, 30).join(","));
+  const addressList = [...addresses];
+  const pairChunks = [];
+  for (let i = 0; i < addressList.length; i += 30) {
+    try {
+      const data = await getJson(PAIR_URL + addressList.slice(i, i + 30).join(","));
+      if (Array.isArray(data)) pairChunks.push(...data);
+    } catch {
+      // One failed chunk should not discard successful market data from other chunks.
+    }
+  }
+  const pairs = bestPairs(pairChunks);
+  if (!pairs.length) throw new Error("No Solana token pairs were returned by the market feed.");
 
-  const candidates = bestPairs([...(Array.isArray(tokenPairs) ? tokenPairs : []), ...discoveryPairs]).map(pair => {
-    const ageHours = pairAgeHours(pair, now);
-    const liquidityUsd = finite(pair.liquidity?.usd);
-    const volume24hUsd = finite(pair.volume?.h24);
-    const txns24h = finite(pair.txns?.h24?.buys) + finite(pair.txns?.h24?.sells);
-    const change1hPct = pair.priceChange?.h1 == null ? null : finite(pair.priceChange.h1);
-    const change24hPct = pair.priceChange?.h24 == null ? null : finite(pair.priceChange.h24);
-    const newToken = ageHours < 24;
-    const filters = {
-      age: ageHours >= 2,
-      liquidity: liquidityUsd >= (newToken ? 25000 : 50000),
-      volume: volume24hUsd >= 25000,
-      activity: txns24h >= (newToken ? 150 : 100),
-      volatility: change1hPct == null || Math.abs(change1hPct) <= (newToken ? 25 : 35)
-    };
-    const eligible = Object.values(filters).every(Boolean);
-    const activityScore = Math.min(20, Math.log10(Math.max(txns24h, 1)) * 4);
-    const liquidityScore = Math.min(30, Math.log10(Math.max(liquidityUsd, 1)) * 3);
-    const volumeScore = Math.min(30, Math.log10(Math.max(volume24hUsd, 1)) * 3);
-    const trendScore = change1hPct == null ? 0 : Math.max(-10, Math.min(10, change1hPct / 3));
-    const score = Math.round(liquidityScore + volumeScore + activityScore + trendScore);
-    const failedFilters = Object.entries(filters).filter(([, passed]) => !passed).map(([name]) => name);
-    return {
-      mint: pair.baseToken.address,
-      symbol: String(pair.baseToken.symbol || "UNKNOWN").slice(0, 16),
-      name: String(pair.baseToken.name || "Unknown token").slice(0, 48),
-      priceUsd: finite(pair.priceUsd),
-      liquidityUsd,
-      volume24hUsd,
-      txns24h,
-      change1hPct,
-      change24hPct,
-      ageHours: Math.round(ageHours * 10) / 10,
-      category: newToken ? "Newer" : "Established",
-      pairUrl: pair.url || null,
-      score,
-      eligible,
-      filters,
-      filterReason: eligible ? "Passed all checks" : "Filtered: " + failedFilters.join(", ")
-    };
-  });
+  // Jupiter's keyless Tokens API is rate-limited; keep this to one batched metadata request per scan.
+  await wait(2100);
+  let metadataByMint = new Map();
+  let metadataError = null;
+  try {
+    const query = pairs.slice(0, 100).map(pair => pair.baseToken.address).join(",");
+    const metadata = await getJson(JUPITER_MINT_URL + encodeURIComponent(query));
+    metadataByMint = new Map((Array.isArray(metadata) ? metadata : []).map(token => [token.id, token]));
+  } catch (error) {
+    metadataError = String(error.message || "Jupiter metadata unavailable").slice(0, 120);
+  }
 
+  const candidates = pairs.map(pair => assessCandidate(pair, metadataByMint.get(pair.baseToken.address), now));
+  const held = new Set(heldMints);
   return candidates
-    .sort((a, b) => Number(b.eligible) - Number(a.eligible) || b.score - a.score)
-    .slice(0, 18);
+    .sort((a, b) => Number(held.has(b.mint)) - Number(held.has(a.mint)) || Number(b.eligible) - Number(a.eligible) || b.score - a.score)
+    .slice(0, 18)
+    .map(candidate => ({
+      ...candidate,
+      filterReason: metadataError && !candidate.filters.identity
+        ? "Filtered: Jupiter metadata unavailable"
+        : candidate.filterReason
+    }));
 }
 
 export function parseSplProposal(content, candidates, positions) {
@@ -176,14 +238,30 @@ export function markSplPortfolio(state, candidates) {
   });
   const marketValueUsd = positions.reduce((sum, item) => sum + item.amount * item.currentPriceUsd, 0);
   const equityUsd = state.cashUsd + marketValueUsd;
-  return { ...state, positions, marketValueUsd, equityUsd, pnlUsd: equityUsd - state.startingCashUsd, pnlPct: (equityUsd / state.startingCashUsd - 1) * 100 };
+  const startingCashUsd = finite(state.startingCashUsd) || 5;
+  const peakEquityUsd = Math.max(finite(state.peakEquityUsd) || startingCashUsd, equityUsd);
+  const exposurePct = equityUsd > 0 ? marketValueUsd / equityUsd * 100 : 0;
+  const drawdownPct = peakEquityUsd > 0 ? (equityUsd / peakEquityUsd - 1) * 100 : 0;
+  return {
+    ...state,
+    startingCashUsd,
+    positions,
+    marketValueUsd,
+    equityUsd,
+    peakEquityUsd,
+    exposurePct,
+    cashPct: equityUsd > 0 ? state.cashUsd / equityUsd * 100 : 0,
+    drawdownPct,
+    pnlUsd: equityUsd - startingCashUsd,
+    pnlPct: startingCashUsd > 0 ? (equityUsd / startingCashUsd - 1) * 100 : 0
+  };
 }
 
 export function executeSplPaperProposal(proposal, state, candidates, now = new Date()) {
   const portfolio = markSplPortfolio(state, candidates);
   if (proposal.action === "HOLD") return { state: portfolio, trade: null, reason: proposal.reason };
   if (proposal.confidence < 0.78) return { state: portfolio, trade: null, reason: "Confidence below SPL paper threshold." };
-  if (portfolio.pnlPct <= -12) return { state: portfolio, trade: null, reason: "SPL drawdown guard is active." };
+  if (portfolio.drawdownPct <= -12) return { state: portfolio, trade: null, reason: "SPL peak-to-trough drawdown guard is active." };
   if (portfolio.lastTradeAt && now.getTime() - Date.parse(portfolio.lastTradeAt) < 2 * 3600000) return { state: portfolio, trade: null, reason: "SPL portfolio cooldown is active." };
   const feeRate = 0.002;
   const slipRate = 0.005;
@@ -192,8 +270,11 @@ export function executeSplPaperProposal(proposal, state, candidates, now = new D
     if (!candidate) return { state: portfolio, trade: null, reason: "Token no longer passes scanner filters." };
     if (portfolio.positions.length >= 3) return { state: portfolio, trade: null, reason: "Maximum of three open SPL positions reached." };
     if (portfolio.positions.some(item => item.mint === candidate.mint)) return { state: portfolio, trade: null, reason: "SPL token is already held." };
-    const spend = Math.min(1, portfolio.cashUsd / (1 + feeRate));
-    if (spend < 0.5) return { state: portfolio, trade: null, reason: "Insufficient simulated SPL cash." };
+    const maxPositionUsd = Math.min(1, portfolio.equityUsd * 0.2);
+    const reserveUsd = portfolio.equityUsd * 0.25;
+    const exposureRoomUsd = Math.max(0, portfolio.equityUsd * 0.6 - portfolio.marketValueUsd);
+    const spend = Math.min(maxPositionUsd, portfolio.cashUsd - reserveUsd, exposureRoomUsd) / (1 + feeRate);
+    if (spend < 0.5) return { state: portfolio, trade: null, reason: "Allocation rules preserve cash; available simulated size is below $0.50." };
     const feeUsd = spend * feeRate;
     const amount = (spend - feeUsd) / (candidate.priceUsd * (1 + slipRate));
     const position = { mint: candidate.mint, symbol: candidate.symbol, amount, entryPriceUsd: candidate.priceUsd * (1 + slipRate), currentPriceUsd: candidate.priceUsd, currentPriceFresh: true, costUsd: spend, openedAt: now.toISOString() };
