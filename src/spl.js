@@ -149,7 +149,7 @@ export function markSplPortfolio(state, candidates) {
   const priceMap = new Map(candidates.map(item => [item.mint, item.priceUsd]));
   const positions = state.positions.map(position => {
     const price = priceMap.get(position.mint);
-    return { ...position, currentPriceUsd: price || position.currentPriceUsd };
+    return { ...position, currentPriceUsd: price || position.currentPriceUsd, currentPriceFresh: Boolean(price) };
   });
   const marketValueUsd = positions.reduce((sum, item) => sum + item.amount * item.currentPriceUsd, 0);
   const equityUsd = state.cashUsd + marketValueUsd;
@@ -173,14 +173,14 @@ export function executeSplPaperProposal(proposal, state, candidates, now = new D
     if (spend < 0.5) return { state: portfolio, trade: null, reason: "Insufficient simulated SPL cash." };
     const feeUsd = spend * feeRate;
     const amount = (spend - feeUsd) / (candidate.priceUsd * (1 + slipRate));
-    const position = { mint: candidate.mint, symbol: candidate.symbol, amount, entryPriceUsd: candidate.priceUsd * (1 + slipRate), currentPriceUsd: candidate.priceUsd, costUsd: spend, openedAt: now.toISOString() };
+    const position = { mint: candidate.mint, symbol: candidate.symbol, amount, entryPriceUsd: candidate.priceUsd * (1 + slipRate), currentPriceUsd: candidate.priceUsd, currentPriceFresh: true, costUsd: spend, openedAt: now.toISOString() };
     const next = markSplPortfolio({ ...portfolio, cashUsd: portfolio.cashUsd - spend, positions: [...portfolio.positions, position], lastTradeAt: now.toISOString() }, candidates);
     return { state: next, trade: { at: now.toISOString(), action: "BUY", mint: candidate.mint, symbol: candidate.symbol, priceUsd: candidate.priceUsd, usd: spend, feeUsd, slippagePct: 0.5 }, reason: proposal.reason };
   }
   const position = portfolio.positions.find(item => item.mint === proposal.mint);
   if (!position) return { state: portfolio, trade: null, reason: "Token is not held in the SPL paper portfolio." };
   const price = position.currentPriceUsd;
-  if (!(price > 0)) return { state: portfolio, trade: null, reason: "No current price; refusing to simulate an exit at a stale price." };
+  if (!(price > 0) || !position.currentPriceFresh) return { state: portfolio, trade: null, reason: "No fresh token price; refusing to simulate an exit at a stale price." };
   const gross = position.amount * price;
   const feeUsd = gross * feeRate;
   const proceeds = gross * (1 - slipRate) - feeUsd;
