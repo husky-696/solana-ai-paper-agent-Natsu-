@@ -14,7 +14,7 @@ An educational **paper-trading simulator**. It reads public SOL/USDC prices, opt
 - Simulated fees and slippage.
 - Persistent simulated portfolio and trade history in `data/state.json`.
 - Compact per-run dashboard history in `data/metrics.json` (last 500 successful runs).
-- Minimal, read-only dashboard in `docs/index.html`, refreshed automatically every 60 seconds.
+- Minimal, dark-mode-first read-only dashboard in `docs/index.html`, with a light/dark toggle and automatic refresh.\n- Optional live SOL balance monitor using a public Solana address entered in the browser; the address is saved locally in that browser and never committed to the repository.\n- Read-only Solana token market explorer powered by DexScreener search, showing token identity, price, 24h change, liquidity, and volume.
 - Dashboard snapshot in `docs/data/status.json`, updated after every successful agent run.
 - Node.js tests for paper execution, risk checks, and malformed AI responses.
 - Automatic checks on code changes; paper-data commits do not retrigger the agent workflow.
@@ -28,7 +28,7 @@ The dashboard is a static GitHub Pages site. It reads only the public simulation
 3. The `Deploy Natsu Dashboard` workflow will publish the site after the dashboard files are pushed. You can also run it from **Actions → Deploy Natsu Dashboard → Run workflow**.
 4. Your dashboard URL will be `https://husky-696.github.io/solana-ai-paper-agent-Natsu-/`.
 
-The page refreshes the repository data every 60 seconds. The agent itself still runs hourly, so the dashboard displays the latest recorded run rather than generating new decisions every minute. GitHub Pages must be enabled with GitHub Actions as its deployment source before the first deployment.
+The page refreshes the repository data and optional wallet balance every 60 seconds. The token explorer searches live Solana pairs on demand. The agent itself still runs hourly, so the dashboard displays the latest recorded paper decision rather than generating new decisions every minute. The wallet monitor is read-only: it calls Solana mainnet `getBalance`, stores only the public address in browser local storage, and never asks for a seed phrase or private key.\n\n**Current strategy scope:** Natsu's paper execution engine still simulates SOL only. The token explorer is a market research panel, not a token-trading engine. Token-specific paper execution must not be described as active until the strategy, per-token accounting, liquidity checks, and tests are implemented.
 
 ## Setup
 
