@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/deploy-dashboard.yml"
+      - ".github/workflows/**"
       - "docs/**"
   workflow_dispatch:
 
