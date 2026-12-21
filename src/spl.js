@@ -50,8 +50,10 @@ export function assessCandidate(pair, metadata, now = Date.now()) {
   const buys24h = finite(pair.txns?.h24?.buys);
   const sells24h = finite(pair.txns?.h24?.sells);
   const txns24h = buys24h + sells24h;
-  const change1hPct = pair.priceChange?.h1 == null ? null : finite(pair.priceChange.h1);
-  const change24hPct = pair.priceChange?.h24 == null ? null : finite(pair.priceChange.h24);
+  const rawChange1h = Number(pair.priceChange?.h1);
+  const rawChange24h = Number(pair.priceChange?.h24);
+  const change1hPct = pair.priceChange?.h1 == null || !Number.isFinite(rawChange1h) ? null : rawChange1h;
+  const change24hPct = pair.priceChange?.h24 == null || !Number.isFinite(rawChange24h) ? null : rawChange24h;
   const newToken = ageHours < 24;
   const organicScore = metadata?.organicScore == null ? null : finite(metadata.organicScore);
   const verified = metadata?.isVerified === true;
@@ -65,8 +67,8 @@ export function assessCandidate(pair, metadata, now = Date.now()) {
     volume: volume24hUsd >= 50000,
     activity: txns24h >= (newToken ? 250 : 150) && Math.min(buys24h, sells24h) >= 25,
     balancedFlow: buySellBalance >= 0.2,
-    volatility: change1hPct == null || Math.abs(change1hPct) <= (newToken ? 20 : 30),
-    dailyMove: change24hPct == null || Math.abs(change24hPct) <= 200,
+    volatility: change1hPct !== null && Math.abs(change1hPct) <= (newToken ? 20 : 30),
+    dailyMove: change24hPct !== null && Math.abs(change24hPct) <= 200,
     identity: identityPass,
     audit: auditPass
   };
