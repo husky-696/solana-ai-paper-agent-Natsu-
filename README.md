@@ -1,6 +1,6 @@
 # Natsu — Solana Paper Research Agent
 
-Natsu is an educational **paper-trading research prototype**. It reads public SOL market data, asks an OpenRouter LLM for a structured proposal, applies independent risk checks, and records hypothetical SOL trades in a small simulated portfolio.
+Natsu is an educational **paper-trading research prototype** with separate SOL and SPL research engines. It reads public market data, asks an OpenRouter LLM for structured proposals, applies independent risk checks, and records hypothetical trades in separate simulated portfolios.
 
 > **Simulation only.** Natsu does not connect to a wallet for signing, request seed phrases/private keys, submit swaps, or move real funds. The dashboard's wallet panel is read-only and uses a public address.
 
@@ -11,7 +11,9 @@ Natsu is an educational **paper-trading research prototype**. It reads public SO
 - OpenRouter model analysis using market context and simulated portfolio state.
 - Visible LLM status in the dashboard: connected, error/fallback, or not configured; model name and latency are recorded per run.
 - Independent risk checks, confidence threshold, cooldown, drawdown guard, simulated fees and slippage.
-- $5 hypothetical starting balance and SOL-only paper execution.
+- Separate $5 hypothetical SOL and SPL starting balances; SPL positions are tracked independently.
+- SPL discovery from DexScreener token profiles and boosts, with filters for token age, liquidity, 24-hour volume, activity and sharp short-term moves.
+- SPL paper execution with a separate portfolio, maximum three open positions, confidence threshold, per-trade cap, cooldown, simulated fees and slippage, and a drawdown guard.
 - Read-only live wallet panel: native SOL and SPL / Token-2022 balances from Solana RPC, with optional USD estimates from DexScreener.
 - Minimal dark-first dashboard with automatic refresh.
 
@@ -21,7 +23,7 @@ Open: https://husky-696.github.io/solana-ai-paper-agent-Natsu-/
 
 The wallet panel reads the public Solana address directly from mainnet RPC and never uses the saved paper portfolio JSON as a wallet-balance source. Wallet USD values are estimates and may be unavailable for unsupported tokens.
 
-The rest of the dashboard shows the paper portfolio, the latest LLM proposal, risk-check result and simulated trades. The dashboard is read-only.
+The dashboard keeps SOL and SPL paper portfolios separate. The SPL section shows scanner candidates, eligibility, AI status, open simulated positions and the latest decision. The dashboard is read-only.
 
 ## Configure OpenRouter
 
@@ -45,6 +47,8 @@ Set `OPENROUTER_API_KEY` in the local shell environment to enable model analysis
 
 ## Risk and limitations
 
-The current execution engine simulates SOL only. The LLM proposes an action; it does not bypass the independent risk checks. If market data or the model is unavailable or malformed, Natsu safely falls back to HOLD and records the reason.
+Both engines are simulation-only. The SPL scanner is selective and may return no eligible candidates; the SPL AI then skips analysis and holds. The LLM cannot choose a token outside the scanner's eligible list or sell a token that is not held. Independent limits still apply. Missing data, failed model calls or invalid proposals result in HOLD.
+
+The SPL discovery feed is not a complete list of every Solana token. Liquidity and volume filters reduce some risks but cannot prove a token is legitimate, liquid at execution time, or safe. This prototype does not validate mint authorities, freeze authorities, transfer restrictions or every form of market manipulation. Treat all displayed returns as hypothetical; hourly snapshots cannot establish consistent profitability.
 
 This is a learning project, not investment advice or a reliable trading system. AI outputs can be wrong, public APIs can rate-limit, and simulated fills do not represent real execution.
