@@ -7,5 +7,9 @@
   "pnlPct": 0,
   "lastTradeAt": null,
   "positions": [],
-  "trades": []
+  "trades": [],
+  "peakEquityUsd": 5,
+  "exposurePct": 0,
+  "cashPct": 100,
+  "drawdownPct": 0
 }
