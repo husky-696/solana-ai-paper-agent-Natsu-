@@ -64,6 +64,8 @@ try {
     decision,
     confidence: round(proposal.confidence, 4),
     reason: String(note || "").slice(0, 240),
+    aiStatus: proposal.ai?.status || "unknown",
+    aiModel: proposal.ai?.model || null,
     riskAllowed: proposal.action === "HOLD" ? null : Boolean(risk.allowed),
     riskReason: String(risk.reason || "").slice(0, 160),
     trade,
@@ -84,7 +86,8 @@ try {
     schemaVersion: 1,
     mode: "paper",
     timestamp: now.toISOString(),
-    prices: { SOL: prices.SOL, USDC: prices.USDC, fetchedAt: prices.fetchedAt },
+    prices: { SOL: prices.SOL, USDC: prices.USDC, market: prices.market || {}, fetchedAt: prices.fetchedAt },
+    ai: proposal.ai || { status: "unknown", provider: "OpenRouter", detail: "No AI status was returned." },
     decision: {
       action: decision,
       proposedAction: proposal.action,
