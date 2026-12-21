@@ -15,11 +15,7 @@ export async function getProposal({ prices, portfolio, config }) {
     return { action: "HOLD", confidence: 1, reason: "No OPENROUTER_API_KEY configured; safe default is HOLD." };
   }
 
-  const models = [
-    process.env.OPENROUTER_MODEL,
-    "openrouter/auto"
-  ].filter(Boolean);
-
+  const models = [process.env.OPENROUTER_MODEL, "openrouter/auto"].filter(Boolean);
   const prompt = {
     prices,
     simulatedPortfolio: {
@@ -27,10 +23,7 @@ export async function getProposal({ prices, portfolio, config }) {
       sol: Number(portfolio.sol.toFixed(8)),
       equityUsd: Number((portfolio.cashUsd + portfolio.sol * prices.SOL).toFixed(4))
     },
-    limits: {
-      maxTradeUsd: config.maxTradeUsd,
-      minConfidence: config.minConfidence
-    }
+    limits: { maxTradeUsd: config.maxTradeUsd, minConfidence: config.minConfidence }
   };
 
   for (const model of models) {
@@ -38,7 +31,7 @@ export async function getProposal({ prices, portfolio, config }) {
       const response = await fetch(API_URL, {
         method: "POST",
         headers: {
-          "authorization": `Bearer ${key}`,
+          authorization: `Bearer ${key}`,
           "content-type": "application/json",
           "http-referer": "https://github.com",
           "x-title": "Solana Paper Agent"
@@ -54,15 +47,18 @@ export async function getProposal({ prices, portfolio, config }) {
         }),
         signal: AbortSignal.timeout(25000)
       });
+
       if (!response.ok) throw new Error(`OpenRouter HTTP ${response.status}`);
       const body = await response.json();
       const content = body?.choices?.[0]?.message?.content;
       if (typeof content !== "string") throw new Error("Model returned no message");
-      const cleaned = content.replace(/```json|\`\`\`/g, "").trim();
+
+      const cleaned = content.replace(/^\`\`\`(?:json)?\s*/i, "").replace(/\s*\`\`\`$/, "").trim();
       const proposal = JSON.parse(cleaned);
       if (!["HOLD", "BUY_SOL", "SELL_SOL"].includes(proposal.action)) throw new Error("Invalid action");
       const confidence = Number(proposal.confidence);
       if (!Number.isFinite(confidence) || confidence < 0 || confidence > 1) throw new Error("Invalid confidence");
+
       return {
         action: proposal.action,
         confidence,
