@@ -63,6 +63,7 @@ try {
     updateSignalOutcomes(replayState, candidates, now);
     const selectedCandidate = splProposal.action === "BUY" ? candidates.find(item => item.mint === splProposal.mint && item.eligible) : null;
     const splResult = executeSplPaperProposal(splProposal, splState, candidates, now);
+    const executedCandidate = splResult.trade?.action === "BUY" ? selectedCandidate : null;
     if (selectedCandidate) recordCandidateSignal(replayState, selectedCandidate, splProposal, Boolean(splResult.trade), now);
     Object.assign(splState, splResult.state);
     if (splResult.trade) splState.trades.push(splResult.trade);
@@ -74,7 +75,7 @@ try {
       scannedAt: now.toISOString(),
       candidateCount: candidates.length,
       eligibleCount: candidates.filter(item => item.eligible).length,
-      candidates: selectedCandidate ? [selectedCandidate] : [],
+      candidates: executedCandidate ? [executedCandidate] : [],
       replay: summarizeReplay(replayState),
       ai: splProposal.ai || { status: "unknown" },
       decision: { action: splResult.trade?.action || "HOLD", proposedAction: splProposal.action, mint: splProposal.mint, confidence: splProposal.confidence, reason: splResult.reason || splProposal.reason },
