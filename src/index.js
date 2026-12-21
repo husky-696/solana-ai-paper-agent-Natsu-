@@ -56,13 +56,14 @@ try {
 
   let splSnapshot = { status: "unavailable", detail: "SPL scanner has not completed.", candidates: [], portfolio: splState, trades: [] };
   try {
-    const candidates = await scanSplTokens({ heldMints: splState.positions.map(position => position.mint), now: now.getTime() });
+    const pendingSignalMints = replayState.signals.filter(signal => !signal.outcomes?.["4h"]).slice(-20).map(signal => signal.mint);
+    const candidates = await scanSplTokens({ heldMints: [...new Set([...splState.positions.map(position => position.mint), ...pendingSignalMints])], now: now.getTime() });
     Object.assign(splState, markSplPortfolio(splState, candidates));
     const splProposal = await getSplProposal({ candidates, state: splState });
     updateSignalOutcomes(replayState, candidates, now);
     const selectedCandidate = splProposal.action === "BUY" ? candidates.find(item => item.mint === splProposal.mint && item.eligible) : null;
-    if (selectedCandidate) recordCandidateSignal(replayState, selectedCandidate, splProposal, false, now);
     const splResult = executeSplPaperProposal(splProposal, splState, candidates, now);
+    if (selectedCandidate) recordCandidateSignal(replayState, selectedCandidate, splProposal, Boolean(splResult.trade), now);
     Object.assign(splState, splResult.state);
     if (splResult.trade) splState.trades.push(splResult.trade);
     splState.trades = splState.trades.slice(-200);
