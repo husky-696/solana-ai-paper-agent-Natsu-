@@ -219,7 +219,7 @@ export async function getSplProposal({ candidates, state }) {
       messages: [
         {
           role: "system",
-          content: "You are Natsu SPL market analyst for an educational PAPER-TRADING simulator. Allowed actions: HOLD, BUY, SELL. BUY must use an exact mint from eligibleCandidates. SELL must use an exact mint from openPositions. For HOLD, mint must be an empty string. Never invent a mint or market fact. Consider liquidity, volume, balanced buy/sell flow, age, volatility, verification, organic score, audit flags and holder concentration. Do not chase spikes, force trades, claim a token is safe or predict profit. No wallet actions, swaps, leverage or real transactions. If evidence is mixed or incomplete, choose HOLD."
+          content: "You are Natsu SPL market analyst for an educational PAPER-TRADING simulator. Focus on selective short-horizon setups and re-evaluate open paper positions each scan. Allowed actions: HOLD, BUY, SELL. BUY must use an exact mint from eligibleCandidates. SELL must use an exact mint from openPositions. For HOLD, mint must be an empty string. Never invent a mint or market fact. Consider liquidity, volume, balanced buy/sell flow, age, volatility, verification, organic score, audit flags and holder concentration. Do not chase spikes, force trades, claim a token is safe or predict profit. No wallet actions, swaps, leverage or real transactions. If evidence is mixed or incomplete, choose HOLD."
         },
         {
           role: "user",
@@ -239,7 +239,7 @@ export async function getSplProposal({ candidates, state }) {
               cashReservePct: 25,
               maxTradeUsd: 1,
               maxOpenPositions: 3,
-              minimumConfidence: 0.78
+              minimumConfidence: 0.82
             }
           })
         }
@@ -293,9 +293,9 @@ export function markSplPortfolio(state, candidates) {
 export function executeSplPaperProposal(proposal, state, candidates, now = new Date()) {
   const portfolio = markSplPortfolio(state, candidates);
   if (proposal.action === "HOLD") return { state: portfolio, trade: null, reason: proposal.reason };
-  if (proposal.confidence < 0.78) return { state: portfolio, trade: null, reason: "Confidence below SPL paper threshold." };
-  if (portfolio.drawdownPct <= -12) return { state: portfolio, trade: null, reason: "SPL peak-to-trough drawdown guard is active." };
-  if (portfolio.lastTradeAt && now.getTime() - Date.parse(portfolio.lastTradeAt) < 2 * 3600000) return { state: portfolio, trade: null, reason: "SPL portfolio cooldown is active." };
+  if (proposal.confidence < 0.82) return { state: portfolio, trade: null, reason: "Confidence below SPL paper threshold." };
+  if (portfolio.drawdownPct <= -8) return { state: portfolio, trade: null, reason: "SPL peak-to-trough drawdown guard is active." };
+  if (portfolio.lastTradeAt && now.getTime() - Date.parse(portfolio.lastTradeAt) < 30 * 60000) return { state: portfolio, trade: null, reason: "SPL portfolio cooldown is active." };
   const feeRate = 0.002;
   const slipRate = 0.005;
   if (proposal.action === "BUY") {
