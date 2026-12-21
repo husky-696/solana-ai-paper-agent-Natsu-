@@ -70,6 +70,10 @@ h1{font-size:16px;letter-spacing:-.4px;margin:0}.sub{font-size:11px;color:var(--
   <div class="section-head" style="margin-top:18px"><h3>Open paper positions</h3><span id="spl-position-count">0 open</span></div>
   <div class="wallet-table" style="margin-top:0"><table><thead><tr><th>Token</th><th>Amount</th><th>Entry</th><th>Mark</th></tr></thead><tbody id="spl-positions"><tr><td colspan="4" class="empty">No SPL paper positions.</td></tr></tbody></table></div>
   <div class="reason" id="spl-reason" style="margin-top:12px">SPL engine is waiting for its first run.</div>
+
+  <div class="section-head" style="margin-top:18px"><h3>Recent SPL paper trades</h3><span id="spl-trade-count">0 recorded</span></div>
+  <div class="wallet-table" style="margin-top:0"><table><thead><tr><th>Time</th><th>Token</th><th>Action</th><th>Simulated size</th></tr></thead><tbody id="spl-trades"><tr><td colspan="4" class="empty">No SPL paper trades yet.</td></tr></tbody></table></div>
+
 </section>
 
 <section class="section card"><div class="section-head"><h3>Recent SOL paper trades</h3><span id="trade-count">0 recorded</span></div><div class="wallet-table" style="margin-top:0;border-top:0"><table><thead><tr><th>Time</th><th>Action</th><th>Price</th><th>Simulated size</th></tr></thead><tbody id="trades"><tr><td colspan="4" class="empty">No simulated trades yet.</td></tr></tbody></table></div></section>
@@ -106,7 +110,7 @@ function renderSpl(spl){
  $("spl-pnl").className="meta "+(pnl>0?"positive":pnl<0?"negative":"");
  setText("spl-eligible",String(spl.eligibleCount??0));
  setText("spl-total",String(spl.candidateCount??0)+" scanned");
- setText("spl-ai",({connected:"Connected",error:"Fallback",not_configured:"Not set",unknown:"Awaiting"}[ai.status]||"Unknown"));
+ setText("spl-ai",({connected:"Connected",error:"Fallback",not_configured:"Not set",skipped:"Skipped",unknown:"Awaiting"}[ai.status]||"Unknown"));
  $("spl-ai").className="metric "+(ai.status==="connected"?"positive":ai.status==="error"?"negative":"");
  setText("spl-ai-meta",ai.detail||(ai.model||"AI status"));
  setText("spl-scan-meta",spl.status==="ok"?"Updated "+dateText(spl.scannedAt):"Scan "+(spl.status||"pending"));
@@ -114,6 +118,9 @@ function renderSpl(spl){
  $("spl-candidates").innerHTML=candidates.length?candidates.map(t=>"<tr><td><strong>"+esc(t.symbol)+"</strong><div class='token-sub'>"+esc(t.name)+" · "+esc(t.mint?.slice(0,5)+"…"+t.mint?.slice(-4))+"</div></td><td>"+esc(t.category)+"</td><td>"+money(t.priceUsd)+"</td><td>"+money(t.liquidityUsd)+"</td><td>"+money(t.volume24hUsd)+"</td><td>"+esc(t.score)+(t.eligible?" · pass":" · filtered")+"</td></tr>").join(""):'<tr><td colspan="6" class="empty">No scanner candidates returned.</td></tr>';
  $("spl-positions").innerHTML=positions.length?positions.map(p=>"<tr><td><strong>"+esc(p.symbol)+"</strong><div class='token-sub'>"+esc(p.mint.slice(0,5)+"…"+p.mint.slice(-4))+"</div></td><td>"+Number(p.amount).toLocaleString("en-US",{maximumFractionDigits:5})+"</td><td>"+money(p.entryPriceUsd)+"</td><td>"+money(p.currentPriceUsd)+"</td></tr>").join(""):'<tr><td colspan="4" class="empty">No SPL paper positions.</td></tr>';
  setText("spl-position-count",positions.length+" open");
+ const trades=spl.trades||[];
+ $("spl-trades").innerHTML=trades.length?trades.slice(0,8).map(t=>"<tr><td>"+dateText(t.at)+"</td><td>"+esc(t.symbol)+"</td><td>"+esc(t.action)+"</td><td>"+money(t.usd)+"</td></tr>").join(""):'<tr><td colspan="4" class="empty">No SPL paper trades yet.</td></tr>';
+ setText("spl-trade-count",trades.length+" recent");
 }
 
 function render(data){
