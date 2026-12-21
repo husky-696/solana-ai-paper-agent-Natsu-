@@ -75,7 +75,7 @@ test("SOL paper BUY refuses to exceed the exposure cap", () => {
 });
 
 test("SOL risk engine blocks a BUY when the cash reserve would be breached", () => {
-  const state = { cashUsd: 1.2, sol: 0, peakEquityUsd: 1.2, lastTradeAt: null };
+  const state = { cashUsd: 0.6, sol: 0, peakEquityUsd: 0.6, lastTradeAt: null };
   const result = validateProposal({ action: "BUY_SOL", confidence: 0.99 }, state, { SOL: 100 }, config);
   assert.equal(result.allowed, false);
   assert.match(result.reason, /Cash reserve/);
