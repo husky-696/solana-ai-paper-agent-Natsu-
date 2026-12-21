@@ -30,5 +30,21 @@
     "equityUsd": 5,
     "pnlUsd": 0,
     "pnlPct": 0
+  },
+  {
+    "timestamp": "2026-12-21T19:46:19.995Z",
+    "solPriceUsd": 57.21,
+    "usdcPriceUsd": 0.999676,
+    "decision": "HOLD",
+    "confidence": 0.2,
+    "reason": "No market signal or trend data provided; price alone is insufficient to justify a trade above the 0.7 confidence threshold.",
+    "riskAllowed": null,
+    "riskReason": "No market signal or trend data provided; price alone is insufficient to justify a trade above the 0.7 confidence threshold.",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
   }
 ]
