@@ -6,6 +6,7 @@ import { executePaperTrade } from "./paper.js";
 
 const config = JSON.parse(await readFile(new URL("../config.json", import.meta.url), "utf8"));
 const statePath = new URL("../data/state.json", import.meta.url);
+const metricsPath = new URL("../data/metrics.json", import.meta.url);
 const state = JSON.parse(await readFile(statePath, "utf8"));
 const now = new Date();
 
@@ -44,10 +45,38 @@ try {
   if (trade) state.trades.push(trade);
   state.trades = state.trades.slice(-500);
 
-  await writeFile(statePath, JSON.stringify(state, null, 2) + "\n");
-
   const pnl = equity - state.startingEquityUsd;
   const pnlPct = state.startingEquityUsd > 0 ? pnl / state.startingEquityUsd * 100 : 0;
+
+  // Keep a compact, read-only history for the dashboard.
+  let history = [];
+  try {
+    history = JSON.parse(await readFile(metricsPath, "utf8"));
+    if (!Array.isArray(history)) history = [];
+  } catch {
+    history = [];
+  }
+  history.push({
+    timestamp: now.toISOString(),
+    solPriceUsd: round(prices.SOL, 6),
+    usdcPriceUsd: round(prices.USDC, 6),
+    decision,
+    confidence: round(proposal.confidence, 4),
+    reason: String(note || "").slice(0, 240),
+    riskAllowed: proposal.action === "HOLD" ? null : Boolean(risk.allowed),
+    riskReason: String(risk.reason || "").slice(0, 160),
+    trade,
+    cashUsd: round(state.cashUsd),
+    sol: round(state.sol, 8),
+    equityUsd: round(equity, 6),
+    pnlUsd: round(pnl, 6),
+    pnlPct: round(pnlPct, 4)
+  });
+  history = history.slice(-500);
+
+  await writeFile(statePath, JSON.stringify(state, null, 2) + "\n");
+  await writeFile(metricsPath, JSON.stringify(history, null, 2) + "\n");
+
   console.log("=== SOLANA PAPER AGENT (NO REAL TRANSACTIONS) ===");
   console.log(JSON.stringify({
     timestamp: now.toISOString(),
