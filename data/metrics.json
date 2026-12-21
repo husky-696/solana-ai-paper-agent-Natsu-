@@ -46,5 +46,21 @@
     "equityUsd": 5,
     "pnlUsd": 0,
     "pnlPct": 0
+  },
+  {
+    "timestamp": "2026-12-21T20:13:46.366Z",
+    "solPriceUsd": 57.15,
+    "usdcPriceUsd": 0.999669,
+    "decision": "HOLD",
+    "confidence": 0.3,
+    "reason": "No market signal or trend data provided; with only a price snapshot, evidence is insufficient to justify a trade.",
+    "riskAllowed": null,
+    "riskReason": "No market signal or trend data provided; with only a price snapshot, evidence is insufficient to justify a trade.",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
   }
 ]

@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "mode": "paper",
-  "timestamp": "2026-12-21T19:46:19.995Z",
+  "timestamp": "2026-12-21T20:13:46.366Z",
   "prices": {
-    "SOL": 57.21,
-    "USDC": 0.999676,
-    "fetchedAt": "2026-12-21T19:46:20.197Z"
+    "SOL": 57.15,
+    "USDC": 0.999669,
+    "fetchedAt": "2026-12-21T20:13:46.596Z"
   },
   "decision": {
     "action": "HOLD",
     "proposedAction": "HOLD",
-    "confidence": 0.2,
-    "reason": "No market signal or trend data provided; price alone is insufficient to justify a trade above the 0.7 confidence threshold.",
+    "confidence": 0.3,
+    "reason": "No market signal or trend data provided; with only a price snapshot, evidence is insufficient to justify a trade.",
     "riskAllowed": null,
-    "riskReason": "No market signal or trend data provided; price alone is insufficient to justify a trade above the 0.7 confidence threshold."
+    "riskReason": "No market signal or trend data provided; with only a price snapshot, evidence is insufficient to justify a trade."
   },
   "portfolio": {
     "cashUsd": 5,
@@ -43,6 +43,12 @@
       "timestamp": "2026-12-21T19:46:19.995Z",
       "equityUsd": 5,
       "solPriceUsd": 57.21,
+      "pnlUsd": 0
+    },
+    {
+      "timestamp": "2026-12-21T20:13:46.366Z",
+      "equityUsd": 5,
+      "solPriceUsd": 57.15,
       "pnlUsd": 0
     }
   ]
