@@ -1,0 +1,11 @@
+{
+  "cashUsd": 5,
+  "startingCashUsd": 5,
+  "marketValueUsd": 0,
+  "equityUsd": 5,
+  "pnlUsd": 0,
+  "pnlPct": 0,
+  "lastTradeAt": null,
+  "positions": [],
+  "trades": []
+}
