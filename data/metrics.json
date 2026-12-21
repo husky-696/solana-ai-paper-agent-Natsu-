@@ -14,5 +14,21 @@
     "equityUsd": 5,
     "pnlUsd": 0,
     "pnlPct": 0
+  },
+  {
+    "timestamp": "2026-12-21T19:26:52.825Z",
+    "solPriceUsd": 57.11,
+    "usdcPriceUsd": 0.999687,
+    "decision": "HOLD",
+    "confidence": 0.3,
+    "reason": "No market signal provided beyond a static SOL price; with no momentum or trend evidence, staying in cash is safest.",
+    "riskAllowed": null,
+    "riskReason": "No market signal provided beyond a static SOL price; with no momentum or trend evidence, staying in cash is safest.",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
   }
 ]
