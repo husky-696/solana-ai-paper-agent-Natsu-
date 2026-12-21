@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -30,12 +32,36 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
         run: npm start
-      - name: Save simulated portfolio state
+      - name: Save simulated portfolio state safely
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/state.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Update paper portfolio state"
-            git push
+          if git diff --cached --quiet; then
+            echo "No portfolio state changes to save."
+            exit 0
           fi
+
+          git commit -m "Update paper portfolio state"
+
+          # Rebase our state update on the newest main commit before pushing.
+          # If the same state file changed remotely, stop rather than overwrite it.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "::error::Could not safely rebase portfolio state. No remote state was overwritten."
+              exit 1
+            fi
+
+            if git push origin HEAD:main; then
+              echo "Portfolio state saved."
+              exit 0
+            fi
+
+            echo "Push attempt ${attempt} failed; retrying after fetching the latest main."
+            sleep 2
+          done
+
+          echo "::error::Could not push portfolio state after 3 attempts."
+          exit 1
