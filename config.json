@@ -5,5 +5,6 @@
   "cooldownHours": 6,
   "minConfidence": 0.7,
   "tradeFeePct": 0.1,
-  "slippagePct": 0.2
+  "slippagePct": 0.2,
+  "executionMode": "paper"
 }
