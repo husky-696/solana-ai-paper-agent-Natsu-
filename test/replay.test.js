@@ -20,10 +20,10 @@ test("records matured forward outcomes after estimated round-trip costs", () => 
   assert.ok(ledger.signals[0].outcomes["4h"].netReturnPct > 0);
   assert.equal(summarizeReplay(ledger)["4h"].samples, 1);
 });
-test("does not score a signal before its horizon or without fresh eligible price", () => {
+test("does not score a signal before its horizon or without a fresh price", () => {
   const ledger = { signals: [] };
   recordCandidateSignal(ledger, candidate, proposal, false, new Date("2026-01-01T00:00:00Z"));
-  updateSignalOutcomes(ledger, [{ ...candidate, eligible: false, priceUsd: 12 }], new Date("2026-01-01T00:45:00Z"));
+  updateSignalOutcomes(ledger, [{ ...candidate, priceUsd: 0 }], new Date("2026-01-01T00:45:00Z"));
   assert.equal(ledger.signals[0].outcomes["30m"], undefined);
   updateSignalOutcomes(ledger, [{ ...candidate, priceUsd: 12 }], new Date("2026-01-01T00:20:00Z"));
   assert.equal(ledger.signals[0].outcomes["30m"], undefined);
