@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "timestamp": "2026-12-21T19:25:23.250Z",
+    "solPriceUsd": 57.2,
+    "usdcPriceUsd": 0.999692,
+    "decision": "HOLD",
+    "confidence": 0.55,
+    "reason": "No market signals or trend data provided; only static prices. Insufficient evidence to justify a trade above the 0.7 confidence threshold.",
+    "riskAllowed": null,
+    "riskReason": "No market signals or trend data provided; only static prices. Insufficient evidence to justify a trade above the 0.7 confidence threshold.",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
+  }
+]
