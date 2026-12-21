@@ -1,9 +1,10 @@
+import { requestOpenRouterJson } from "./openrouter.js";
+
 const PROFILE_URL = "https://api.dexscreener.com/token-profiles/latest/v1";
 const BOOST_URL = "https://api.dexscreener.com/token-boosts/latest/v1";
 const PAIR_URL = "https://api.dexscreener.com/tokens/v1/solana/";
 const JUPITER_TOP_TRADED_URL = "https://api.jup.ag/tokens/v2/toptraded/24h";
 const JUPITER_MINT_URL = "https://api.jup.ag/tokens/v2/search?query=";
-const AI_URL = "https://openrouter.ai/api/v1/chat/completions";
 
 const finite = (value) => Number.isFinite(Number(value)) ? Number(value) : 0;
 
@@ -192,45 +193,73 @@ export function parseSplProposal(content, candidates, positions) {
   return { action: parsed.action, mint: parsed.action === "HOLD" ? null : mint, confidence, reason: String(parsed.reason || "No explanation").slice(0, 180) };
 }
 
+const SPL_PROPOSAL_SCHEMA = {
+  type: "object",
+  properties: {
+    action: { type: "string", enum: ["HOLD", "BUY", "SELL"] },
+    mint: { type: "string", maxLength: 64 },
+    confidence: { type: "number", minimum: 0, maximum: 1 },
+    reason: { type: "string", maxLength: 180 }
+  },
+  required: ["action", "mint", "confidence", "reason"],
+  additionalProperties: false
+};
+
 export async function getSplProposal({ candidates, state }) {
   const model = process.env.OPENROUTER_MODEL || "openrouter/auto";
-  const key = process.env.OPENROUTER_API_KEY;
-  if (!key) return { action: "HOLD", confidence: 1, mint: null, reason: "OpenRouter is not configured.", ai: { status: "not_configured", model } };
+  if (!process.env.OPENROUTER_API_KEY) return { action: "HOLD", confidence: 1, mint: null, reason: "OpenRouter is not configured.", ai: { status: "not_configured", provider: "OpenRouter", model } };
   const eligible = candidates.filter(item => item.eligible).slice(0, 8);
-  if (!eligible.length && state.positions.length === 0) return { action: "HOLD", confidence: 1, mint: null, reason: "No tokens passed the market-quality and Jupiter risk checks.", ai: { status: "skipped", model, detail: "No eligible candidates or open positions; AI call skipped." } };
+  if (!eligible.length && state.positions.length === 0) return { action: "HOLD", confidence: 1, mint: null, reason: "No tokens passed the market-quality and Jupiter risk checks.", ai: { status: "skipped", provider: "OpenRouter", model, detail: "No eligible candidates or open positions; AI call skipped." } };
   const started = Date.now();
   try {
-    const response = await fetch(AI_URL, {
-      method: "POST",
-      headers: {
-        authorization: `Bearer ${key}`,
-        "content-type": "application/json",
-        "http-referer": "https://github.com/husky-696/solana-ai-paper-agent-Natsu-",
-        "x-title": "Natsu SPL Paper Research"
-      },
-      body: JSON.stringify({
-        model, temperature: 0.1, max_tokens: 450, response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: `You analyse Solana SPL tokens for an educational paper-trading simulator. Return one JSON object: {"action":"HOLD","mint":null,"confidence":0,"reason":"..."}. Actions: HOLD, BUY, SELL. Only select BUY mints exactly from eligibleCandidates. Only SELL mints exactly from openPositions. Never invent a mint. Prefer HOLD; do not chase sharp spikes or infer safety from popularity. Consider liquidity, volume, balanced buy/sell flow, age, short-term volatility, Jupiter verification, organic score, audit flags and holder concentration. Prefer stronger evidence over momentum. Do not claim a token is safe or predict profit. Simulation only; no wallet actions, swaps, leverage or real transactions. If evidence is mixed, choose HOLD. Keep reason under 180 characters.` },
-          { role: "user", content: JSON.stringify({
+    const result = await requestOpenRouterJson({
+      schemaName: "natsu_spl_paper_proposal",
+      schema: SPL_PROPOSAL_SCHEMA,
+      maxTokens: 400,
+      messages: [
+        {
+          role: "system",
+          content: "You are Natsu SPL market analyst for an educational PAPER-TRADING simulator. Allowed actions: HOLD, BUY, SELL. BUY must use an exact mint from eligibleCandidates. SELL must use an exact mint from openPositions. For HOLD, mint must be an empty string. Never invent a mint or market fact. Consider liquidity, volume, balanced buy/sell flow, age, volatility, verification, organic score, audit flags and holder concentration. Do not chase spikes, force trades, claim a token is safe or predict profit. No wallet actions, swaps, leverage or real transactions. If evidence is mixed or incomplete, choose HOLD."
+        },
+        {
+          role: "user",
+          content: JSON.stringify({
             eligibleCandidates: eligible,
-            openPositions: state.positions.map(position => ({ mint: position.mint, symbol: position.symbol, amount: position.amount, entryPriceUsd: position.entryPriceUsd, currentPriceUsd: candidates.find(item => item.mint === position.mint)?.priceUsd ?? null })),
+            openPositions: state.positions.map(position => ({
+              mint: position.mint,
+              symbol: position.symbol,
+              amount: position.amount,
+              entryPriceUsd: position.entryPriceUsd,
+              currentPriceUsd: candidates.find(item => item.mint === position.mint)?.priceUsd ?? null
+            })),
             paperPortfolio: { cashUsd: state.cashUsd, equityUsd: state.equityUsd },
-            limits: { maxPositionPctOfEquity: 20, maxTotalExposurePct: 60, cashReservePct: 25, maxTradeUsd: 1, maxOpenPositions: 3, minimumConfidence: 0.78 }
-          }) }
-        ]
-      }),
-      signal: AbortSignal.timeout(30000)
+            constraints: {
+              maxPositionPctOfEquity: 20,
+              maxTotalExposurePct: 60,
+              cashReservePct: 25,
+              maxTradeUsd: 1,
+              maxOpenPositions: 3,
+              minimumConfidence: 0.78
+            }
+          })
+        }
+      ]
     });
-    const body = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(`OpenRouter HTTP ${response.status}: ${String(body?.error?.message || "").slice(0, 120)}`);
-    if (body?.choices?.[0]?.finish_reason === "length") throw new Error("SPL model response was truncated");
-    const message = body?.choices?.[0]?.message?.content;
-    const content = Array.isArray(message) ? message.map(part => part?.text || "").join("") : message;
-    const proposal = parseSplProposal(content, candidates, state.positions);
-    return { ...proposal, ai: { status: "connected", model: body?.model || model, latencyMs: Date.now() - started, detail: "SPL proposal validated against scanner results." } };
+    const proposal = parseSplProposal(JSON.stringify({ ...result.data, mint: result.data.mint || null }), candidates, state.positions);
+    return {
+      ...proposal,
+      ai: {
+        status: "connected", provider: "OpenRouter", model: result.model,
+        latencyMs: result.latencyMs, usage: result.usage,
+        detail: "Structured proposal validated against eligible candidates; paper risk engine must still approve it."
+      }
+    };
   } catch (error) {
-    return { action: "HOLD", confidence: 1, mint: null, reason: "SPL AI unavailable; safe HOLD fallback.", ai: { status: "error", model, latencyMs: Date.now() - started, detail: String(error.message).slice(0, 180) } };
+    return {
+      action: "HOLD", confidence: 1, mint: null,
+      reason: "SPL AI unavailable; safe HOLD fallback.",
+      ai: { status: "error", provider: "OpenRouter", model, latencyMs: Date.now() - started, detail: String(error.message).slice(0, 180) }
+    };
   }
 }
 
