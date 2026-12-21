@@ -83,18 +83,18 @@
     </header>
     <section class="intro"><div class="eyebrow">Overview / SOL · USD</div><h2>Your simulation, at a glance.</h2><p>Read-only monitoring · Scheduled agent runs · No real transactions</p></section>
     <section class="grid">
-      <article class="card"><div class="metric-label">Portfolio equity</div><div class="metric" id="equity">$—</div><div class="meta" id="pnl">Loading saved portfolio</div></article>
+      <article class="card"><div class="metric-label">Paper portfolio equity</div><div class="metric" id="equity">$—</div><div class="meta" id="pnl">Loading saved portfolio</div></article>
       <article class="card"><div class="metric-label">SOL reference price</div><div class="metric" id="sol-price">$—</div><div class="meta" id="price-time">Last agent price</div></article>
       <article class="card"><div class="metric-label">Latest AI decision</div><div class="metric" id="decision">—</div><div class="meta" id="confidence">Waiting for run</div></article>
       <article class="card"><div class="metric-label">Simulated trades</div><div class="metric" id="trade-count">—</div><div class="meta">Recorded in paper portfolio</div></article>
     </section>
-    <section class="section card" id="wallet-card"><div class="section-head"><h3>On-chain wallet</h3><span>Read-only · Solana mainnet</span></div><div class="wallet-stats"><div><div class="metric-label">Live SOL balance</div><div class="metric" id="wallet-balance">— SOL</div><div class="meta" id="wallet-updated">Awaiting wallet configuration</div></div><div><div class="metric-label">Monitored address</div><div class="wallet-address" id="wallet-short">Not configured</div><div class="meta">Public address only · no signing or transactions</div></div></div><div class="wallet-error" id="wallet-error" role="status"></div></section>\n    <section class="section main-grid">
+    <section class="section card" id="wallet-card"><div class="section-head"><h3>Live on-chain wallet</h3><span>Direct Solana RPC · read-only</span></div><div class="wallet-stats"><div><div class="metric-label">Estimated wallet value</div><div class="metric" id="wallet-total">$—</div><div class="meta" id="wallet-updated">Connecting to Solana mainnet…</div></div><div><div class="metric-label">Native SOL balance</div><div class="metric" id="wallet-balance">— SOL</div><div class="meta">Confirmed on-chain balance</div></div></div><div class="wallet-address" id="wallet-short">Loading public address…</div><div class="section" style="margin-top:14px"><div class="section-head"><h3>Token holdings</h3><span id="wallet-token-count">Reading token accounts…</span></div><div id="wallet-assets" class="table-wrap"><div class="empty">Loading live token accounts from Solana RPC…</div></div></div><div class="wallet-error" id="wallet-error" role="status"></div></section>\n    <section class="section main-grid">
       <article class="card chart-card"><div class="section-head"><h3>Portfolio history</h3><span id="history-label">Saved agent snapshots</span></div><div class="chart-wrap"><canvas id="chart" aria-label="Portfolio equity history chart"></canvas></div><div class="legend"><span><i></i>Portfolio equity</span></div></article>
       <article class="card"><div class="section-head"><h3>Latest agent decision</h3><span id="run-time">—</span></div><div class="decision"><strong id="decision-large">—</strong><span class="pill">PAPER MODE</span></div><div class="reason" id="reason">Waiting for the first dashboard snapshot.</div><div style="margin-top:12px"><div class="kv"><span>Proposed action</span><span id="proposed">—</span></div><div class="kv"><span>Risk checks</span><span id="risk">—</span></div><div class="kv"><span>Last trade</span><span id="last-trade">None</span></div></div></article>
     </section>
     <section class="section card"><div class="section-head"><h3>Portfolio breakdown</h3><span>Hypothetical balances only</span></div><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:12px"><div><div class="metric-label">Cash balance</div><div class="metric" style="font-size:21px" id="cash">$—</div></div><div><div class="metric-label">SOL holdings</div><div class="metric" style="font-size:21px" id="sol-holdings">—</div></div><div><div class="metric-label">Peak equity</div><div class="metric" style="font-size:21px" id="peak">$—</div></div></div></section>
     <section class="section card"><div class="section-head"><h3>AI strategy monitor</h3><span>Paper mode · informational only</span></div><div class="kv"><span>Strategy universe</span><span>Solana tokens · research roadmap</span></div><div class="kv"><span>Execution status</span><span>Simulation only · live orders disabled</span></div><div class="kv"><span>Current active engine</span><span>SOL-only simulator</span></div><div class="kv"><span>Next development stage</span><span>Token data · risk scoring · paper ledger</span></div></section>\n    <section class="section card"><div class="section-head"><h3>Recent simulated trades</h3><span>Latest 50 saved trades</span></div><div class="table-wrap"><table><thead><tr><th>Time</th><th>Asset</th><th>Action</th><th>Price</th><th>Notional</th><th>Fee</th></tr></thead><tbody id="trades"><tr><td colspan="5" class="empty">No simulated trades recorded yet.</td></tr></tbody></table></div></section>
-    <div class="notice">Educational simulation only. Values are historical snapshots from Natsu's GitHub Actions runs. The chart updates after each successful agent run; this page refreshes its saved data automatically every 60 seconds. Market prices shown here are the last price fetched by the agent, not a streaming quote.</div>
+    <div class="notice">Educational simulation only. Wallet holdings above are fetched directly from Solana mainnet RPC and are independent of saved dashboard JSON. Paper portfolio, AI decisions, trade history and chart below are simulation records stored by GitHub Actions.</div>
     <div class="footer"><span id="updated">Last dashboard refresh: —</span><button class="refresh" id="refresh">Refresh now</button></div>
   </main>
 <script>
@@ -175,26 +175,85 @@ $("theme-toggle").addEventListener("click",()=>{
   localStorage.setItem(THEME_KEY,next);applyTheme(next);
 });
 
-// Read-only wallet monitor. Address will be added after approval to publish it in this public repository.
+// Live read-only wallet monitor. Wallet figures are fetched from Solana RPC, never from status.json.
 const WALLET_ADDRESS="7fpHCsMDvN5bjnfT4V3FpVa2Vy9Aso9hh6wJ3MayBQop";
-const SOLANA_RPC="https://api.mainnet-beta.solana.com";
+const SOLANA_RPCS=["https://api.mainnet-beta.solana.com","https://solana-rpc.publicnode.com","https://rpc.ankr.com/solana"];
+const WRAPPED_SOL_MINT="So11111111111111111111111111111111111111112";
 const shortAddress=(s)=>s.length>16?s.slice(0,6)+"…"+s.slice(-6):s;
+const fmtQty=(n)=>Number(n).toLocaleString("en-US",{maximumFractionDigits:6});
+async function rpcCall(method,params){
+  let lastError;
+  for(const endpoint of SOLANA_RPCS){
+    try{
+      const response=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:Date.now(),method,params}),signal:AbortSignal.timeout(12000),cache:"no-store"});
+      if(!response.ok)throw new Error("RPC HTTP "+response.status);
+      const payload=await response.json();
+      if(payload.error)throw new Error(payload.error.message||"RPC error");
+      return payload.result;
+    }catch(error){lastError=error;}
+  }
+  throw lastError||new Error("All Solana RPC endpoints failed");
+}
+async function fetchTokenPrices(mints){
+  const prices=new Map();
+  for(let i=0;i<mints.length;i+=30){
+    const batch=mints.slice(i,i+30);
+    try{
+      const response=await fetch("https://api.dexscreener.com/tokens/v1/solana/"+batch.join(","),{cache:"no-store",signal:AbortSignal.timeout(12000)});
+      if(!response.ok)continue;
+      const pairs=await response.json();
+      for(const pair of (Array.isArray(pairs)?pairs:[])){
+        const mint=pair.baseToken?.address,price=Number(pair.priceUsd);
+        if(mint&&Number.isFinite(price)&&price>0&&(!prices.has(mint)||Number(pair.liquidity?.usd||0)>prices.get(mint).liquidity)){
+          prices.set(mint,{price,liquidity:Number(pair.liquidity?.usd||0),symbol:pair.baseToken?.symbol||"TOKEN"});
+        }
+      }
+    }catch{}
+  }
+  return prices;
+}
 async function refreshWallet(){
   const address=WALLET_ADDRESS;
-  if(!address){setText("wallet-balance","— SOL");setText("wallet-updated","Awaiting wallet configuration");setText("wallet-short","Not configured");return;}
-  setText("wallet-short",shortAddress(address));setText("wallet-updated","Checking Solana mainnet…");
+  setText("wallet-short",shortAddress(address)+" · Solana mainnet");
+  setText("wallet-updated","Fetching confirmed balances directly from RPC…");
   try{
-    const response=await fetch(SOLANA_RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"getBalance",params:[address,{commitment:"confirmed"}]}),signal:AbortSignal.timeout(12000)});
-    if(!response.ok)throw new Error("RPC HTTP "+response.status);
-    const payload=await response.json();if(payload.error)throw new Error(payload.error.message||"RPC request failed");
-    const sol=Number(payload.result?.value)/1e9;if(!Number.isFinite(sol))throw new Error("Invalid balance response");
-    setText("wallet-balance",sol.toLocaleString("en-US",{maximumFractionDigits:8})+" SOL");
-    setText("wallet-updated","Confirmed balance · "+new Date().toLocaleTimeString());
+    const [native,tokenResult]=await Promise.all([
+      rpcCall("getBalance",[address,{commitment:"confirmed"}]),
+      rpcCall("getTokenAccountsByOwner",[address,{programId:"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"},{encoding:"jsonParsed",commitment:"confirmed"}])
+    ]);
+    const sol=Number(native.value)/1e9;
+    const tokenMap=new Map();
+    for(const account of (tokenResult.value||[])){
+      const info=account.account?.data?.parsed?.info;
+      if(!info?.mint)continue;
+      const amount=Number(info.tokenAmount?.uiAmountString||0);
+      if(!(amount>0))continue;
+      const previous=tokenMap.get(info.mint)||{mint:info.mint,amount:0};
+      previous.amount+=amount;tokenMap.set(info.mint,previous);
+    }
+    const tokens=[...tokenMap.values()];
+    const prices=await fetchTokenPrices(["So11111111111111111111111111111111111111112",...tokens.map(t=>t.mint)]);
+    const solPrice=prices.get(WRAPPED_SOL_MINT)?.price||0;
+    const assets=[{mint:WRAPPED_SOL_MINT,symbol:"SOL",amount:sol,price:solPrice,isSol:true},...tokens.map(t=>({...t,symbol:prices.get(t.mint)?.symbol||"SPL token",price:prices.get(t.mint)?.price||0}))];
+    for(const asset of assets)asset.valueUsd=asset.amount*asset.price;
+    assets.sort((a,b)=>b.valueUsd-a.valueUsd);
+    const total=assets.reduce((sum,a)=>sum+a.valueUsd,0);
+    setText("wallet-balance",fmtQty(sol)+" SOL");
+    setText("wallet-total",assets.some(a=>a.price>0)?"$"+total.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):"Price unavailable");
+    setText("wallet-updated","Live RPC balance · "+new Date().toLocaleTimeString()+" · USD values are estimates");
+    setText("wallet-token-count",tokens.length+" SPL token mints with non-zero balances");
+    const rows=assets.filter(a=>a.amount>0).slice(0,15);
+    $("wallet-assets").innerHTML=rows.length?'<table><thead><tr><th>Asset</th><th>On-chain balance</th><th>Price</th><th>Est. value</th></tr></thead><tbody>'+rows.map(a=>'<tr><td><strong>'+String(a.symbol||"TOKEN").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</strong><div class="token-sub">'+(a.isSol?"Native SOL":shortAddress(a.mint))+'</div></td><td>'+fmtQty(a.amount)+'</td><td>'+(a.price?"$"+a.price.toLocaleString("en-US",{maximumFractionDigits:8}):"—")+'</td><td>'+(a.price?"$"+a.valueUsd.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):"—")+'</td></tr>').join("")+'</tbody></table>':'<div class="empty">No non-zero SOL or SPL token balances found.</div>';
     setText("wallet-error","");
-  }catch(error){setText("wallet-updated","Balance unavailable · retrying later");setText("wallet-error",error.message+" · Public RPCs can rate-limit. Try again shortly.");}
+  }catch(error){
+    setText("wallet-total","Unavailable");
+    setText("wallet-updated","Could not read live wallet data · retrying");
+    setText("wallet-token-count","RPC connection issue");
+    $("wallet-assets").innerHTML='<div class="empty">Live token balances could not be loaded. No saved or placeholder balances are being shown.</div>';
+    setText("wallet-error",error.message+" · Multiple public RPC endpoints were tried.");
+  }
 }
 refreshWallet();setInterval(refreshWallet,60000);
-
 $("refresh").addEventListener("click",refresh);
 window.addEventListener("resize",()=>{try{drawChart(window.__natsuHistory||[])}catch{}});
 refresh();setInterval(refresh,60000);
