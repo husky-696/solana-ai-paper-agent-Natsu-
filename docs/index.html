@@ -115,7 +115,7 @@ function drawChart(points){
   let min=Math.min(...vals),max=Math.max(...vals);if(min===max){min=Math.max(0,min-.05);max=max+.05;}
   const x=i=>pad.l+(points.length===1?0:i/(points.length-1))*(w-pad.l-pad.r);
   const y=v=>pad.t+(max-v)/(max-min)*(h-pad.t-pad.b);
-  ctx.strokeStyle="#eef0f3";ctx.lineWidth=1;ctx.fillStyle="#9298a3";ctx.font="10px system-ui";ctx.textAlign="right";
+  const dark=document.documentElement.dataset.theme==="dark";ctx.strokeStyle=dark?"#252b37":"#eef0f3";ctx.lineWidth=1;ctx.fillStyle=dark?"#8d96a6":"#9298a3";ctx.font="10px system-ui";ctx.textAlign="right";
   for(let i=0;i<4;i++){const val=min+(max-min)*i/3,yy=y(val);ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r,yy);ctx.stroke();ctx.fillText("$"+val.toFixed(2),pad.l-8,yy+3);}
   ctx.beginPath();points.forEach((p,i)=>{const xx=x(i),yy=y(Number(p.equityUsd));if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);});
   ctx.strokeStyle="#7166d9";ctx.lineWidth=2.2;ctx.lineJoin="round";ctx.lineCap="round";ctx.stroke();
