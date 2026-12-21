@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { executePaperTrade } from "../src/paper.js";
 import { validateProposal } from "../src/risk.js";
+import { parseProposalContent } from "../src/strategy.js";
 
 const config = {
   maxTradeUsd: 1,
@@ -30,4 +31,29 @@ test("risk engine rejects low-confidence proposals", () => {
 test("HOLD never creates a trade", () => {
   const result = executePaperTrade("HOLD", { cashUsd: 5, sol: 0 }, 100, config);
   assert.equal(result.trade, null);
+});
+
+test("proposal parser accepts a valid JSON response", () => {
+  assert.deepEqual(
+    parseProposalContent('{"action":"HOLD","confidence":0.9,"reason":"No clear signal"}'),
+    { action: "HOLD", confidence: 0.9, reason: "No clear signal" }
+  );
+});
+
+test("proposal parser accepts a fenced JSON response", () => {
+  const parsed = parseProposalContent('```json\n{"action":"BUY_SOL","confidence":0.8,"reason":"Test"}\n```');
+  assert.equal(parsed.action, "BUY_SOL");
+  assert.equal(parsed.confidence, 0.8);
+});
+
+test("proposal parser rejects truncated JSON", () => {
+  assert.throws(
+    () => parseProposalContent('{"action":"BUY_SOL","confidence":0.8,"reason":"unfinished'),
+    /complete JSON|malformed or truncated/
+  );
+});
+
+test("proposal parser rejects unknown actions and invalid confidence", () => {
+  assert.throws(() => parseProposalContent('{"action":"TRANSFER","confidence":0.8}'), /unsupported action/);
+  assert.throws(() => parseProposalContent('{"action":"HOLD","confidence":1.5}'), /invalid confidence/);
 });
