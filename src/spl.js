@@ -129,7 +129,7 @@ export async function scanSplTokens({ heldMints = [], now = Date.now() } = {}) {
     if (typeof token?.id === "string") addresses.add(token.id);
   }
 
-  const addressList = [...addresses];
+  const addressList = [...addresses].slice(0, 120);
   const pairChunks = [];
   for (let i = 0; i < addressList.length; i += 30) {
     try {
@@ -139,7 +139,8 @@ export async function scanSplTokens({ heldMints = [], now = Date.now() } = {}) {
       // One failed chunk should not discard successful market data from other chunks.
     }
   }
-  const pairs = bestPairs(pairChunks);
+  const heldSet = new Set(heldMints);
+  const pairs = bestPairs(pairChunks).sort((a, b) => Number(heldSet.has(b.baseToken.address)) - Number(heldSet.has(a.baseToken.address)) || (finite(b.liquidity?.usd) + finite(b.volume?.h24)) - (finite(a.liquidity?.usd) + finite(a.volume?.h24)));
   if (!pairs.length) throw new Error("No Solana token pairs were returned by the market feed.");
 
   // Jupiter's keyless Tokens API is rate-limited; keep this to one batched metadata request per scan.
@@ -155,7 +156,7 @@ export async function scanSplTokens({ heldMints = [], now = Date.now() } = {}) {
   }
 
   const candidates = pairs.map(pair => assessCandidate(pair, metadataByMint.get(pair.baseToken.address), now));
-  const held = new Set(heldMints);
+  const held = heldSet;
   return candidates
     .sort((a, b) => Number(held.has(b.mint)) - Number(held.has(a.mint)) || Number(b.eligible) - Number(a.eligible) || b.score - a.score)
     .slice(0, 18)
@@ -207,12 +208,12 @@ export async function getSplProposal({ candidates, state }) {
       body: JSON.stringify({
         model, temperature: 0.1, max_tokens: 450, response_format: { type: "json_object" },
         messages: [
-          { role: "system", content: `You analyse Solana SPL tokens for an educational paper-trading simulator. Return one JSON object: {"action":"HOLD","mint":null,"confidence":0,"reason":"..."}. Actions: HOLD, BUY, SELL. Only select BUY mints exactly from eligibleCandidates. Only SELL mints exactly from openPositions. Never invent a mint. Prefer HOLD; do not chase sharp spikes or infer safety from popularity. Consider liquidity, volume, activity, age and price changes. Do not claim a token is safe or predict profit. Simulation only; no wallet actions, swaps, leverage or real transactions. If evidence is mixed, choose HOLD. Keep reason under 180 characters.` },
+          { role: "system", content: `You analyse Solana SPL tokens for an educational paper-trading simulator. Return one JSON object: {"action":"HOLD","mint":null,"confidence":0,"reason":"..."}. Actions: HOLD, BUY, SELL. Only select BUY mints exactly from eligibleCandidates. Only SELL mints exactly from openPositions. Never invent a mint. Prefer HOLD; do not chase sharp spikes or infer safety from popularity. Consider liquidity, volume, balanced buy/sell flow, age, short-term volatility, Jupiter verification, organic score, audit flags and holder concentration. Prefer stronger evidence over momentum. Do not claim a token is safe or predict profit. Simulation only; no wallet actions, swaps, leverage or real transactions. If evidence is mixed, choose HOLD. Keep reason under 180 characters.` },
           { role: "user", content: JSON.stringify({
             eligibleCandidates: eligible,
             openPositions: state.positions.map(position => ({ mint: position.mint, symbol: position.symbol, amount: position.amount, entryPriceUsd: position.entryPriceUsd, currentPriceUsd: candidates.find(item => item.mint === position.mint)?.priceUsd ?? null })),
             paperPortfolio: { cashUsd: state.cashUsd, equityUsd: state.equityUsd },
-            limits: { maxTradeUsd: 1, maxOpenPositions: 3, minimumConfidence: 0.78 }
+            limits: { maxPositionPctOfEquity: 20, maxTotalExposurePct: 60, cashReservePct: 25, maxTradeUsd: 1, maxOpenPositions: 3, minimumConfidence: 0.78 }
           }) }
         ]
       }),
