@@ -3,11 +3,14 @@ import { getPrices } from "./market.js";
 import { getProposal } from "./strategy.js";
 import { validateProposal } from "./risk.js";
 import { executePaperTrade } from "./paper.js";
+import { scanSplTokens, getSplProposal, executeSplPaperProposal, markSplPortfolio } from "./spl.js";
 
 const config = JSON.parse(await readFile(new URL("../config.json", import.meta.url), "utf8"));
 const statePath = new URL("../data/state.json", import.meta.url);
 const metricsPath = new URL("../data/metrics.json", import.meta.url);
 const dashboardPath = new URL("../docs/data/status.json", import.meta.url);
+const splStatePath = new URL("../data/spl-state.json", import.meta.url);
+const splState = JSON.parse(await readFile(splStatePath, "utf8"));
 const state = JSON.parse(await readFile(statePath, "utf8"));
 const now = new Date();
 
@@ -45,6 +48,32 @@ try {
   state.lastRunAt = now.toISOString();
   if (trade) state.trades.push(trade);
   state.trades = state.trades.slice(-500);
+
+  let splSnapshot = { status: "unavailable", detail: "SPL scanner has not completed.", candidates: [], portfolio: splState, trades: [] };
+  try {
+    const candidates = await scanSplTokens({ heldMints: splState.positions.map(position => position.mint), now: now.getTime() });
+    Object.assign(splState, markSplPortfolio(splState, candidates));
+    const splProposal = await getSplProposal({ candidates, state: splState });
+    const splResult = executeSplPaperProposal(splProposal, splState, candidates, now);
+    Object.assign(splState, splResult.state);
+    if (splResult.trade) splState.trades.push(splResult.trade);
+    splState.trades = splState.trades.slice(-200);
+    await writeFile(splStatePath, JSON.stringify(splState, null, 2) + "\\n");
+    splSnapshot = {
+      status: "ok",
+      scannedAt: now.toISOString(),
+      candidateCount: candidates.length,
+      eligibleCount: candidates.filter(item => item.eligible).length,
+      candidates: candidates.slice(0, 10),
+      ai: splProposal.ai || { status: "unknown" },
+      decision: { action: splResult.trade?.action || "HOLD", proposedAction: splProposal.action, mint: splProposal.mint, confidence: splProposal.confidence, reason: splResult.reason || splProposal.reason },
+      portfolio: { cashUsd: splState.cashUsd, marketValueUsd: splState.marketValueUsd, equityUsd: splState.equityUsd, pnlUsd: splState.pnlUsd, pnlPct: splState.pnlPct, positions: splState.positions },
+      trades: splState.trades.slice(-12).reverse()
+    };
+  } catch (splError) {
+    console.warn("SPL scanner unavailable; SOL engine continues:", splError.message);
+    splSnapshot = { status: "error", detail: String(splError.message).slice(0, 180), candidates: [], ai: { status: "unknown" }, portfolio: { cashUsd: splState.cashUsd, marketValueUsd: splState.marketValueUsd, equityUsd: splState.equityUsd, pnlUsd: splState.pnlUsd, pnlPct: splState.pnlPct, positions: splState.positions }, trades: splState.trades.slice(-12).reverse() };
+  }
 
   const pnl = equity - state.startingEquityUsd;
   const pnlPct = state.startingEquityUsd > 0 ? pnl / state.startingEquityUsd * 100 : 0;
@@ -88,6 +117,7 @@ try {
     timestamp: now.toISOString(),
     prices: { SOL: prices.SOL, USDC: prices.USDC, market: prices.market || {}, fetchedAt: prices.fetchedAt },
     ai: proposal.ai || { status: "unknown", provider: "OpenRouter", detail: "No AI status was returned." },
+    spl: splSnapshot,
     decision: {
       action: decision,
       proposedAction: proposal.action,
