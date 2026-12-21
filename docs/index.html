@@ -57,7 +57,22 @@ h1{font-size:16px;letter-spacing:-.4px;margin:0}.sub{font-size:11px;color:var(--
   <article class="card"><div class="section-head"><h3>Latest model analysis</h3><span id="run-time">—</span></div><div class="decision"><strong id="decision">—</strong><span class="pill">SIMULATION</span></div><div class="reason" id="reason">Waiting for an AI proposal.</div><div class="kv"><span>Confidence</span><span id="confidence">—</span></div><div class="kv"><span>Risk check</span><span id="risk">—</span></div><div class="kv"><span>Model</span><span id="model-name">—</span></div><div class="kv"><span>Last AI latency</span><span id="ai-latency">—</span></div></article>
 </section>
 
-<section class="section card"><div class="section-head"><h3>Recent paper trades</h3><span id="trade-count">0 recorded</span></div><div class="wallet-table" style="margin-top:0;border-top:0"><table><thead><tr><th>Time</th><th>Action</th><th>Price</th><th>Simulated size</th></tr></thead><tbody id="trades"><tr><td colspan="4" class="empty">No simulated trades yet.</td></tr></tbody></table></div></section>
+
+<section class="section card">
+  <div class="section-head"><h3>SPL token scanner</h3><span id="spl-scan-meta">Waiting for scan</span></div>
+  <div class="metrics" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px">
+    <div><div class="label">Paper equity</div><div class="metric" id="spl-equity">—</div><div class="meta" id="spl-pnl">Separate SPL portfolio</div></div>
+    <div><div class="label">Eligible tokens</div><div class="metric" id="spl-eligible">—</div><div class="meta" id="spl-total">Discovery results</div></div>
+    <div><div class="label">SPL AI</div><div class="metric" id="spl-ai">—</div><div class="meta" id="spl-ai-meta">Waiting for analysis</div></div>
+  </div>
+  <div class="section-head"><h3>Watchlist</h3><span>Filtered by liquidity and activity</span></div>
+  <div class="wallet-table" style="margin-top:0"><table><thead><tr><th>Token</th><th>Type</th><th>Price</th><th>Liquidity</th><th>24h volume</th><th>Score</th></tr></thead><tbody id="spl-candidates"><tr><td colspan="6" class="empty">Waiting for first scan.</td></tr></tbody></table></div>
+  <div class="section-head" style="margin-top:18px"><h3>Open paper positions</h3><span id="spl-position-count">0 open</span></div>
+  <div class="wallet-table" style="margin-top:0"><table><thead><tr><th>Token</th><th>Amount</th><th>Entry</th><th>Mark</th></tr></thead><tbody id="spl-positions"><tr><td colspan="4" class="empty">No SPL paper positions.</td></tr></tbody></table></div>
+  <div class="reason" id="spl-reason" style="margin-top:12px">SPL engine is waiting for its first run.</div>
+</section>
+
+<section class="section card"><div class="section-head"><h3>Recent SOL paper trades</h3><span id="trade-count">0 recorded</span></div><div class="wallet-table" style="margin-top:0;border-top:0"><table><thead><tr><th>Time</th><th>Action</th><th>Price</th><th>Simulated size</th></tr></thead><tbody id="trades"><tr><td colspan="4" class="empty">No simulated trades yet.</td></tr></tbody></table></div></section>
 <div class="footer"><span id="updated">Waiting for data</span><button class="btn" id="refresh">Refresh</button></div>
 </main>
 <script>
@@ -80,8 +95,30 @@ function drawChart(points){
  for(let i=0;i<3;i++){const v=lo+(hi-lo)*i/2,y=py(v);x.beginPath();x.moveTo(p.l,y);x.lineTo(w-p.r,y);x.stroke();x.fillText("$"+v.toFixed(2),p.l-6,y+3);}
  x.beginPath();vals.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));x.strokeStyle="#9185f5";x.lineWidth=2;x.lineJoin="round";x.stroke();
 }
+
+function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderSpl(spl){
+ if(!spl){setText("spl-scan-meta","No SPL data");return;}
+ const portfolio=spl.portfolio||{},ai=spl.ai||{},candidates=spl.candidates||[],positions=portfolio.positions||[];
+ setText("spl-equity",money(portfolio.equityUsd));
+ const pnl=Number(portfolio.pnlUsd||0),pct=Number(portfolio.pnlPct||0);
+ setText("spl-pnl",(pnl>=0?"+":"")+money(pnl)+" ("+(pct>=0?"+":"")+pct.toFixed(2)+"%) · simulated");
+ $("spl-pnl").className="meta "+(pnl>0?"positive":pnl<0?"negative":"");
+ setText("spl-eligible",String(spl.eligibleCount??0));
+ setText("spl-total",String(spl.candidateCount??0)+" scanned");
+ setText("spl-ai",({connected:"Connected",error:"Fallback",not_configured:"Not set",unknown:"Awaiting"}[ai.status]||"Unknown"));
+ $("spl-ai").className="metric "+(ai.status==="connected"?"positive":ai.status==="error"?"negative":"");
+ setText("spl-ai-meta",ai.detail||(ai.model||"AI status"));
+ setText("spl-scan-meta",spl.status==="ok"?"Updated "+dateText(spl.scannedAt):"Scan "+(spl.status||"pending"));
+ setText("spl-reason",spl.status==="error"?(spl.detail||"Scanner unavailable"):((spl.decision?.action||"HOLD")+" · "+(spl.decision?.reason||"No proposal")));
+ $("spl-candidates").innerHTML=candidates.length?candidates.map(t=>"<tr><td><strong>"+esc(t.symbol)+"</strong><div class='token-sub'>"+esc(t.name)+" · "+esc(t.mint?.slice(0,5)+"…"+t.mint?.slice(-4))+"</div></td><td>"+esc(t.category)+"</td><td>"+money(t.priceUsd)+"</td><td>"+money(t.liquidityUsd)+"</td><td>"+money(t.volume24hUsd)+"</td><td>"+esc(t.score)+(t.eligible?" · pass":" · filtered")+"</td></tr>").join(""):'<tr><td colspan="6" class="empty">No scanner candidates returned.</td></tr>';
+ $("spl-positions").innerHTML=positions.length?positions.map(p=>"<tr><td><strong>"+esc(p.symbol)+"</strong><div class='token-sub'>"+esc(p.mint.slice(0,5)+"…"+p.mint.slice(-4))+"</div></td><td>"+Number(p.amount).toLocaleString("en-US",{maximumFractionDigits:5})+"</td><td>"+money(p.entryPriceUsd)+"</td><td>"+money(p.currentPriceUsd)+"</td></tr>").join(""):'<tr><td colspan="4" class="empty">No SPL paper positions.</td></tr>';
+ setText("spl-position-count",positions.length+" open");
+}
+
 function render(data){
  const p=data.portfolio||{},d=data.decision||{},m=data.prices?.market||{},ai=data.ai||{};
+ renderSpl(data.spl);
  setText("equity",money(p.equityUsd));
  const pnl=Number(p.pnlUsd||0),pct=Number(p.pnlPct||0);
  setText("pnl",(pnl>=0?"+":"")+money(pnl)+" ("+(pct>=0?"+":"")+pct.toFixed(2)+"%) · simulated");
