@@ -62,5 +62,23 @@
     "equityUsd": 5,
     "pnlUsd": 0,
     "pnlPct": 0
+  },
+  {
+    "timestamp": "2026-12-21T20:36:40.872Z",
+    "solPriceUsd": 56.83,
+    "usdcPriceUsd": 0.999681,
+    "decision": "HOLD",
+    "confidence": 0.78,
+    "reason": "SOL down 5.84% in 24h and still falling (-0.59% 1h); no reversal signal. Liquidity is adequate but momentum is bearish, so no entry.",
+    "aiStatus": "connected",
+    "aiModel": "deepseek/deepseek-v4.1-flash-1214",
+    "riskAllowed": null,
+    "riskReason": "SOL down 5.84% in 24h and still falling (-0.59% 1h); no reversal signal. Liquidity is adequate but momentum is bearish, so no entry.",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
   }
 ]

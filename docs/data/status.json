@@ -1,19 +1,34 @@
 {
   "schemaVersion": 1,
   "mode": "paper",
-  "timestamp": "2026-12-21T20:13:46.366Z",
+  "timestamp": "2026-12-21T20:36:40.872Z",
   "prices": {
-    "SOL": 57.15,
-    "USDC": 0.999669,
-    "fetchedAt": "2026-12-21T20:13:46.596Z"
+    "SOL": 56.83,
+    "USDC": 0.999681,
+    "market": {
+      "change1hPct": -0.59,
+      "change24hPct": -5.84,
+      "volume24hUsd": 34909663.42,
+      "liquidityUsd": 14348156.84,
+      "source": "DexScreener"
+    },
+    "fetchedAt": "2026-12-21T20:36:41.057Z"
+  },
+  "ai": {
+    "status": "connected",
+    "provider": "OpenRouter",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "latencyMs": 1817,
+    "usage": 431,
+    "detail": "Model returned a valid proposal."
   },
   "decision": {
     "action": "HOLD",
     "proposedAction": "HOLD",
-    "confidence": 0.3,
-    "reason": "No market signal or trend data provided; with only a price snapshot, evidence is insufficient to justify a trade.",
+    "confidence": 0.78,
+    "reason": "SOL down 5.84% in 24h and still falling (-0.59% 1h); no reversal signal. Liquidity is adequate but momentum is bearish, so no entry.",
     "riskAllowed": null,
-    "riskReason": "No market signal or trend data provided; with only a price snapshot, evidence is insufficient to justify a trade."
+    "riskReason": "SOL down 5.84% in 24h and still falling (-0.59% 1h); no reversal signal. Liquidity is adequate but momentum is bearish, so no entry."
   },
   "portfolio": {
     "cashUsd": 5,
@@ -49,6 +64,12 @@
       "timestamp": "2026-12-21T20:13:46.366Z",
       "equityUsd": 5,
       "solPriceUsd": 57.15,
+      "pnlUsd": 0
+    },
+    {
+      "timestamp": "2026-12-21T20:36:40.872Z",
+      "equityUsd": 5,
+      "solPriceUsd": 56.83,
       "pnlUsd": 0
     }
   ]
