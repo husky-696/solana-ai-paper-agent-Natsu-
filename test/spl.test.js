@@ -46,8 +46,9 @@ test("SPL paper engine preserves cash reserve and caps exposure", () => {
   const crowded = {
     ...state,
     cashUsd: 2,
-    marketValueUsd: 3,
-    equityUsd: 5,
+    marketValueUsd: 2,
+    equityUsd: 4,
+    peakEquityUsd: 4,
     positions: [
       { mint: "Other1", symbol: "A", amount: 1, currentPriceUsd: 1, costUsd: 1 },
       { mint: "Other2", symbol: "B", amount: 1, currentPriceUsd: 1, costUsd: 1 }
