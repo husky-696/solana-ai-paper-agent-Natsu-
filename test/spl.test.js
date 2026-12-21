@@ -64,3 +64,80 @@ test("SPL paper engine refuses stale-price exits", () => {
   assert.equal(result.trade, null);
   assert.match(result.reason, /stale price/);
 });
+
+
+import { assessCandidate, jupiterAuditPass } from "../src/spl.js";
+
+const safeMetadata = {
+  id: "Mint222",
+  isVerified: true,
+  organicScore: 92,
+  audit: {
+    mintAuthorityDisabled: true,
+    freezeAuthorityDisabled: true,
+    topHoldersPercentage: 18
+  }
+};
+
+function marketPair(overrides = {}) {
+  const now = Date.parse("2026-01-05T00:00:00Z");
+  return {
+    chainId: "solana",
+    pairCreatedAt: now - 72 * 3600000,
+    baseToken: { address: "Mint222", symbol: "SAFE", name: "Safe Example" },
+    priceUsd: "0.25",
+    liquidity: { usd: 250000 },
+    volume: { h24: 400000 },
+    txns: { h24: { buys: 500, sells: 450 } },
+    priceChange: { h1: 3, h24: 8 },
+    url: "https://dexscreener.com/solana/example",
+    ...overrides
+  };
+}
+
+test("Jupiter audit gate requires disabled authorities and bounded holder concentration", () => {
+  assert.equal(jupiterAuditPass(safeMetadata), true);
+  assert.equal(jupiterAuditPass({ ...safeMetadata, audit: { ...safeMetadata.audit, freezeAuthorityDisabled: false } }), false);
+  assert.equal(jupiterAuditPass({ ...safeMetadata, audit: { ...safeMetadata.audit, topHoldersPercentage: 61 } }), false);
+  assert.equal(jupiterAuditPass({ ...safeMetadata, audit: { ...safeMetadata.audit, isSus: true } }), false);
+});
+
+test("SPL scanner accepts a candidate only when market and Jupiter checks pass", () => {
+  const now = Date.parse("2026-01-05T00:00:00Z");
+  const result = assessCandidate(marketPair(), safeMetadata, now);
+  assert.equal(result.eligible, true);
+  assert.equal(result.filters.identity, true);
+  assert.equal(result.filters.audit, true);
+});
+
+test("SPL scanner rejects tokens without Jupiter metadata", () => {
+  const now = Date.parse("2026-01-05T00:00:00Z");
+  const result = assessCandidate(marketPair(), null, now);
+  assert.equal(result.eligible, false);
+  assert.equal(result.filters.identity, false);
+  assert.equal(result.filters.audit, false);
+});
+
+test("SPL scanner rejects unbalanced buy and sell activity", () => {
+  const now = Date.parse("2026-01-05T00:00:00Z");
+  const result = assessCandidate(marketPair({ txns: { h24: { buys: 950, sells: 50 } } }), safeMetadata, now);
+  assert.equal(result.eligible, false);
+  assert.equal(result.filters.balancedFlow, false);
+});
+
+test("SPL drawdown guard uses peak equity rather than only starting balance", () => {
+  const stateAtPeak = {
+    ...state,
+    cashUsd: 3,
+    peakEquityUsd: 6,
+    positions: [{ mint: "OtherMint", symbol: "OTHER", amount: 1, currentPriceUsd: 2, costUsd: 2 }]
+  };
+  const result = executeSplPaperProposal(
+    { action: "BUY", mint: "Mint111", confidence: 0.99 },
+    stateAtPeak,
+    [candidate],
+    new Date("2026-01-01T00:00:00Z")
+  );
+  assert.equal(result.trade, null);
+  assert.match(result.reason, /drawdown guard/);
+});
