@@ -40,30 +40,30 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
         run: npm start
-      - name: Save simulated portfolio state safely
+      - name: Save simulated portfolio and dashboard history safely
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/state.json
+          git config user.email "41898282+users.noreply.github.com"
+          git add data/state.json data/metrics.json
           if git diff --cached --quiet; then
-            echo "No portfolio state changes to save."
+            echo "No portfolio or metrics changes to save."
             exit 0
           fi
 
-          git commit -m "Update paper portfolio state"
+          git commit -m "Update paper portfolio and dashboard metrics"
 
-          # Rebase our state update on the newest main commit before pushing.
-          # If the same state file changed remotely, stop rather than overwrite it.
+          # Rebase on the newest main commit before pushing.
+          # If either data file conflicts, stop rather than overwrite it.
           for attempt in 1 2 3; do
             git fetch origin main
             if ! git rebase origin/main; then
               git rebase --abort || true
-              echo "::error::Could not safely rebase portfolio state. No remote state was overwritten."
+              echo "::error::Could not safely rebase paper data. No remote data was overwritten."
               exit 1
             fi
 
             if git push origin HEAD:main; then
-              echo "Portfolio state saved."
+              echo "Paper portfolio and dashboard metrics saved."
               exit 0
             fi
 
@@ -71,5 +71,5 @@ jobs:
             sleep 2
           done
 
-          echo "::error::Could not push portfolio state after 3 attempts."
+          echo "::error::Could not push paper data after 3 attempts."
           exit 1
