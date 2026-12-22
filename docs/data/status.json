@@ -6,30 +6,30 @@
     "liveEnabled": false,
     "adapter": "paper-simulator"
   },
-  "timestamp": "2026-12-22T09:43:26.069Z",
+  "timestamp": "2026-12-22T17:20:24.548Z",
   "prices": {
-    "SOL": 57.39,
-    "USDC": 0.999732,
+    "SOL": 57.17,
+    "USDC": 0.999674,
     "market": {
-      "change1hPct": 0.18,
-      "change24hPct": -1.19,
-      "volume24hUsd": 33902941.11,
-      "liquidityUsd": 14566274.81,
+      "change1hPct": -0.12,
+      "change24hPct": -0.18,
+      "volume24hUsd": 35949593.75,
+      "liquidityUsd": 14612729.82,
       "source": "DexScreener"
     },
-    "fetchedAt": "2026-12-22T09:43:26.164Z"
+    "fetchedAt": "2026-12-22T17:20:24.739Z"
   },
   "ai": {
     "status": "connected",
     "provider": "OpenRouter",
     "model": "deepseek/deepseek-v4.1-flash-1214",
-    "latencyMs": 1569,
-    "usage": 603,
+    "latencyMs": 1356,
+    "usage": 581,
     "detail": "Structured proposal validated; independent risk engine must still approve it."
   },
   "spl": {
     "status": "ok",
-    "scannedAt": "2026-12-22T09:43:26.069Z",
+    "scannedAt": "2026-12-22T17:20:24.548Z",
     "candidateCount": 18,
     "eligibleCount": 2,
     "candidates": [],
@@ -54,7 +54,7 @@
       "status": "error",
       "provider": "OpenRouter",
       "model": "openrouter/auto",
-      "latencyMs": 2654,
+      "latencyMs": 3258,
       "detail": "OpenRouter response hit the token limit"
     },
     "decision": {
@@ -77,10 +77,10 @@
   "decision": {
     "action": "HOLD",
     "proposedAction": "HOLD",
-    "confidence": 0.72,
-    "reason": "Momentum is mixed: +0.18% over 1h but -1.19% over 24h, with no clear short-term edge. Signal is too weak to meet the 0.78 confidence threshold; preserve cash.",
+    "confidence": 0.62,
+    "reason": "SOL is flat (1h -0.12%, 24h -0.18%) on modest volume with no directional edge; signals too weak to meet the 0.78 confidence threshold, so holding $5 cash.",
     "riskAllowed": null,
-    "riskReason": "Momentum is mixed: +0.18% over 1h but -1.19% over 24h, with no clear short-term edge. Signal is too weak to meet the 0.78 confidence threshold; preserve cash."
+    "riskReason": "SOL is flat (1h -0.12%, 24h -0.18%) on modest volume with no directional edge; signals too weak to meet the 0.78 confidence threshold, so holding $5 cash."
   },
   "portfolio": {
     "cashUsd": 5,
@@ -146,6 +146,12 @@
       "timestamp": "2026-12-22T09:43:26.069Z",
       "equityUsd": 5,
       "solPriceUsd": 57.39,
+      "pnlUsd": 0
+    },
+    {
+      "timestamp": "2026-12-22T17:20:24.548Z",
+      "equityUsd": 5,
+      "solPriceUsd": 57.17,
       "pnlUsd": 0
     }
   ]

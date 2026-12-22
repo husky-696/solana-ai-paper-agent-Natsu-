@@ -152,5 +152,23 @@
     "equityUsd": 5,
     "pnlUsd": 0,
     "pnlPct": 0
+  },
+  {
+    "timestamp": "2026-12-22T17:20:24.548Z",
+    "solPriceUsd": 57.17,
+    "usdcPriceUsd": 0.999674,
+    "decision": "HOLD",
+    "confidence": 0.62,
+    "reason": "SOL is flat (1h -0.12%, 24h -0.18%) on modest volume with no directional edge; signals too weak to meet the 0.78 confidence threshold, so holding $5 cash.",
+    "aiStatus": "connected",
+    "aiModel": "deepseek/deepseek-v4.1-flash-1214",
+    "riskAllowed": null,
+    "riskReason": "SOL is flat (1h -0.12%, 24h -0.18%) on modest volume with no directional edge; signals too weak to meet the 0.78 confidence threshold, so holding $5 cash.",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
   }
 ]
