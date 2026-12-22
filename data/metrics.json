@@ -116,5 +116,23 @@
     "equityUsd": 5,
     "pnlUsd": 0,
     "pnlPct": 0
+  },
+  {
+    "timestamp": "2026-12-22T02:47:27.784Z",
+    "solPriceUsd": 58.1,
+    "usdcPriceUsd": 0.999723,
+    "decision": "HOLD",
+    "confidence": 1,
+    "reason": "LLM unavailable; safe HOLD fallback. Check AI status for details.",
+    "aiStatus": "error",
+    "aiModel": "openrouter/auto",
+    "riskAllowed": null,
+    "riskReason": "LLM unavailable; safe HOLD fallback. Check AI status for details.",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
   }
 ]

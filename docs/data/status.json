@@ -1,436 +1,68 @@
 {
   "schemaVersion": 1,
   "mode": "paper",
-  "timestamp": "2026-12-21T21:01:16.254Z",
+  "execution": {
+    "mode": "paper",
+    "liveEnabled": false,
+    "adapter": "paper-simulator"
+  },
+  "timestamp": "2026-12-22T02:47:27.784Z",
   "prices": {
-    "SOL": 57.0052,
-    "USDC": 0.999709,
+    "SOL": 58.1,
+    "USDC": 0.999723,
     "market": {
-      "change1hPct": -0.26,
-      "change24hPct": -4.95,
-      "volume24hUsd": 35409149.64,
-      "liquidityUsd": 14383340.94,
+      "change1hPct": 0.91,
+      "change24hPct": -1.28,
+      "volume24hUsd": 151691.26,
+      "liquidityUsd": 101792.67,
       "source": "DexScreener"
     },
-    "fetchedAt": "2026-12-21T21:01:16.433Z"
+    "fetchedAt": "2026-12-22T02:47:27.985Z"
   },
   "ai": {
-    "status": "connected",
+    "status": "error",
     "provider": "OpenRouter",
-    "model": "deepseek/deepseek-v4.1-flash-1214",
-    "latencyMs": 2181,
-    "usage": 464,
-    "detail": "Model returned a valid proposal."
+    "model": "openrouter/auto",
+    "latencyMs": 1858,
+    "detail": "OpenRouter response hit the token limit"
   },
   "spl": {
     "status": "ok",
-    "scannedAt": "2026-12-21T21:01:16.254Z",
+    "scannedAt": "2026-12-22T02:47:27.784Z",
     "candidateCount": 18,
     "eligibleCount": 1,
-    "candidates": [
-      {
-        "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
-        "symbol": "JUP",
-        "name": "Jupiter",
-        "priceUsd": 0.1857,
-        "liquidityUsd": 383554,
-        "volume24hUsd": 414318.04,
-        "txns24h": 4775,
-        "buys24h": 2669,
-        "sells24h": 2106,
-        "buySellBalance": 0.79,
-        "change1hPct": -0.07,
-        "change24hPct": -5.31,
-        "ageHours": 25336.4,
-        "category": "Established",
-        "pairUrl": "https://dexscreener.com/solana/c1mglojnlwbkadvu9bhdtgzz1ozx4dz5zgdgcgvvw8wz",
-        "verified": true,
-        "organicScore": 95.02146624056763,
-        "topHolderPct": 15.028038361824539,
-        "audit": {
-          "mintAuthorityDisabled": true,
-          "freezeAuthorityDisabled": true,
-          "isSus": false
-        },
-        "score": 63,
-        "eligible": true,
-        "filters": {
-          "age": true,
-          "liquidity": true,
-          "volume": true,
-          "activity": true,
-          "balancedFlow": true,
-          "volatility": true,
-          "dailyMove": true,
-          "identity": true,
-          "audit": true
-        },
-        "filterReason": "Passed all market and Jupiter risk checks"
+    "candidates": [],
+    "replay": {
+      "30m": {
+        "samples": 0,
+        "winRatePct": 0,
+        "avgNetReturnPct": 0
       },
-      {
-        "mint": "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC",
-        "symbol": "SOLC",
-        "name": "Solana Classic",
-        "priceUsd": 0.004573,
-        "liquidityUsd": 162100.15,
-        "volume24hUsd": 4784152.43,
-        "txns24h": 102729,
-        "buys24h": 57135,
-        "sells24h": 45594,
-        "buySellBalance": 0.8,
-        "change1hPct": 184,
-        "change24hPct": 18020,
-        "ageHours": 20.5,
-        "category": "Newer",
-        "pairUrl": "https://dexscreener.com/solana/3eezxpgc5z3ezx1ymqmxyeko96hohke8dxpnqaq9qntc",
-        "verified": false,
-        "organicScore": 87.23112348048662,
-        "topHolderPct": 21.884279624155834,
-        "audit": {
-          "mintAuthorityDisabled": true,
-          "freezeAuthorityDisabled": true,
-          "isSus": false
-        },
-        "score": 70,
-        "eligible": false,
-        "filters": {
-          "age": true,
-          "liquidity": true,
-          "volume": true,
-          "activity": true,
-          "balancedFlow": true,
-          "volatility": false,
-          "dailyMove": false,
-          "identity": true,
-          "audit": true
-        },
-        "filterReason": "Filtered: volatility, dailyMove"
+      "1h": {
+        "samples": 0,
+        "winRatePct": 0,
+        "avgNetReturnPct": 0
       },
-      {
-        "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
-        "symbol": "NVDAx",
-        "name": "NVIDIA xStock",
-        "priceUsd": 141.92,
-        "liquidityUsd": 2413582.03,
-        "volume24hUsd": 2431461.92,
-        "txns24h": 19262,
-        "buys24h": 9981,
-        "sells24h": 9281,
-        "buySellBalance": 0.93,
-        "change1hPct": 0.52,
-        "change24hPct": 0.76,
-        "ageHours": 12907.2,
-        "category": "Established",
-        "pairUrl": "https://dexscreener.com/solana/49imatqtoyabsyaqc8gafvq6aebfvdxsrh44oiatyyw6",
-        "verified": true,
-        "organicScore": 92.27727136723635,
-        "topHolderPct": 62.72558879541693,
-        "audit": {
-          "mintAuthorityDisabled": false,
-          "freezeAuthorityDisabled": false,
-          "isSus": false
-        },
-        "score": 68,
-        "eligible": false,
-        "filters": {
-          "age": true,
-          "liquidity": true,
-          "volume": true,
-          "activity": true,
-          "balancedFlow": true,
-          "volatility": true,
-          "dailyMove": true,
-          "identity": true,
-          "audit": false
-        },
-        "filterReason": "Filtered: audit"
-      },
-      {
-        "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
-        "symbol": "SPCX",
-        "name": "SpaceX - Backpack Securities",
-        "priceUsd": 152.0025,
-        "liquidityUsd": 2300672.07,
-        "volume24hUsd": 1824142.17,
-        "txns24h": 30109,
-        "buys24h": 14426,
-        "sells24h": 15683,
-        "buySellBalance": 0.92,
-        "change1hPct": -0.16,
-        "change24hPct": -2.44,
-        "ageHours": 4613.1,
-        "category": "Established",
-        "pairUrl": "https://dexscreener.com/solana/fjuby7jjf9dxj9d3r7chpvcnofw2iqxf7f7p3vqx4jza",
-        "verified": true,
-        "organicScore": 92.10004390607305,
-        "topHolderPct": 26.352160229560205,
-        "audit": {
-          "mintAuthorityDisabled": false,
-          "freezeAuthorityDisabled": false,
-          "isSus": false
-        },
-        "score": 68,
-        "eligible": false,
-        "filters": {
-          "age": true,
-          "liquidity": true,
-          "volume": true,
-          "activity": true,
-          "balancedFlow": true,
-          "volatility": true,
-          "dailyMove": true,
-          "identity": true,
-          "audit": false
-        },
-        "filterReason": "Filtered: audit"
-      },
-      {
-        "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
-        "symbol": "PUMP",
-        "name": "Pump",
-        "priceUsd": 0.002604,
-        "liquidityUsd": 18465631.2,
-        "volume24hUsd": 817898.96,
-        "txns24h": 2841,
-        "buys24h": 1066,
-        "sells24h": 1775,
-        "buySellBalance": 0.6,
-        "change1hPct": 0.16,
-        "change24hPct": -8.87,
-        "ageHours": 12604.1,
-        "category": "Established",
-        "pairUrl": "https://dexscreener.com/solana/2uf4xh61rdwxng9woyxsvqp7zua6klfpb3nvnrqeoisd",
-        "verified": true,
-        "organicScore": 94.89609440389513,
-        "topHolderPct": 59.86133181526173,
-        "audit": {
-          "mintAuthorityDisabled": true,
-          "freezeAuthorityDisabled": true,
-          "isSus": false
-        },
-        "score": 67,
-        "eligible": false,
-        "filters": {
-          "age": true,
-          "liquidity": true,
-          "volume": true,
-          "activity": true,
-          "balancedFlow": true,
-          "volatility": true,
-          "dailyMove": true,
-          "identity": true,
-          "audit": false
-        },
-        "filterReason": "Filtered: audit"
-      },
-      {
-        "mint": "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF",
-        "symbol": "OPENAI",
-        "name": "OpenAI PreStocks",
-        "priceUsd": 1854.037,
-        "liquidityUsd": 177711.78,
-        "volume24hUsd": 1829586.72,
-        "txns24h": 42950,
-        "buys24h": 22458,
-        "sells24h": 20492,
-        "buySellBalance": 0.91,
-        "change1hPct": -0.3,
-        "change24hPct": 6.86,
-        "ageHours": 1084,
-        "category": "Established",
-        "pairUrl": "https://dexscreener.com/solana/7hvt1uyg9c6n7oumujfpmenswfm25zmzplpe2xgfpact",
-        "verified": true,
-        "organicScore": 90.53210855233806,
-        "topHolderPct": 48.59750656721254,
-        "audit": {
-          "mintAuthorityDisabled": false,
-          "freezeAuthorityDisabled": false,
-          "isSus": false
-        },
-        "score": 66,
-        "eligible": false,
-        "filters": {
-          "age": true,
-          "liquidity": true,
-          "volume": true,
-          "activity": true,
-          "balancedFlow": true,
-          "volatility": true,
-          "dailyMove": true,
-          "identity": true,
-          "audit": false
-        },
-        "filterReason": "Filtered: audit"
-      },
-      {
-        "mint": "FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump",
-        "symbol": "jellyjelly",
-        "name": "jelly-my-jelly",
-        "priceUsd": 0.02331,
-        "liquidityUsd": 2483918.97,
-        "volume24hUsd": 3151666.74,
-        "txns24h": 15782,
-        "buys24h": 7888,
-        "sells24h": 7894,
-        "buySellBalance": 1,
-        "change1hPct": -0.02,
-        "change24hPct": 5.77,
-        "ageHours": 16581.5,
-        "category": "Established",
-        "pairUrl": "https://dexscreener.com/solana/3bc2e2rxcfvf9op22lvbansvwos2t98q6ercroayqydq",
-        "verified": true,
-        "organicScore": 75,
-        "topHolderPct": 74.95206818804868,
-        "audit": {
-          "mintAuthorityDisabled": true,
-          "freezeAuthorityDisabled": true,
-          "isSus": false
-        },
-        "score": 65,
-        "eligible": false,
-        "filters": {
-          "age": true,
-          "liquidity": true,
-          "volume": true,
-          "activity": true,
-          "balancedFlow": true,
-          "volatility": true,
-          "dailyMove": true,
-          "identity": true,
-          "audit": false
-        },
-        "filterReason": "Filtered: audit"
-      },
-      {
-        "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
-        "symbol": "ANT",
-        "name": "Anthropic - Backpack Securities",
-        "priceUsd": 148.14,
-        "liquidityUsd": 145243.55,
-        "volume24hUsd": 3963612.74,
-        "txns24h": 21600,
-        "buys24h": 10617,
-        "sells24h": 10983,
-        "buySellBalance": 0.97,
-        "change1hPct": 1.32,
-        "change24hPct": -1.67,
-        "ageHours": 769.6,
-        "category": "Established",
-        "pairUrl": "https://dexscreener.com/solana/fjs4ln9spsuw5gdepmbbitncslfh7zve7r4xavuq7lxt",
-        "verified": true,
-        "organicScore": 87.58190230338968,
-        "topHolderPct": 38.76351732535809,
-        "audit": {
-          "mintAuthorityDisabled": false,
-          "freezeAuthorityDisabled": false,
-          "isSus": false
-        },
-        "score": 65,
-        "eligible": false,
-        "filters": {
-          "age": true,
-          "liquidity": true,
-          "volume": true,
-          "activity": true,
-          "balancedFlow": true,
-          "volatility": true,
-          "dailyMove": true,
-          "identity": true,
-          "audit": false
-        },
-        "filterReason": "Filtered: audit"
-      },
-      {
-        "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
-        "symbol": "cbBTC",
-        "name": "Coinbase Wrapped BTC",
-        "priceUsd": 44643.32,
-        "liquidityUsd": 75524.58,
-        "volume24hUsd": 2191211.76,
-        "txns24h": 23268,
-        "buys24h": 12880,
-        "sells24h": 10388,
-        "buySellBalance": 0.81,
-        "change1hPct": -0.43,
-        "change24hPct": -4.22,
-        "ageHours": 13520.6,
-        "category": "Established",
-        "pairUrl": "https://dexscreener.com/solana/hz1etxtgafetawrgrnpdmfv6vnsztquy9uqmdm6vfkss",
-        "verified": true,
-        "organicScore": 94.25393886038731,
-        "topHolderPct": 12.686335716103061,
-        "audit": {
-          "mintAuthorityDisabled": false,
-          "freezeAuthorityDisabled": false,
-          "isSus": false
-        },
-        "score": 65,
-        "eligible": false,
-        "filters": {
-          "age": true,
-          "liquidity": true,
-          "volume": true,
-          "activity": true,
-          "balancedFlow": true,
-          "volatility": true,
-          "dailyMove": true,
-          "identity": true,
-          "audit": false
-        },
-        "filterReason": "Filtered: audit"
-      },
-      {
-        "mint": "4TyZGqRLG3VcHTGMcLBoPUmqYitMVojXinAmkL8xpump",
-        "symbol": "testicle",
-        "name": "testicle",
-        "priceUsd": 0.0005649,
-        "liquidityUsd": 154307.82,
-        "volume24hUsd": 207071.33,
-        "txns24h": 6638,
-        "buys24h": 2393,
-        "sells24h": 4245,
-        "buySellBalance": 0.56,
-        "change1hPct": 32.31,
-        "change24hPct": 160,
-        "ageHours": 8769.1,
-        "category": "Established",
-        "pairUrl": "https://dexscreener.com/solana/e616wshksjxnytocexylhnwxyyrafqs1rtqz1gz9zduk",
-        "verified": true,
-        "organicScore": 70.17944450943013,
-        "topHolderPct": 15.595767570152317,
-        "audit": {
-          "mintAuthorityDisabled": true,
-          "freezeAuthorityDisabled": true,
-          "isSus": false
-        },
-        "score": 65,
-        "eligible": false,
-        "filters": {
-          "age": true,
-          "liquidity": true,
-          "volume": true,
-          "activity": true,
-          "balancedFlow": true,
-          "volatility": false,
-          "dailyMove": true,
-          "identity": true,
-          "audit": true
-        },
-        "filterReason": "Filtered: volatility"
+      "4h": {
+        "samples": 0,
+        "winRatePct": 0,
+        "avgNetReturnPct": 0
       }
-    ],
+    },
     "ai": {
       "status": "connected",
+      "provider": "OpenRouter",
       "model": "deepseek/deepseek-v4.1-flash-1214",
-      "latencyMs": 2458,
-      "detail": "SPL proposal validated against scanner results."
+      "latencyMs": 1931,
+      "usage": 1022,
+      "detail": "Structured proposal validated against eligible candidates; paper risk engine must still approve it."
     },
     "decision": {
       "action": "HOLD",
       "proposedAction": "HOLD",
       "mint": null,
-      "confidence": 0.72,
-      "reason": "JUP is verified with strong organic score and clean audit, but 24h decline and mixed momentum keep confidence below the 0.78 buy threshold."
+      "confidence": 0.78,
+      "reason": "Candidate passes filters, but 24h +104% and sell-heavy flow (0.72 buy/sell balance) make entry chase-prone; no open position to manage."
     },
     "portfolio": {
       "cashUsd": 5,
@@ -445,10 +77,10 @@
   "decision": {
     "action": "HOLD",
     "proposedAction": "HOLD",
-    "confidence": 0.8,
-    "reason": "24h decline and negative 1h momentum show no clear reversal; liquidity is adequate but signal is weak, so HOLD.",
+    "confidence": 1,
+    "reason": "LLM unavailable; safe HOLD fallback. Check AI status for details.",
     "riskAllowed": null,
-    "riskReason": "24h decline and negative 1h momentum show no clear reversal; liquidity is adequate but signal is weak, so HOLD."
+    "riskReason": "LLM unavailable; safe HOLD fallback. Check AI status for details."
   },
   "portfolio": {
     "cashUsd": 5,
@@ -502,6 +134,12 @@
       "timestamp": "2026-12-21T21:01:16.254Z",
       "equityUsd": 5,
       "solPriceUsd": 57.0052,
+      "pnlUsd": 0
+    },
+    {
+      "timestamp": "2026-12-22T02:47:27.784Z",
+      "equityUsd": 5,
+      "solPriceUsd": 58.1,
       "pnlUsd": 0
     }
   ]
