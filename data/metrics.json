@@ -134,5 +134,23 @@
     "equityUsd": 5,
     "pnlUsd": 0,
     "pnlPct": 0
+  },
+  {
+    "timestamp": "2026-12-22T09:43:26.069Z",
+    "solPriceUsd": 57.39,
+    "usdcPriceUsd": 0.999732,
+    "decision": "HOLD",
+    "confidence": 0.72,
+    "reason": "Momentum is mixed: +0.18% over 1h but -1.19% over 24h, with no clear short-term edge. Signal is too weak to meet the 0.78 confidence threshold; preserve cash.",
+    "aiStatus": "connected",
+    "aiModel": "deepseek/deepseek-v4.1-flash-1214",
+    "riskAllowed": null,
+    "riskReason": "Momentum is mixed: +0.18% over 1h but -1.19% over 24h, with no clear short-term edge. Signal is too weak to meet the 0.78 confidence threshold; preserve cash.",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
   }
 ]
