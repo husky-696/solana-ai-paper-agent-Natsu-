@@ -6,32 +6,31 @@
     "liveEnabled": false,
     "adapter": "paper-simulator"
   },
-  "timestamp": "2026-12-22T17:20:24.548Z",
+  "timestamp": "2026-12-22T22:15:42.893Z",
   "prices": {
-    "SOL": 57.17,
-    "USDC": 0.999674,
+    "SOL": 61.74,
+    "USDC": 0.999592,
     "market": {
-      "change1hPct": -0.12,
-      "change24hPct": -0.18,
-      "volume24hUsd": 35949593.75,
-      "liquidityUsd": 14612729.82,
+      "change1hPct": 2.7,
+      "change24hPct": 7.01,
+      "volume24hUsd": 45440776.57,
+      "liquidityUsd": 15134991.8,
       "source": "DexScreener"
     },
-    "fetchedAt": "2026-12-22T17:20:24.739Z"
+    "fetchedAt": "2026-12-22T22:15:43.118Z"
   },
   "ai": {
-    "status": "connected",
+    "status": "error",
     "provider": "OpenRouter",
-    "model": "deepseek/deepseek-v4.1-flash-1214",
-    "latencyMs": 1356,
-    "usage": 581,
-    "detail": "Structured proposal validated; independent risk engine must still approve it."
+    "model": "openrouter/auto",
+    "latencyMs": 2095,
+    "detail": "OpenRouter response hit the token limit"
   },
   "spl": {
     "status": "ok",
-    "scannedAt": "2026-12-22T17:20:24.548Z",
+    "scannedAt": "2026-12-22T22:15:42.893Z",
     "candidateCount": 18,
-    "eligibleCount": 2,
+    "eligibleCount": 6,
     "candidates": [],
     "replay": {
       "30m": {
@@ -51,18 +50,19 @@
       }
     },
     "ai": {
-      "status": "error",
+      "status": "connected",
       "provider": "OpenRouter",
-      "model": "openrouter/auto",
-      "latencyMs": 3258,
-      "detail": "OpenRouter response hit the token limit"
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "latencyMs": 2380,
+      "usage": 2463,
+      "detail": "Structured proposal validated against eligible candidates; paper risk engine must still approve it."
     },
     "decision": {
       "action": "HOLD",
       "proposedAction": "HOLD",
       "mint": null,
-      "confidence": 1,
-      "reason": "SPL AI unavailable; safe HOLD fallback."
+      "confidence": 0.74,
+      "reason": "No open paper positions to sell. Candidates pass filters, but none clears the required 0.82 confidence threshold for a new BUY; STONK/JUP are strongest on quality but already show "
     },
     "portfolio": {
       "cashUsd": 5,
@@ -77,10 +77,10 @@
   "decision": {
     "action": "HOLD",
     "proposedAction": "HOLD",
-    "confidence": 0.62,
-    "reason": "SOL is flat (1h -0.12%, 24h -0.18%) on modest volume with no directional edge; signals too weak to meet the 0.78 confidence threshold, so holding $5 cash.",
+    "confidence": 1,
+    "reason": "LLM unavailable; safe HOLD fallback. Check AI status for details.",
     "riskAllowed": null,
-    "riskReason": "SOL is flat (1h -0.12%, 24h -0.18%) on modest volume with no directional edge; signals too weak to meet the 0.78 confidence threshold, so holding $5 cash."
+    "riskReason": "LLM unavailable; safe HOLD fallback. Check AI status for details."
   },
   "portfolio": {
     "cashUsd": 5,
@@ -152,6 +152,12 @@
       "timestamp": "2026-12-22T17:20:24.548Z",
       "equityUsd": 5,
       "solPriceUsd": 57.17,
+      "pnlUsd": 0
+    },
+    {
+      "timestamp": "2026-12-22T22:15:42.893Z",
+      "equityUsd": 5,
+      "solPriceUsd": 61.74,
       "pnlUsd": 0
     }
   ]
