@@ -188,5 +188,23 @@
     "equityUsd": 5,
     "pnlUsd": 0,
     "pnlPct": 0
+  },
+  {
+    "timestamp": "2026-12-23T02:40:27.752Z",
+    "solPriceUsd": 58.39,
+    "usdcPriceUsd": 0.999513,
+    "decision": "HOLD",
+    "confidence": 0.72,
+    "reason": "Momentum is mixed: SOL is down 0.95% over 1h but up only 0.62% over 24h, with no clear short-term edge. Preserve the $5 paper cash; no trade meets the 0.78 confidence threshold.",
+    "aiStatus": "connected",
+    "aiModel": "deepseek/deepseek-v4.1-flash-1214",
+    "riskAllowed": null,
+    "riskReason": "Momentum is mixed: SOL is down 0.95% over 1h but up only 0.62% over 24h, with no clear short-term edge. Preserve the $5 paper cash; no trade meets the 0.78 conf",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
   }
 ]
