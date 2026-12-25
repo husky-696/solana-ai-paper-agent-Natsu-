@@ -6,31 +6,32 @@
     "liveEnabled": false,
     "adapter": "paper-simulator"
   },
-  "timestamp": "2026-12-25T08:47:57.187Z",
+  "timestamp": "2026-12-25T16:09:11.043Z",
   "prices": {
-    "SOL": 61.91,
-    "USDC": 0.999807,
+    "SOL": 60.83,
+    "USDC": 0.999757,
     "market": {
-      "change1hPct": 0.68,
-      "change24hPct": 2.95,
-      "volume24hUsd": 33143780.5,
-      "liquidityUsd": 15595912.94,
+      "change1hPct": -0.16,
+      "change24hPct": -1.19,
+      "volume24hUsd": 30026634.54,
+      "liquidityUsd": 15498579.24,
       "source": "DexScreener"
     },
-    "fetchedAt": "2026-12-25T08:47:57.371Z"
+    "fetchedAt": "2026-12-25T16:09:11.368Z"
   },
   "ai": {
-    "status": "error",
+    "status": "connected",
     "provider": "OpenRouter",
-    "model": "openrouter/auto",
-    "latencyMs": 1292,
-    "detail": "OpenRouter response hit the token limit"
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "latencyMs": 2474,
+    "usage": 620,
+    "detail": "Structured proposal validated; independent risk engine must still approve it."
   },
   "spl": {
     "status": "ok",
-    "scannedAt": "2026-12-25T08:47:57.187Z",
+    "scannedAt": "2026-12-25T16:09:11.043Z",
     "candidateCount": 18,
-    "eligibleCount": 6,
+    "eligibleCount": 7,
     "candidates": [],
     "replay": {
       "30m": {
@@ -53,7 +54,7 @@
       "status": "error",
       "provider": "OpenRouter",
       "model": "openrouter/auto",
-      "latencyMs": 1180,
+      "latencyMs": 2458,
       "detail": "OpenRouter response hit the token limit"
     },
     "decision": {
@@ -76,10 +77,10 @@
   "decision": {
     "action": "HOLD",
     "proposedAction": "HOLD",
-    "confidence": 1,
-    "reason": "LLM unavailable; safe HOLD fallback. Check AI status for details.",
+    "confidence": 0.82,
+    "reason": "SOL is slightly negative on 1h and 24h with no clear short-term catalyst or momentum edge; preserving the $5 cash portfolio is preferable.",
     "riskAllowed": null,
-    "riskReason": "LLM unavailable; safe HOLD fallback. Check AI status for details."
+    "riskReason": "SOL is slightly negative on 1h and 24h with no clear short-term catalyst or momentum edge; preserving the $5 cash portfolio is preferable."
   },
   "portfolio": {
     "cashUsd": 5,
@@ -217,6 +218,12 @@
       "timestamp": "2026-12-25T08:47:57.187Z",
       "equityUsd": 5,
       "solPriceUsd": 61.91,
+      "pnlUsd": 0
+    },
+    {
+      "timestamp": "2026-12-25T16:09:11.043Z",
+      "equityUsd": 5,
+      "solPriceUsd": 60.83,
       "pnlUsd": 0
     }
   ]
