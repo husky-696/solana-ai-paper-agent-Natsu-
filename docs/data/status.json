@@ -6,32 +6,32 @@
     "liveEnabled": false,
     "adapter": "paper-simulator"
   },
-  "timestamp": "2026-12-25T16:09:11.043Z",
+  "timestamp": "2026-12-25T21:26:06.652Z",
   "prices": {
-    "SOL": 60.83,
-    "USDC": 0.999757,
+    "SOL": 60.98,
+    "USDC": 0.999736,
     "market": {
-      "change1hPct": -0.16,
-      "change24hPct": -1.19,
-      "volume24hUsd": 30026634.54,
-      "liquidityUsd": 15498579.24,
+      "change1hPct": 0.18,
+      "change24hPct": 1.31,
+      "volume24hUsd": 24138118.62,
+      "liquidityUsd": 15468239.5,
       "source": "DexScreener"
     },
-    "fetchedAt": "2026-12-25T16:09:11.368Z"
+    "fetchedAt": "2026-12-25T21:26:06.852Z"
   },
   "ai": {
     "status": "connected",
     "provider": "OpenRouter",
     "model": "deepseek/deepseek-v4.1-flash-1214",
-    "latencyMs": 2474,
-    "usage": 620,
+    "latencyMs": 1578,
+    "usage": 608,
     "detail": "Structured proposal validated; independent risk engine must still approve it."
   },
   "spl": {
     "status": "ok",
-    "scannedAt": "2026-12-25T16:09:11.043Z",
+    "scannedAt": "2026-12-25T21:26:06.652Z",
     "candidateCount": 18,
-    "eligibleCount": 7,
+    "eligibleCount": 6,
     "candidates": [],
     "replay": {
       "30m": {
@@ -51,18 +51,19 @@
       }
     },
     "ai": {
-      "status": "error",
+      "status": "connected",
       "provider": "OpenRouter",
-      "model": "openrouter/auto",
-      "latencyMs": 2458,
-      "detail": "OpenRouter response hit the token limit"
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "latencyMs": 2332,
+      "usage": 2457,
+      "detail": "Structured proposal validated against eligible candidates; paper risk engine must still approve it."
     },
     "decision": {
       "action": "HOLD",
       "proposedAction": "HOLD",
       "mint": null,
-      "confidence": 1,
-      "reason": "SPL AI unavailable; safe HOLD fallback."
+      "confidence": 0.74,
+      "reason": "No open paper positions to manage. Among eligible candidates, JUP has the strongest quality profile (verified, organic score ~97, clean audit, deep liquidity, balanced flow, low 24"
     },
     "portfolio": {
       "cashUsd": 5,
@@ -77,10 +78,10 @@
   "decision": {
     "action": "HOLD",
     "proposedAction": "HOLD",
-    "confidence": 0.82,
-    "reason": "SOL is slightly negative on 1h and 24h with no clear short-term catalyst or momentum edge; preserving the $5 cash portfolio is preferable.",
+    "confidence": 0.62,
+    "reason": "Momentum is flat (1h +0.18%, 24h +1.31%) with no clear short-horizon edge; volume/liquidity are adequate but signal is too weak to justify a $1 paper buy, and confidence is below 0",
     "riskAllowed": null,
-    "riskReason": "SOL is slightly negative on 1h and 24h with no clear short-term catalyst or momentum edge; preserving the $5 cash portfolio is preferable."
+    "riskReason": "Momentum is flat (1h +0.18%, 24h +1.31%) with no clear short-horizon edge; volume/liquidity are adequate but signal is too weak to justify a $1 paper buy, and confidence is below 0"
   },
   "portfolio": {
     "cashUsd": 5,
@@ -224,6 +225,12 @@
       "timestamp": "2026-12-25T16:09:11.043Z",
       "equityUsd": 5,
       "solPriceUsd": 60.83,
+      "pnlUsd": 0
+    },
+    {
+      "timestamp": "2026-12-25T21:26:06.652Z",
+      "equityUsd": 5,
+      "solPriceUsd": 60.98,
       "pnlUsd": 0
     }
   ]

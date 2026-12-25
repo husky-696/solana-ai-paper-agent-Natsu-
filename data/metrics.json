@@ -386,5 +386,23 @@
     "equityUsd": 5,
     "pnlUsd": 0,
     "pnlPct": 0
+  },
+  {
+    "timestamp": "2026-12-25T21:26:06.652Z",
+    "solPriceUsd": 60.98,
+    "usdcPriceUsd": 0.999736,
+    "decision": "HOLD",
+    "confidence": 0.62,
+    "reason": "Momentum is flat (1h +0.18%, 24h +1.31%) with no clear short-horizon edge; volume/liquidity are adequate but signal is too weak to justify a $1 paper buy, and confidence is below 0",
+    "aiStatus": "connected",
+    "aiModel": "deepseek/deepseek-v4.1-flash-1214",
+    "riskAllowed": null,
+    "riskReason": "Momentum is flat (1h +0.18%, 24h +1.31%) with no clear short-horizon edge; volume/liquidity are adequate but signal is too weak to justify a $1 paper buy, and c",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
   }
 ]
