@@ -6,32 +6,31 @@
     "liveEnabled": false,
     "adapter": "paper-simulator"
   },
-  "timestamp": "2026-12-26T07:37:32.898Z",
+  "timestamp": "2026-12-26T14:35:40.277Z",
   "prices": {
-    "SOL": 59.64,
-    "USDC": 0.99972,
+    "SOL": 60.088,
+    "USDC": 0.999685,
     "market": {
-      "change1hPct": -0.43,
-      "change24hPct": -3.12,
-      "volume24hUsd": 25084046.4,
-      "liquidityUsd": 15415844.41,
+      "change1hPct": -0.22,
+      "change24hPct": -2.27,
+      "volume24hUsd": 21024700.15,
+      "liquidityUsd": 15468019.98,
       "source": "DexScreener"
     },
-    "fetchedAt": "2026-12-26T07:37:33.093Z"
+    "fetchedAt": "2026-12-26T14:35:40.531Z"
   },
   "ai": {
-    "status": "connected",
+    "status": "error",
     "provider": "OpenRouter",
-    "model": "deepseek/deepseek-v4.1-flash-1214",
-    "latencyMs": 2847,
-    "usage": 552,
-    "detail": "Structured proposal validated; independent risk engine must still approve it."
+    "model": "openrouter/auto",
+    "latencyMs": 1503,
+    "detail": "OpenRouter response hit the token limit"
   },
   "spl": {
     "status": "ok",
-    "scannedAt": "2026-12-26T07:37:32.898Z",
+    "scannedAt": "2026-12-26T14:35:40.277Z",
     "candidateCount": 18,
-    "eligibleCount": 7,
+    "eligibleCount": 3,
     "candidates": [],
     "replay": {
       "30m": {
@@ -54,7 +53,7 @@
       "status": "error",
       "provider": "OpenRouter",
       "model": "openrouter/auto",
-      "latencyMs": 2383,
+      "latencyMs": 1837,
       "detail": "OpenRouter response hit the token limit"
     },
     "decision": {
@@ -77,10 +76,10 @@
   "decision": {
     "action": "HOLD",
     "proposedAction": "HOLD",
-    "confidence": 0.62,
-    "reason": "SOL shows negative short-term momentum: -0.43% over 1h and -3.12% over 24h. The snapshot lacks reversal evidence, order-book depth, or indicators supporting a 1–3h bounce. Volume/l",
+    "confidence": 1,
+    "reason": "LLM unavailable; safe HOLD fallback. Check AI status for details.",
     "riskAllowed": null,
-    "riskReason": "SOL shows negative short-term momentum: -0.43% over 1h and -3.12% over 24h. The snapshot lacks reversal evidence, order-book depth, or indicators supporting a 1–3h bounce. Volume/l"
+    "riskReason": "LLM unavailable; safe HOLD fallback. Check AI status for details."
   },
   "portfolio": {
     "cashUsd": 5,
@@ -242,6 +241,12 @@
       "timestamp": "2026-12-26T07:37:32.898Z",
       "equityUsd": 5,
       "solPriceUsd": 59.64,
+      "pnlUsd": 0
+    },
+    {
+      "timestamp": "2026-12-26T14:35:40.277Z",
+      "equityUsd": 5,
+      "solPriceUsd": 60.088,
       "pnlUsd": 0
     }
   ]
