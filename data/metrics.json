@@ -422,5 +422,23 @@
     "equityUsd": 5,
     "pnlUsd": 0,
     "pnlPct": 0
+  },
+  {
+    "timestamp": "2026-12-26T07:37:32.898Z",
+    "solPriceUsd": 59.64,
+    "usdcPriceUsd": 0.99972,
+    "decision": "HOLD",
+    "confidence": 0.62,
+    "reason": "SOL shows negative short-term momentum: -0.43% over 1h and -3.12% over 24h. The snapshot lacks reversal evidence, order-book depth, or indicators supporting a 1–3h bounce. Volume/l",
+    "aiStatus": "connected",
+    "aiModel": "deepseek/deepseek-v4.1-flash-1214",
+    "riskAllowed": null,
+    "riskReason": "SOL shows negative short-term momentum: -0.43% over 1h and -3.12% over 24h. The snapshot lacks reversal evidence, order-book depth, or indicators supporting a 1",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
   }
 ]

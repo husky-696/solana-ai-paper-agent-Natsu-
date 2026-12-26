@@ -6,32 +6,32 @@
     "liveEnabled": false,
     "adapter": "paper-simulator"
   },
-  "timestamp": "2026-12-26T01:27:49.272Z",
+  "timestamp": "2026-12-26T07:37:32.898Z",
   "prices": {
-    "SOL": 61.39,
-    "USDC": 0.999785,
+    "SOL": 59.64,
+    "USDC": 0.99972,
     "market": {
-      "change1hPct": 0.45,
-      "change24hPct": 0.25,
-      "volume24hUsd": 24221863.78,
-      "liquidityUsd": 15548792.23,
+      "change1hPct": -0.43,
+      "change24hPct": -3.12,
+      "volume24hUsd": 25084046.4,
+      "liquidityUsd": 15415844.41,
       "source": "DexScreener"
     },
-    "fetchedAt": "2026-12-26T01:27:49.511Z"
+    "fetchedAt": "2026-12-26T07:37:33.093Z"
   },
   "ai": {
     "status": "connected",
     "provider": "OpenRouter",
     "model": "deepseek/deepseek-v4.1-flash-1214",
-    "latencyMs": 1583,
-    "usage": 576,
+    "latencyMs": 2847,
+    "usage": 552,
     "detail": "Structured proposal validated; independent risk engine must still approve it."
   },
   "spl": {
     "status": "ok",
-    "scannedAt": "2026-12-26T01:27:49.272Z",
+    "scannedAt": "2026-12-26T07:37:32.898Z",
     "candidateCount": 18,
-    "eligibleCount": 6,
+    "eligibleCount": 7,
     "candidates": [],
     "replay": {
       "30m": {
@@ -54,7 +54,7 @@
       "status": "error",
       "provider": "OpenRouter",
       "model": "openrouter/auto",
-      "latencyMs": 1265,
+      "latencyMs": 2383,
       "detail": "OpenRouter response hit the token limit"
     },
     "decision": {
@@ -78,9 +78,9 @@
     "action": "HOLD",
     "proposedAction": "HOLD",
     "confidence": 0.62,
-    "reason": "Momentum is marginal and conflicting: +0.45% 1h vs only +0.25% 24h, with modest $24M volume and $15.5M liquidity. No clear 1–3h edge; confidence below the 0.78 minimum, so HOLD.",
+    "reason": "SOL shows negative short-term momentum: -0.43% over 1h and -3.12% over 24h. The snapshot lacks reversal evidence, order-book depth, or indicators supporting a 1–3h bounce. Volume/l",
     "riskAllowed": null,
-    "riskReason": "Momentum is marginal and conflicting: +0.45% 1h vs only +0.25% 24h, with modest $24M volume and $15.5M liquidity. No clear 1–3h edge; confidence below the 0.78 minimum, so HOLD."
+    "riskReason": "SOL shows negative short-term momentum: -0.43% over 1h and -3.12% over 24h. The snapshot lacks reversal evidence, order-book depth, or indicators supporting a 1–3h bounce. Volume/l"
   },
   "portfolio": {
     "cashUsd": 5,
@@ -236,6 +236,12 @@
       "timestamp": "2026-12-26T01:27:49.272Z",
       "equityUsd": 5,
       "solPriceUsd": 61.39,
+      "pnlUsd": 0
+    },
+    {
+      "timestamp": "2026-12-26T07:37:32.898Z",
+      "equityUsd": 5,
+      "solPriceUsd": 59.64,
       "pnlUsd": 0
     }
   ]
