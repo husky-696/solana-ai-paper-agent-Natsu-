@@ -404,5 +404,23 @@
     "equityUsd": 5,
     "pnlUsd": 0,
     "pnlPct": 0
+  },
+  {
+    "timestamp": "2026-12-26T01:27:49.272Z",
+    "solPriceUsd": 61.39,
+    "usdcPriceUsd": 0.999785,
+    "decision": "HOLD",
+    "confidence": 0.62,
+    "reason": "Momentum is marginal and conflicting: +0.45% 1h vs only +0.25% 24h, with modest $24M volume and $15.5M liquidity. No clear 1–3h edge; confidence below the 0.78 minimum, so HOLD.",
+    "aiStatus": "connected",
+    "aiModel": "deepseek/deepseek-v4.1-flash-1214",
+    "riskAllowed": null,
+    "riskReason": "Momentum is marginal and conflicting: +0.45% 1h vs only +0.25% 24h, with modest $24M volume and $15.5M liquidity. No clear 1–3h edge; confidence below the 0.78 ",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
   }
 ]

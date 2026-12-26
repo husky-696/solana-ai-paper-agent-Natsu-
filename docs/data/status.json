@@ -6,30 +6,30 @@
     "liveEnabled": false,
     "adapter": "paper-simulator"
   },
-  "timestamp": "2026-12-25T21:26:06.652Z",
+  "timestamp": "2026-12-26T01:27:49.272Z",
   "prices": {
-    "SOL": 60.98,
-    "USDC": 0.999736,
+    "SOL": 61.39,
+    "USDC": 0.999785,
     "market": {
-      "change1hPct": 0.18,
-      "change24hPct": 1.31,
-      "volume24hUsd": 24138118.62,
-      "liquidityUsd": 15468239.5,
+      "change1hPct": 0.45,
+      "change24hPct": 0.25,
+      "volume24hUsd": 24221863.78,
+      "liquidityUsd": 15548792.23,
       "source": "DexScreener"
     },
-    "fetchedAt": "2026-12-25T21:26:06.852Z"
+    "fetchedAt": "2026-12-26T01:27:49.511Z"
   },
   "ai": {
     "status": "connected",
     "provider": "OpenRouter",
     "model": "deepseek/deepseek-v4.1-flash-1214",
-    "latencyMs": 1578,
-    "usage": 608,
+    "latencyMs": 1583,
+    "usage": 576,
     "detail": "Structured proposal validated; independent risk engine must still approve it."
   },
   "spl": {
     "status": "ok",
-    "scannedAt": "2026-12-25T21:26:06.652Z",
+    "scannedAt": "2026-12-26T01:27:49.272Z",
     "candidateCount": 18,
     "eligibleCount": 6,
     "candidates": [],
@@ -51,19 +51,18 @@
       }
     },
     "ai": {
-      "status": "connected",
+      "status": "error",
       "provider": "OpenRouter",
-      "model": "deepseek/deepseek-v4.1-flash-1214",
-      "latencyMs": 2332,
-      "usage": 2457,
-      "detail": "Structured proposal validated against eligible candidates; paper risk engine must still approve it."
+      "model": "openrouter/auto",
+      "latencyMs": 1265,
+      "detail": "OpenRouter response hit the token limit"
     },
     "decision": {
       "action": "HOLD",
       "proposedAction": "HOLD",
       "mint": null,
-      "confidence": 0.74,
-      "reason": "No open paper positions to manage. Among eligible candidates, JUP has the strongest quality profile (verified, organic score ~97, clean audit, deep liquidity, balanced flow, low 24"
+      "confidence": 1,
+      "reason": "SPL AI unavailable; safe HOLD fallback."
     },
     "portfolio": {
       "cashUsd": 5,
@@ -79,9 +78,9 @@
     "action": "HOLD",
     "proposedAction": "HOLD",
     "confidence": 0.62,
-    "reason": "Momentum is flat (1h +0.18%, 24h +1.31%) with no clear short-horizon edge; volume/liquidity are adequate but signal is too weak to justify a $1 paper buy, and confidence is below 0",
+    "reason": "Momentum is marginal and conflicting: +0.45% 1h vs only +0.25% 24h, with modest $24M volume and $15.5M liquidity. No clear 1–3h edge; confidence below the 0.78 minimum, so HOLD.",
     "riskAllowed": null,
-    "riskReason": "Momentum is flat (1h +0.18%, 24h +1.31%) with no clear short-horizon edge; volume/liquidity are adequate but signal is too weak to justify a $1 paper buy, and confidence is below 0"
+    "riskReason": "Momentum is marginal and conflicting: +0.45% 1h vs only +0.25% 24h, with modest $24M volume and $15.5M liquidity. No clear 1–3h edge; confidence below the 0.78 minimum, so HOLD."
   },
   "portfolio": {
     "cashUsd": 5,
@@ -231,6 +230,12 @@
       "timestamp": "2026-12-25T21:26:06.652Z",
       "equityUsd": 5,
       "solPriceUsd": 60.98,
+      "pnlUsd": 0
+    },
+    {
+      "timestamp": "2026-12-26T01:27:49.272Z",
+      "equityUsd": 5,
+      "solPriceUsd": 61.39,
       "pnlUsd": 0
     }
   ]
