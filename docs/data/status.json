@@ -6,29 +6,29 @@
     "liveEnabled": false,
     "adapter": "paper-simulator"
   },
-  "timestamp": "2026-12-26T22:55:08.397Z",
+  "timestamp": "2026-12-27T02:08:58.189Z",
   "prices": {
-    "SOL": 59.89,
-    "USDC": 0.999693,
+    "SOL": 59.84,
+    "USDC": 0.999667,
     "market": {
-      "change1hPct": 0.04,
+      "change1hPct": 0.22,
       "change24hPct": -2.22,
-      "volume24hUsd": 17776015.08,
-      "liquidityUsd": 15380502.04,
+      "volume24hUsd": 16670555.82,
+      "liquidityUsd": 15451701.57,
       "source": "DexScreener"
     },
-    "fetchedAt": "2026-12-26T22:55:08.603Z"
+    "fetchedAt": "2026-12-27T02:08:58.424Z"
   },
   "ai": {
     "status": "error",
     "provider": "OpenRouter",
     "model": "openrouter/auto",
-    "latencyMs": 2935,
+    "latencyMs": 2462,
     "detail": "OpenRouter response hit the token limit"
   },
   "spl": {
     "status": "ok",
-    "scannedAt": "2026-12-26T22:55:08.397Z",
+    "scannedAt": "2026-12-27T02:08:58.189Z",
     "candidateCount": 18,
     "eligibleCount": 6,
     "candidates": [],
@@ -53,7 +53,7 @@
       "status": "error",
       "provider": "OpenRouter",
       "model": "openrouter/auto",
-      "latencyMs": 1001,
+      "latencyMs": 4156,
       "detail": "OpenRouter response hit the token limit"
     },
     "decision": {
@@ -259,6 +259,12 @@
       "timestamp": "2026-12-26T22:55:08.397Z",
       "equityUsd": 5,
       "solPriceUsd": 59.89,
+      "pnlUsd": 0
+    },
+    {
+      "timestamp": "2026-12-27T02:08:58.189Z",
+      "equityUsd": 5,
+      "solPriceUsd": 59.84,
       "pnlUsd": 0
     }
   ]
