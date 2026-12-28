@@ -6,31 +6,32 @@
     "liveEnabled": false,
     "adapter": "paper-simulator"
   },
-  "timestamp": "2026-12-28T07:10:52.956Z",
+  "timestamp": "2026-12-28T17:59:55.668Z",
   "prices": {
-    "SOL": 58.56,
-    "USDC": 0.999678,
+    "SOL": 59.12,
+    "USDC": 0.999732,
     "market": {
-      "change1hPct": -0.92,
-      "change24hPct": -2.58,
-      "volume24hUsd": 27867442.36,
-      "liquidityUsd": 15505353.75,
+      "change1hPct": 0.14,
+      "change24hPct": -3.19,
+      "volume24hUsd": 29891762.71,
+      "liquidityUsd": 15763330.5,
       "source": "DexScreener"
     },
-    "fetchedAt": "2026-12-28T07:10:53.147Z"
+    "fetchedAt": "2026-12-28T17:59:55.883Z"
   },
   "ai": {
-    "status": "error",
+    "status": "connected",
     "provider": "OpenRouter",
-    "model": "openrouter/auto",
-    "latencyMs": 1917,
-    "detail": "OpenRouter response hit the token limit"
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "latencyMs": 2130,
+    "usage": 771,
+    "detail": "Structured proposal validated; independent risk engine must still approve it."
   },
   "spl": {
     "status": "ok",
-    "scannedAt": "2026-12-28T07:10:52.956Z",
+    "scannedAt": "2026-12-28T17:59:55.668Z",
     "candidateCount": 18,
-    "eligibleCount": 5,
+    "eligibleCount": 2,
     "candidates": [],
     "replay": {
       "30m": {
@@ -53,7 +54,7 @@
       "status": "error",
       "provider": "OpenRouter",
       "model": "openrouter/auto",
-      "latencyMs": 1746,
+      "latencyMs": 3191,
       "detail": "OpenRouter response hit the token limit"
     },
     "decision": {
@@ -76,10 +77,10 @@
   "decision": {
     "action": "HOLD",
     "proposedAction": "HOLD",
-    "confidence": 1,
-    "reason": "LLM unavailable; safe HOLD fallback. Check AI status for details.",
+    "confidence": 0.68,
+    "reason": "1h momentum is barely positive while 24h trend is negative; no clear short-term edge and confidence is below the 0.78 trade threshold, so HOLD.",
     "riskAllowed": null,
-    "riskReason": "LLM unavailable; safe HOLD fallback. Check AI status for details."
+    "riskReason": "1h momentum is barely positive while 24h trend is negative; no clear short-term edge and confidence is below the 0.78 trade threshold, so HOLD."
   },
   "portfolio": {
     "cashUsd": 5,
@@ -295,6 +296,12 @@
       "timestamp": "2026-12-28T07:10:52.956Z",
       "equityUsd": 5,
       "solPriceUsd": 58.56,
+      "pnlUsd": 0
+    },
+    {
+      "timestamp": "2026-12-28T17:59:55.668Z",
+      "equityUsd": 5,
+      "solPriceUsd": 59.12,
       "pnlUsd": 0
     }
   ]

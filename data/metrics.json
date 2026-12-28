@@ -602,5 +602,23 @@
     "equityUsd": 5,
     "pnlUsd": 0,
     "pnlPct": 0
+  },
+  {
+    "timestamp": "2026-12-28T17:59:55.668Z",
+    "solPriceUsd": 59.12,
+    "usdcPriceUsd": 0.999732,
+    "decision": "HOLD",
+    "confidence": 0.68,
+    "reason": "1h momentum is barely positive while 24h trend is negative; no clear short-term edge and confidence is below the 0.78 trade threshold, so HOLD.",
+    "aiStatus": "connected",
+    "aiModel": "deepseek/deepseek-v4.1-flash-1214",
+    "riskAllowed": null,
+    "riskReason": "1h momentum is barely positive while 24h trend is negative; no clear short-term edge and confidence is below the 0.78 trade threshold, so HOLD.",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
   }
 ]
