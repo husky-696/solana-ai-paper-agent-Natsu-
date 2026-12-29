@@ -6,29 +6,30 @@
     "liveEnabled": false,
     "adapter": "paper-simulator"
   },
-  "timestamp": "2026-12-29T16:57:47.744Z",
+  "timestamp": "2026-12-29T22:34:37.364Z",
   "prices": {
-    "SOL": 59.52,
-    "USDC": 0.999681,
+    "SOL": 59.43,
+    "USDC": 0.999763,
     "market": {
-      "change1hPct": -0.12,
-      "change24hPct": 0.75,
-      "volume24hUsd": 29338712.97,
-      "liquidityUsd": 15866334.38,
+      "change1hPct": 0.67,
+      "change24hPct": 0.37,
+      "volume24hUsd": 30482013.84,
+      "liquidityUsd": 15862277.54,
       "source": "DexScreener"
     },
-    "fetchedAt": "2026-12-29T16:57:47.852Z"
+    "fetchedAt": "2026-12-29T22:34:37.566Z"
   },
   "ai": {
-    "status": "error",
+    "status": "connected",
     "provider": "OpenRouter",
-    "model": "openrouter/auto",
-    "latencyMs": 2291,
-    "detail": "OpenRouter response hit the token limit"
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "latencyMs": 1502,
+    "usage": 646,
+    "detail": "Structured proposal validated; independent risk engine must still approve it."
   },
   "spl": {
     "status": "ok",
-    "scannedAt": "2026-12-29T16:57:47.744Z",
+    "scannedAt": "2026-12-29T22:34:37.364Z",
     "candidateCount": 18,
     "eligibleCount": 3,
     "candidates": [],
@@ -50,18 +51,19 @@
       }
     },
     "ai": {
-      "status": "error",
+      "status": "connected",
       "provider": "OpenRouter",
-      "model": "openrouter/auto",
-      "latencyMs": 1553,
-      "detail": "OpenRouter response hit the token limit"
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "latencyMs": 1037,
+      "usage": 1380,
+      "detail": "Structured proposal validated against eligible candidates; paper risk engine must still approve it."
     },
     "decision": {
       "action": "HOLD",
       "proposedAction": "HOLD",
       "mint": null,
-      "confidence": 1,
-      "reason": "SPL AI unavailable; safe HOLD fallback."
+      "confidence": 0.9,
+      "reason": "No open positions; cash $5 below maxTrade $1 sizing constraints and confidence threshold not met for entry."
     },
     "portfolio": {
       "cashUsd": 5,
@@ -76,10 +78,10 @@
   "decision": {
     "action": "HOLD",
     "proposedAction": "HOLD",
-    "confidence": 1,
-    "reason": "LLM unavailable; safe HOLD fallback. Check AI status for details.",
+    "confidence": 0.64,
+    "reason": "SOL shows only mild gains (+0.67% 1h, +0.37% 24h) with no strong momentum or clear edge; signal is below the 0.78 confidence threshold, so HOLD.",
     "riskAllowed": null,
-    "riskReason": "LLM unavailable; safe HOLD fallback. Check AI status for details."
+    "riskReason": "SOL shows only mild gains (+0.67% 1h, +0.37% 24h) with no strong momentum or clear edge; signal is below the 0.78 confidence threshold, so HOLD."
   },
   "portfolio": {
     "cashUsd": 5,
@@ -319,6 +321,12 @@
       "timestamp": "2026-12-29T16:57:47.744Z",
       "equityUsd": 5,
       "solPriceUsd": 59.52,
+      "pnlUsd": 0
+    },
+    {
+      "timestamp": "2026-12-29T22:34:37.364Z",
+      "equityUsd": 5,
+      "solPriceUsd": 59.43,
       "pnlUsd": 0
     }
   ]
