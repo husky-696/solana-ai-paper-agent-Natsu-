@@ -728,5 +728,23 @@
     "equityUsd": 5,
     "pnlUsd": 0,
     "pnlPct": 0
+  },
+  {
+    "timestamp": "2026-12-30T18:37:27.646Z",
+    "solPriceUsd": 58.88,
+    "usdcPriceUsd": 0.999664,
+    "decision": "HOLD",
+    "confidence": 0.62,
+    "reason": "SOL is roughly flat over 24h (+0.01%) but down 0.77% over the last hour, with no clear directional edge for a 1–3 hour horizon. Liquidity and volume are present, but the snapshot l",
+    "aiStatus": "connected",
+    "aiModel": "deepseek/deepseek-v4.1-flash-1214",
+    "riskAllowed": null,
+    "riskReason": "SOL is roughly flat over 24h (+0.01%) but down 0.77% over the last hour, with no clear directional edge for a 1–3 hour horizon. Liquidity and volume are present",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
   }
 ]
