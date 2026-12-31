@@ -6,32 +6,31 @@
     "liveEnabled": false,
     "adapter": "paper-simulator"
   },
-  "timestamp": "2026-12-30T18:37:27.646Z",
+  "timestamp": "2026-12-31T00:14:55.891Z",
   "prices": {
-    "SOL": 58.88,
-    "USDC": 0.999664,
+    "SOL": 60.29,
+    "USDC": 0.999648,
     "market": {
-      "change1hPct": -0.77,
-      "change24hPct": 0.01,
-      "volume24hUsd": 29997732.21,
-      "liquidityUsd": 15796345.13,
+      "change1hPct": 0.44,
+      "change24hPct": 1.68,
+      "volume24hUsd": 13254708.71,
+      "liquidityUsd": 220287.49,
       "source": "DexScreener"
     },
-    "fetchedAt": "2026-12-30T18:37:27.990Z"
+    "fetchedAt": "2026-12-31T00:14:56.055Z"
   },
   "ai": {
-    "status": "connected",
+    "status": "error",
     "provider": "OpenRouter",
-    "model": "deepseek/deepseek-v4.1-flash-1214",
-    "latencyMs": 1539,
-    "usage": 366,
-    "detail": "Structured proposal validated; independent risk engine must still approve it."
+    "model": "openrouter/auto",
+    "latencyMs": 1449,
+    "detail": "OpenRouter response hit the token limit"
   },
   "spl": {
     "status": "ok",
-    "scannedAt": "2026-12-30T18:37:27.646Z",
+    "scannedAt": "2026-12-31T00:14:55.891Z",
     "candidateCount": 18,
-    "eligibleCount": 5,
+    "eligibleCount": 8,
     "candidates": [],
     "replay": {
       "30m": {
@@ -51,19 +50,18 @@
       }
     },
     "ai": {
-      "status": "connected",
+      "status": "error",
       "provider": "OpenRouter",
-      "model": "deepseek/deepseek-v4.1-flash-1214",
-      "latencyMs": 3235,
-      "usage": 2172,
-      "detail": "Structured proposal validated against eligible candidates; paper risk engine must still approve it."
+      "model": "openrouter/auto",
+      "latencyMs": 1675,
+      "detail": "OpenRouter response hit the token limit"
     },
     "decision": {
       "action": "HOLD",
       "proposedAction": "HOLD",
       "mint": null,
-      "confidence": 0.86,
-      "reason": "No open positions to sell. Among eligible candidates, none clears the required 0.82 confidence for a new short-horizon BUY: 2027 is unverified and has a sharp 1h spike after a -40%"
+      "confidence": 1,
+      "reason": "SPL AI unavailable; safe HOLD fallback."
     },
     "portfolio": {
       "cashUsd": 5,
@@ -78,10 +76,10 @@
   "decision": {
     "action": "HOLD",
     "proposedAction": "HOLD",
-    "confidence": 0.62,
-    "reason": "SOL is roughly flat over 24h (+0.01%) but down 0.77% over the last hour, with no clear directional edge for a 1–3 hour horizon. Liquidity and volume are present, but the snapshot l",
+    "confidence": 1,
+    "reason": "LLM unavailable; safe HOLD fallback. Check AI status for details.",
     "riskAllowed": null,
-    "riskReason": "SOL is roughly flat over 24h (+0.01%) but down 0.77% over the last hour, with no clear directional edge for a 1–3 hour horizon. Liquidity and volume are present, but the snapshot l"
+    "riskReason": "LLM unavailable; safe HOLD fallback. Check AI status for details."
   },
   "portfolio": {
     "cashUsd": 5,
@@ -345,6 +343,12 @@
       "timestamp": "2026-12-30T18:37:27.646Z",
       "equityUsd": 5,
       "solPriceUsd": 58.88,
+      "pnlUsd": 0
+    },
+    {
+      "timestamp": "2026-12-31T00:14:55.891Z",
+      "equityUsd": 5,
+      "solPriceUsd": 60.29,
       "pnlUsd": 0
     }
   ]
