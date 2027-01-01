@@ -6,31 +6,31 @@
     "liveEnabled": false,
     "adapter": "paper-simulator"
   },
-  "timestamp": "2026-12-31T21:28:04.834Z",
+  "timestamp": "2027-01-01T01:59:36.082Z",
   "prices": {
-    "SOL": 59.93,
-    "USDC": 0.999624,
+    "SOL": 59.48,
+    "USDC": 0.999706,
     "market": {
-      "change1hPct": 0.95,
-      "change24hPct": 1.41,
-      "volume24hUsd": 41096902.14,
-      "liquidityUsd": 15521375.86,
+      "change1hPct": -0.61,
+      "change24hPct": -2.49,
+      "volume24hUsd": 35170857.91,
+      "liquidityUsd": 15452868.26,
       "source": "DexScreener"
     },
-    "fetchedAt": "2026-12-31T21:28:05.025Z"
+    "fetchedAt": "2027-01-01T01:59:36.271Z"
   },
   "ai": {
     "status": "error",
     "provider": "OpenRouter",
     "model": "openrouter/auto",
-    "latencyMs": 2679,
+    "latencyMs": 2763,
     "detail": "OpenRouter response hit the token limit"
   },
   "spl": {
     "status": "ok",
-    "scannedAt": "2026-12-31T21:28:04.834Z",
+    "scannedAt": "2027-01-01T01:59:36.082Z",
     "candidateCount": 18,
-    "eligibleCount": 5,
+    "eligibleCount": 8,
     "candidates": [],
     "replay": {
       "30m": {
@@ -50,18 +50,19 @@
       }
     },
     "ai": {
-      "status": "error",
+      "status": "connected",
       "provider": "OpenRouter",
-      "model": "openrouter/auto",
-      "latencyMs": 1071,
-      "detail": "OpenRouter response hit the token limit"
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "latencyMs": 2653,
+      "usage": 3056,
+      "detail": "Structured proposal validated against eligible candidates; paper risk engine must still approve it."
     },
     "decision": {
       "action": "HOLD",
       "proposedAction": "HOLD",
       "mint": null,
-      "confidence": 1,
-      "reason": "SPL AI unavailable; safe HOLD fallback."
+      "confidence": 0.74,
+      "reason": "No eligible candidate clears the 0.82 confidence threshold for a selective short-horizon entry. JUP has the strongest quality profile (verified, organic score ~98, deep liquidity, "
     },
     "portfolio": {
       "cashUsd": 5,
@@ -367,6 +368,12 @@
       "timestamp": "2026-12-31T21:28:04.834Z",
       "equityUsd": 5,
       "solPriceUsd": 59.93,
+      "pnlUsd": 0
+    },
+    {
+      "timestamp": "2027-01-01T01:59:36.082Z",
+      "equityUsd": 5,
+      "solPriceUsd": 59.48,
       "pnlUsd": 0
     }
   ]
