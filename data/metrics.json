@@ -836,5 +836,23 @@
     "equityUsd": 5,
     "pnlUsd": 0,
     "pnlPct": 0
+  },
+  {
+    "timestamp": "2027-01-01T09:29:02.980Z",
+    "solPriceUsd": 60.3,
+    "usdcPriceUsd": 0.999666,
+    "decision": "HOLD",
+    "confidence": 0.62,
+    "reason": "SOL is essentially flat over 24h (-0.04%) with only a modest 1h uptick (+0.26%), and no momentum, trend, or volatility indicators are supplied to support a directional 1–3 hour edg",
+    "aiStatus": "connected",
+    "aiModel": "deepseek/deepseek-v4.1-flash-1214",
+    "riskAllowed": null,
+    "riskReason": "SOL is essentially flat over 24h (-0.04%) with only a modest 1h uptick (+0.26%), and no momentum, trend, or volatility indicators are supplied to support a dire",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
   }
 ]
