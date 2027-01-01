@@ -854,5 +854,23 @@
     "equityUsd": 5,
     "pnlUsd": 0,
     "pnlPct": 0
+  },
+  {
+    "timestamp": "2027-01-01T17:39:50.387Z",
+    "solPriceUsd": 61.14,
+    "usdcPriceUsd": 0.99982,
+    "decision": "HOLD",
+    "confidence": 0.55,
+    "reason": "Only a single snapshot: +0.88% 1h and +2.96% 24h is mild momentum with no confirming indicators or order-book depth. Below the 0.78 confidence bar; holding $5 cash.",
+    "aiStatus": "connected",
+    "aiModel": "deepseek/deepseek-v4.1-flash-1214",
+    "riskAllowed": null,
+    "riskReason": "Only a single snapshot: +0.88% 1h and +2.96% 24h is mild momentum with no confirming indicators or order-book depth. Below the 0.78 confidence bar; holding $5 c",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
   }
 ]
