@@ -890,5 +890,23 @@
     "equityUsd": 5,
     "pnlUsd": 0,
     "pnlPct": 0
+  },
+  {
+    "timestamp": "2027-01-02T03:34:30.810Z",
+    "solPriceUsd": 57.88,
+    "usdcPriceUsd": 0.999732,
+    "decision": "HOLD",
+    "confidence": 0.72,
+    "reason": "SOL is down 3.45% over 24h and 0.3% over 1h with no clear reversal signal; weak bearish momentum and limited data favor waiting.",
+    "aiStatus": "connected",
+    "aiModel": "deepseek/deepseek-v4.1-flash-1214",
+    "riskAllowed": null,
+    "riskReason": "SOL is down 3.45% over 24h and 0.3% over 1h with no clear reversal signal; weak bearish momentum and limited data favor waiting.",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
   }
 ]

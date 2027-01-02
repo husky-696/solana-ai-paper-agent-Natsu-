@@ -6,31 +6,32 @@
     "liveEnabled": false,
     "adapter": "paper-simulator"
   },
-  "timestamp": "2027-01-01T23:02:30.510Z",
+  "timestamp": "2027-01-02T03:34:30.810Z",
   "prices": {
-    "SOL": 58.81,
-    "USDC": 0.999789,
+    "SOL": 57.88,
+    "USDC": 0.999732,
     "market": {
-      "change1hPct": -0.87,
-      "change24hPct": -2.07,
-      "volume24hUsd": 27876649.9,
-      "liquidityUsd": 15559351.14,
+      "change1hPct": -0.3,
+      "change24hPct": -3.45,
+      "volume24hUsd": 31737384.85,
+      "liquidityUsd": 15390907.31,
       "source": "DexScreener"
     },
-    "fetchedAt": "2027-01-01T23:02:30.697Z"
+    "fetchedAt": "2027-01-02T03:34:30.994Z"
   },
   "ai": {
-    "status": "error",
+    "status": "connected",
     "provider": "OpenRouter",
-    "model": "openrouter/auto",
-    "latencyMs": 2678,
-    "detail": "OpenRouter response hit the token limit"
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "latencyMs": 2229,
+    "usage": 594,
+    "detail": "Structured proposal validated; independent risk engine must still approve it."
   },
   "spl": {
     "status": "ok",
-    "scannedAt": "2027-01-01T23:02:30.510Z",
+    "scannedAt": "2027-01-02T03:34:30.810Z",
     "candidateCount": 18,
-    "eligibleCount": 4,
+    "eligibleCount": 6,
     "candidates": [],
     "replay": {
       "30m": {
@@ -53,7 +54,7 @@
       "status": "error",
       "provider": "OpenRouter",
       "model": "openrouter/auto",
-      "latencyMs": 2546,
+      "latencyMs": 2738,
       "detail": "OpenRouter response hit the token limit"
     },
     "decision": {
@@ -76,10 +77,10 @@
   "decision": {
     "action": "HOLD",
     "proposedAction": "HOLD",
-    "confidence": 1,
-    "reason": "LLM unavailable; safe HOLD fallback. Check AI status for details.",
+    "confidence": 0.72,
+    "reason": "SOL is down 3.45% over 24h and 0.3% over 1h with no clear reversal signal; weak bearish momentum and limited data favor waiting.",
     "riskAllowed": null,
-    "riskReason": "LLM unavailable; safe HOLD fallback. Check AI status for details."
+    "riskReason": "SOL is down 3.45% over 24h and 0.3% over 1h with no clear reversal signal; weak bearish momentum and limited data favor waiting."
   },
   "portfolio": {
     "cashUsd": 5,
@@ -391,6 +392,12 @@
       "timestamp": "2027-01-01T23:02:30.510Z",
       "equityUsd": 5,
       "solPriceUsd": 58.81,
+      "pnlUsd": 0
+    },
+    {
+      "timestamp": "2027-01-02T03:34:30.810Z",
+      "equityUsd": 5,
+      "solPriceUsd": 57.88,
       "pnlUsd": 0
     }
   ]
