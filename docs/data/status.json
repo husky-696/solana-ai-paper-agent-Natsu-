@@ -6,32 +6,32 @@
     "liveEnabled": false,
     "adapter": "paper-simulator"
   },
-  "timestamp": "2027-01-02T03:34:30.810Z",
+  "timestamp": "2027-01-02T10:59:18.737Z",
   "prices": {
-    "SOL": 57.88,
-    "USDC": 0.999732,
+    "SOL": 57.56,
+    "USDC": 0.999725,
     "market": {
-      "change1hPct": -0.3,
-      "change24hPct": -3.45,
-      "volume24hUsd": 31737384.85,
-      "liquidityUsd": 15390907.31,
+      "change1hPct": 0.4,
+      "change24hPct": -5.44,
+      "volume24hUsd": 34958789.23,
+      "liquidityUsd": 15242312.33,
       "source": "DexScreener"
     },
-    "fetchedAt": "2027-01-02T03:34:30.994Z"
+    "fetchedAt": "2027-01-02T10:59:19.043Z"
   },
   "ai": {
     "status": "connected",
     "provider": "OpenRouter",
     "model": "deepseek/deepseek-v4.1-flash-1214",
-    "latencyMs": 2229,
-    "usage": 594,
+    "latencyMs": 1547,
+    "usage": 565,
     "detail": "Structured proposal validated; independent risk engine must still approve it."
   },
   "spl": {
     "status": "ok",
-    "scannedAt": "2027-01-02T03:34:30.810Z",
+    "scannedAt": "2027-01-02T10:59:18.737Z",
     "candidateCount": 18,
-    "eligibleCount": 6,
+    "eligibleCount": 4,
     "candidates": [],
     "replay": {
       "30m": {
@@ -54,7 +54,7 @@
       "status": "error",
       "provider": "OpenRouter",
       "model": "openrouter/auto",
-      "latencyMs": 2738,
+      "latencyMs": 4173,
       "detail": "OpenRouter response hit the token limit"
     },
     "decision": {
@@ -77,10 +77,10 @@
   "decision": {
     "action": "HOLD",
     "proposedAction": "HOLD",
-    "confidence": 0.72,
-    "reason": "SOL is down 3.45% over 24h and 0.3% over 1h with no clear reversal signal; weak bearish momentum and limited data favor waiting.",
+    "confidence": 0.62,
+    "reason": "1h +0.4% bounce inside a -5.44% 24h downtrend is weak and contradictory; volume/liquidity modest, no clear 1-3h edge. Confidence below 0.78 threshold, so hold $5 cash.",
     "riskAllowed": null,
-    "riskReason": "SOL is down 3.45% over 24h and 0.3% over 1h with no clear reversal signal; weak bearish momentum and limited data favor waiting."
+    "riskReason": "1h +0.4% bounce inside a -5.44% 24h downtrend is weak and contradictory; volume/liquidity modest, no clear 1-3h edge. Confidence below 0.78 threshold, so hold $5 cash."
   },
   "portfolio": {
     "cashUsd": 5,
@@ -398,6 +398,12 @@
       "timestamp": "2027-01-02T03:34:30.810Z",
       "equityUsd": 5,
       "solPriceUsd": 57.88,
+      "pnlUsd": 0
+    },
+    {
+      "timestamp": "2027-01-02T10:59:18.737Z",
+      "equityUsd": 5,
+      "solPriceUsd": 57.56,
       "pnlUsd": 0
     }
   ]

@@ -908,5 +908,23 @@
     "equityUsd": 5,
     "pnlUsd": 0,
     "pnlPct": 0
+  },
+  {
+    "timestamp": "2027-01-02T10:59:18.737Z",
+    "solPriceUsd": 57.56,
+    "usdcPriceUsd": 0.999725,
+    "decision": "HOLD",
+    "confidence": 0.62,
+    "reason": "1h +0.4% bounce inside a -5.44% 24h downtrend is weak and contradictory; volume/liquidity modest, no clear 1-3h edge. Confidence below 0.78 threshold, so hold $5 cash.",
+    "aiStatus": "connected",
+    "aiModel": "deepseek/deepseek-v4.1-flash-1214",
+    "riskAllowed": null,
+    "riskReason": "1h +0.4% bounce inside a -5.44% 24h downtrend is weak and contradictory; volume/liquidity modest, no clear 1-3h edge. Confidence below 0.78 threshold, so hold $",
+    "trade": null,
+    "cashUsd": 5,
+    "sol": 0,
+    "equityUsd": 5,
+    "pnlUsd": 0,
+    "pnlPct": 0
   }
 ]
